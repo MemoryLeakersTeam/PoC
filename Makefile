@@ -80,10 +80,10 @@ install-hooks:
 # Wrap width is ruff.toml's single source of truth (line-length = 120), shared by the
 # formatter, E501, and the import sorter so there's no 88-vs-120 split to reconcile.
 format: install-dev
-	cd litellm && $(UV_RUN) ruff format --exclude '/enterprise/' . && cd ..
+	cd litellm && $(UV_RUN) ruff format . && cd ..
 
 format-check: install-dev
-	cd litellm && $(UV_RUN) ruff format --check --exclude '/enterprise/' . && cd ..
+	cd litellm && $(UV_RUN) ruff format --check . && cd ..
 
 # Linting targets
 lint-ruff: install-dev
