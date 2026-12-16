@@ -198,19 +198,3 @@ test-proxy-unit-b: install-test-deps
 
 test-integration: install-test-deps
 	$(UV_RUN) pytest tests/ -k "not test_litellm"
-
-# LLM Translation testing targets
-test-llm-translation: install-test-deps
-	@echo "Running LLM translation tests..."
-	@python .github/workflows/run_llm_translation_tests.py
-
-test-llm-translation-single: install-test-deps
-	@echo "Running single LLM translation test file..."
-	@if [ -z "$(FILE)" ]; then echo "Usage: make test-llm-translation-single FILE=test_filename.py"; exit 1; fi
-	@mkdir -p test-results
-	$(UV_RUN) pytest tests/llm_translation/$(FILE) \
-		--junitxml=test-results/junit.xml \
-		-v --tb=short --maxfail=100 --timeout=300
-
-test-llm-translation-flush-vcr-cache:
-	$(UV_RUN) python tests/_flush_vcr_cache.py
