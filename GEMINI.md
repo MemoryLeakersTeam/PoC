@@ -1,1 +1,1 @@
-Read @CLAUDE.md for coding guidelines
+@AGENTS.md

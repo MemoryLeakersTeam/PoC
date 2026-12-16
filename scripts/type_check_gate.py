@@ -39,7 +39,7 @@ from typing import NamedTuple
 REPO_ROOT = Path(__file__).resolve().parent.parent
 BUDGET_PATH = REPO_ROOT / "basedpyright-code-budget.json"
 PYRIGHT_CONFIG = REPO_ROOT / "pyrightconfig.json"
-DEFAULT_BASE = "origin/litellm_internal_staging"
+DEFAULT_BASE = "origin/develop"
 
 # Bucket for a basedpyright diagnostic with no `rule`. Counted so it's gated.
 UNCODED = "<uncoded>"
