@@ -36,11 +36,24 @@ docker build -t memory-leakers-poc .
 docker run --rm -p 4000:4000 -v "$PWD/config.locale.yaml:/app/config.yaml" memory-leakers-poc --config /app/config.yaml --port 4000
 ```
 
-## Test e controlli
+## Il gate
+```bash
+make install-hooks   # una volta sola
+make gate
+```
+
+Il gate è il comando che dice se una modifica è a posto: controlla chiavi, formato, lint, tipi, import, test e copertura delle righe nuove. Se cambia la dashboard controlla anche quella e la compila; servono Node.js e `npm ci` in `ui/litellm-dashboard/`. Stampa una riga se è verde; se è rosso dice regola, file e riga, e lascia l'uscita completa in `.gate.log`.
+
+**Regola d'uso.** Il gate si lancia prima di ogni pull request, e la pull request si unisce solo se è verde. Lo stesso controllo gira su GitHub, insieme a quello che chiede l'approvazione di un Verificatore diverso dall'autore. Chi trova il gate rosso corregge il codice: le regole del gate le cambia solo l'Amministratore, con una pull request a parte.
+
+Lint, formato e tipi bloccano solo gli errori nuovi: per ogni file modificato e regola, non possono essere più di quelli che c'erano in `develop`. Delle righe Python e TypeScript nuove i test devono eseguirne almeno il 70%.
+
+La ricerca delle chiavi riconosce i formati noti (AWS, GitHub, OpenAI, chiavi private, credenziali negli URL) e le stringhe casuali. Non riconosce una password fatta di parole comuni: quella la vede solo chi rilegge.
+
+## Altri test
 ```bash
 uv run --no-sync pytest tests/test_litellm/caching
 uv run --no-sync pytest tests/test_litellm/proxy -n 4 --dist=loadscope
-make lint
 ```
 
 Non servono chiavi API. Nelle altre cartelle di `tests/` alcuni test chiedono un database, un proxy avviato o un provider reale.
@@ -52,7 +65,7 @@ Non servono chiavi API. Nelle altre cartelle di `tests/` alcuni test chiedono un
 | `ui/litellm-dashboard/` | sorgente della dashboard (Next.js) |
 | `litellm-proxy-extras/`, `schema.prisma`, `db_scripts/` | database: schema, migrazioni e script |
 | `tests/test_litellm/` | test unitari, con la stessa struttura di `litellm/` |
-| `scripts/` | controlli sul codice |
+| `scripts/` | il gate (`gate.py`) e gli altri script |
 | `docs/plugin_architecture.md`, `ARCHITECTURE.md` | architettura di LiteLLM |
 
 Dal fork sono stati tolti gli esempi, il gateway in Rust, la distribuzione su cloud, gran parte delle automazioni di BerriAI, i test che usano solo API a pagamento e la cartella `enterprise/`, che ha una licenza non open source. Non sono disponibili quindi le funzioni a pagamento, come la gestione dei progetti (`/project/*`) e il registro di audit.
