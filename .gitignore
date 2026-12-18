@@ -103,3 +103,7 @@ test-config
 
 # pytest coverage data
 .coverage
+
+# make gate
+.gate.log
+ui/litellm-dashboard/out

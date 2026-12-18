@@ -4,7 +4,7 @@
 .PHONY: help test test-unit test-unit-llms test-unit-proxy-guardrails test-unit-proxy-core test-unit-proxy-misc \
 	test-unit-integrations test-unit-core-utils test-unit-other test-unit-root \
 	test-proxy-unit-a test-proxy-unit-b test-integration \
-	info lint lint-dev format \
+	info gate lint lint-dev format \
 	install-dev install-proxy-dev install-test-deps install-hooks \
 	check-circular-imports check-import-safety
 
@@ -17,6 +17,7 @@ help:
 	@echo "  make install-proxy-dev-ci - Install proxy dev dependencies (CI-compatible)"
 	@echo "  make install-test-deps  - Install the full local test environment"
 	@echo "  make install-hooks      - Install git hooks (Conventional Commits + Branches)"
+	@echo "  make gate               - Check your changes against develop (required before a pull request)"
 	@echo "  make format             - Apply ruff format code formatting"
 	@echo "  make format-check       - Check ruff format code formatting (matches CI)"
 	@echo "  make lint               - Run all linting (Ruff, format check, circular imports, import safety)"
@@ -67,6 +68,14 @@ install-test-deps: install-proxy-dev
 # Opt-in: not chained into install-dev.
 install-hooks:
 	./scripts/install_git_hooks.sh
+
+# The single check for a pull request: the same command runs on GitHub.
+# Another starting point: make gate BASE=<branch or commit>
+BASE ?= origin/develop
+gate:
+	@if [ "$(BASE)" = "origin/develop" ]; then git fetch --quiet origin develop; fi
+	@$(UV_RUN) python -c "import detect_secrets" 2>/dev/null || { echo "❌ Gate rosso: ambiente incompleto, esegui «make install-test-deps»"; exit 1; }
+	@$(UV_RUN) python scripts/gate.py --base "$(BASE)"
 
 # Formatting
 # Wrap width is ruff.toml's single source of truth (line-length = 120), shared by the

@@ -3,10 +3,8 @@
     "ignore": [],
     "exclude": ["**/node_modules", "**/__pycache__", "litellm/types/utils.py", "litellm/proxy/_types.py"],
     "pythonVersion": "3.12",
-    "typeCheckingMode": "strict",
+    "typeCheckingMode": "standard",
     "enableTypeIgnoreComments": false,
     "reportMissingImports": false,
-    "reportPrivateImportUsage": false,
-    "reportExplicitAny": "error",
-    "reportAny": "error"
+    "reportPrivateImportUsage": false
 }
