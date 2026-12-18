@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Bash(git *push *--force*)",
+      "Bash(git *push -f*)",
+      "Bash(git *push * -f*)",
+      "Bash(git *push -uf*)",
+      "Bash(git *push * -uf*)",
+      "Bash(git *push *--mirror*)",
+      "Bash(git *push *--all*)",
+      "Bash(git *push * +*)",
+      "Bash(git *push * main)",
+      "Bash(git *push *\"main*)",
+      "Bash(git *push * main *)",
+      "Bash(git *push *:main*)",
+      "Bash(git *push *heads/main*)",
+      "Bash(git *push * develop)",
+      "Bash(git *push *\"develop*)",
+      "Bash(git *push * develop *)",
+      "Bash(git *push *:develop*)",
+      "Bash(git *push *heads/develop*)",
+      "Bash(git *reset *--har*)",
+      "Bash(git *--no-ver*)",
+      "Bash(git *commit -n*)",
+      "Bash(git *commit * -n)",
+      "Bash(git *commit * -n *)",
+      "Bash(git *commit -an*)",
+      "Bash(git *hooksPath*)",
+      "Bash(gh *pr create*)",
+      "Bash(gh *pr review*)",
+      "Bash(gh *pr merge*)",
+      "Bash(gh api *pulls*/merge*)"
+    ]
+  }
+}

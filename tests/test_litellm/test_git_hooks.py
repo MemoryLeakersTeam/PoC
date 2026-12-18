@@ -1,7 +1,8 @@
 """Tests for the repo's git hook scripts in ``.githooks/``.
 
 The hooks enforce Conventional Commits 1.0.0 on the commit-msg path and
-Conventional Branches on the pre-push path. Each hook is exercised here as a
+the team's branch names on the pre-push path, where they also refuse ``main`` and
+``develop``; the pre-commit path looks for keys. Each hook is exercised here as a
 subprocess against representative valid / invalid inputs so that any future
 regex change or accidental edit gets caught by ``make test-unit``.
 
@@ -12,6 +13,7 @@ The hooks are POSIX-ish bash scripts; the test is skipped on Windows where
 import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -20,6 +22,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 _HOOKS_DIR = _REPO_ROOT / ".githooks"
 _COMMIT_MSG_HOOK = _HOOKS_DIR / "commit-msg"
 _PRE_PUSH_HOOK = _HOOKS_DIR / "pre-push"
+_PRE_COMMIT_HOOK = _HOOKS_DIR / "pre-commit"
 
 _ZERO_OID = "0" * 40
 _NONZERO_OID = "abc123abc123abc123abc123abc123abc123abc1"
@@ -206,12 +209,18 @@ def test_commit_msg_uses_first_non_comment_line(tmp_path):
 @pytest.mark.parametrize(
     "branch",
     [
-        "feature/weighted-round-robin",
-        "bugfix/streaming-empty-chunks",
-        "hotfix/auth-bypass",
-        "release/v1.45.0",
-        "chore/bump-deps",
-        "feature/nested/path/ok",  # nested slashes after type are fine
+        "feat/188-cache-esatta",
+        "fix/210-risposta-vuota",
+        "docs/207-norme",
+        "style/formato",
+        "refactor/cache",
+        "perf/lettura-cache",
+        "test/cache-semantica",
+        "build/dipendenze",
+        "ci/190-gate",
+        "chore/189-pulizia-fork",
+        "revert/188-cache-esatta",
+        "feat/nested/path/ok",  # nested slashes after type are fine
     ],
 )
 def test_pre_push_accepts_conventional_branches(branch):
@@ -228,9 +237,9 @@ def test_pre_push_accepts_conventional_branches(branch):
         "random-branch-name",
         "litellm_fix/optimize-streaming",  # legacy pattern is now rejected
         "ui/navbar-notifications",         # not in the allow list
-        "feature/",                        # empty description
-        "Feature/foo",                     # type is case-sensitive
-        "feat/foo",                        # angular commit type, not branch type
+        "feat/",                           # empty description
+        "Feat/foo",                        # type is case-sensitive
+        "feature/foo",                     # the team uses the commit types
     ],
 )
 def test_pre_push_rejects_non_conventional_branches(branch):
@@ -239,24 +248,31 @@ def test_pre_push_rejects_non_conventional_branches(branch):
         f"hook accepted an invalid branch:\n  branch: {branch!r}\n"
         f"  stderr: {result.stderr}"
     )
-    assert "Conventional Branches" in result.stderr
+    assert "<tipo>/<descrizione>" in result.stderr
 
 
-@pytest.mark.parametrize(
-    "branch",
-    [
-        "main",
-        "develop",
-        "dependabot/github_actions/foo",
-        "gh-readonly-queue/main/abc123",
-    ],
-)
-def test_pre_push_bypasses_protected_branches(branch):
+@pytest.mark.parametrize("branch", ["main", "develop"])
+def test_pre_push_refuses_the_shared_branches(branch):
     result = _run_pre_push(_ref_line(branch))
-    assert result.returncode == 0, (
-        f"protected branch was rejected:\n  branch: {branch!r}\n"
-        f"  stderr: {result.stderr}"
-    )
+    assert result.returncode == 1
+    assert "pull request" in result.stderr
+
+
+@pytest.mark.parametrize("branch", ["main", "develop"])
+def test_pre_push_judges_the_destination_not_the_local_name(branch):
+    # git push origin ci/190-gate:develop
+    line = f"refs/heads/ci/190-gate {_NONZERO_OID} refs/heads/{branch} {_ZERO_OID}\n"
+    result = _run_pre_push(line)
+    assert result.returncode == 1
+    assert "pull request" in result.stderr
+
+
+@pytest.mark.parametrize("branch", ["main", "develop"])
+def test_pre_push_refuses_to_delete_the_shared_branches(branch):
+    line = f"(delete) {_ZERO_OID} refs/heads/{branch} {_NONZERO_OID}\n"
+    result = _run_pre_push(line)
+    assert result.returncode == 1
+    assert "pull request" in result.stderr
 
 
 def test_pre_push_skips_tag_pushes():
@@ -274,7 +290,7 @@ def test_pre_push_skips_branch_deletions():
 
 def test_pre_push_fails_if_any_ref_is_invalid():
     # Mixed batch: one valid, one invalid — entire push should fail.
-    stdin = _ref_line("feature/ok") + _ref_line("random-bad")
+    stdin = _ref_line("feat/ok") + _ref_line("random-bad")
     result = _run_pre_push(stdin)
     assert result.returncode == 1
     assert "random-bad" in result.stderr
@@ -284,3 +300,69 @@ def test_pre_push_no_refs_passes():
     # Empty stdin (no refs being pushed) should pass.
     result = _run_pre_push("")
     assert result.returncode == 0, result.stderr
+
+
+# ----- pre-commit -----------------------------------------------------------
+
+
+def _git(repo: Path, *args: str) -> None:
+    subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True)
+
+
+def _repo_with_staged_file(tmp_path: Path, content: str) -> Path:
+    """A repository with the real hook and scanner, and one file ready to commit."""
+    repo = tmp_path / "repo"
+    (repo / "scripts").mkdir(parents=True)
+    shutil.copy(_REPO_ROOT / "scripts" / "secret_scan.py", repo / "scripts")
+    shutil.copytree(_REPO_ROOT / "scripts" / "gate_checks", repo / "scripts" / "gate_checks")
+    _git(tmp_path, "init", "-q", str(repo))
+    (repo / "config.py").write_text(content, encoding="utf-8")
+    _git(repo, "add", "config.py")
+    return repo
+
+
+def _with_environment(repo: Path) -> Path:
+    (repo / ".venv").symlink_to(sys.prefix, target_is_directory=True)
+    return repo
+
+
+def _run_pre_commit(repo: Path) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        ["bash", str(_PRE_COMMIT_HOOK)],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def test_pre_commit_stops_a_key_without_printing_it(tmp_path):
+    key = "AKIA" + "Z7QWERTYUIOPASDF"
+    result = _run_pre_commit(_with_environment(_repo_with_staged_file(tmp_path, f'x = "{key}"\n')))
+    output = result.stdout + result.stderr
+    assert result.returncode == 1, output
+    assert "config.py:1" in output
+    assert key not in output
+
+
+def test_pre_commit_accepts_a_file_without_keys(tmp_path):
+    result = _run_pre_commit(_with_environment(_repo_with_staged_file(tmp_path, "x = 1\n")))
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_pre_commit_does_not_pass_when_the_environment_is_missing(tmp_path):
+    result = _run_pre_commit(_repo_with_staged_file(tmp_path, "x = 1\n"))
+    assert result.returncode == 1
+    assert "make install-test-deps" in result.stderr
+
+
+def test_pre_commit_explains_an_incomplete_environment(tmp_path):
+    """``make lint`` installs fewer packages and removes the scanner."""
+    repo = _repo_with_staged_file(tmp_path, "x = 1\n")
+    python = repo / ".venv" / "bin" / "python"
+    python.parent.mkdir(parents=True)
+    python.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+    python.chmod(0o755)
+    result = _run_pre_commit(repo)
+    assert result.returncode == 1
+    assert "make install-test-deps" in result.stderr
