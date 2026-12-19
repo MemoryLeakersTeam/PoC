@@ -43,8 +43,8 @@ RUN apk add --no-cache \
     python3 \
     python3-dev \
     rust \
-    openssl \
-    openssl-dev \
+    openssl-3.6 \
+    openssl-3.6-dev \
     nodejs \
     npm \
     libsndfile
@@ -96,7 +96,8 @@ FROM $LITELLM_RUNTIME_IMAGE AS runtime
 USER root
 
 # node (without npm) is required by the prisma CLI at runtime
-RUN apk add --no-cache bash openssl tzdata nodejs python3 libsndfile
+# openssl-3.6: Prisma 5.4.2 has no query engine for OpenSSL 4, which "openssl" now installs
+RUN apk add --no-cache bash openssl-3.6 tzdata nodejs python3 libsndfile
 
 WORKDIR /app
 ENV PATH="/app/.venv/bin:${PATH}"

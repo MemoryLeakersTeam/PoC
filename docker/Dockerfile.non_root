@@ -44,7 +44,7 @@ RUN for i in 1 2 3; do \
         bash \
         coreutils \
         curl \
-        openssl \
+        openssl-3.6 \
         libsndfile \
         nodejs \
         npm && break || sleep 5; \
@@ -115,11 +115,12 @@ ARG PROXY_EXTRAS_SOURCE
 WORKDIR /app
 USER root
 
+# openssl-3.6: Prisma 5.4.2 has no query engine for OpenSSL 4, which "openssl" now installs
 RUN for i in 1 2 3; do \
       apk upgrade --no-cache && break || sleep 5; \
     done && \
     for i in 1 2 3; do \
-      apk add --no-cache python3 bash openssl tzdata libsndfile nodejs && break || sleep 5; \
+      apk add --no-cache python3 bash openssl-3.6 tzdata libsndfile nodejs && break || sleep 5; \
     done
 
 # Copy only what runtime needs. The application is installed inside the venv;
