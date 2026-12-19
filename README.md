@@ -4,41 +4,107 @@ Proof of Concept del gruppo **Memory Leakers** per il progetto di Ingegneria del
 
 Documenti, issue e pianificazione stanno in [MemoryLeakersTeam/Documenti](https://github.com/MemoryLeakersTeam/Documenti).
 
-## Avvio
-Servono [uv](https://docs.astral.sh/uv/) e Python da 3.10 a 3.13.
+## Avvio in locale
+
+I file di prova sono in `memoryleakers/`. Il modello `finto` di `config-finto.yaml` risponde sempre con un testo fisso, senza chiamare nessun provider: non servono chiavi reali.
+
+### Requisiti
+
+- Docker con i plugin `compose` e `buildx`. Su Ubuntu: `sudo apt install docker-buildx docker-compose-v2`.
+- Solo per l'avvio dai sorgenti: [uv](https://docs.astral.sh/uv/). Python 3.13 lo scarica uv.
+- Porte libere: 4000 (proxy) e 5432 (Postgres).
+
+### Preparazione (una volta sola)
+
+Il proxy ha bisogno di una *master key*: è la chiave con cui si chiamano le sue API ed è anche la password della dashboard. Si tiene nel file `memoryleakers/.env`, che git ignora, quindi non finisce mai nel repository.
+
+Dalla cartella principale del repository:
 
 ```bash
-make install-test-deps
+cp memoryleakers/.env.example memoryleakers/.env
+chiave="sk-$(openssl rand -hex 16)"
+sed -i "s/sk-cambiami/$chiave/" memoryleakers/.env
+cat memoryleakers/.env
 ```
 
-Per provare il proxy senza chiavi né costi, salva questa configurazione in `config.locale.yaml`, fuori dal repository o senza aggiungerla ai commit:
+1. `cp` crea `memoryleakers/.env` copiando il modello `.env.example`.
+2. `openssl rand` genera una chiave casuale che comincia con `sk-`, come vuole LiteLLM, e la mette nella variabile `chiave`.
+3. `sed` sostituisce nel file il segnaposto `sk-cambiami` con la chiave appena generata. Su macOS si scrive `sed -i ''` al posto di `sed -i`.
+4. `cat` mostra il file: la riga `LITELLM_MASTER_KEY=` deve contenere la nuova chiave. Serve ricordarla, o rileggerla da qui, per entrare nella dashboard.
 
-```yaml
-model_list:
-  - model_name: modello-simulato
-    litellm_params:
-      model: openai/simulato
-      api_key: non-una-chiave
-      mock_response: "risposta simulata"
-general_settings:
-  master_key: sk-prova-locale
-```
+Più avanti compare la riga `set -a; . memoryleakers/.env; set +a`. Carica nel terminale le variabili scritte in `.env`, così i comandi successivi le vedono. Vale solo per quel terminale: in un terminale nuovo va ripetuta.
+
+### Strada 1: Docker, con l'immagine ufficiale
+
+Serve per provare LiteLLM così com'è. Non compila niente: usa l'immagine `ghcr.io/berriai/litellm:v1.91.2`.
+
+> **Attenzione**: questa immagine contiene il codice di BerriAI, non quello di questo repository. Le modifiche del gruppo si provano con la strada 2 o la strada 3.
 
 ```bash
-uv run --no-sync litellm --config config.locale.yaml --port 4000
+docker compose -f memoryleakers/docker-compose.yml up -d
 ```
 
-La dashboard è su <http://localhost:4000/ui>. Per accedere serve anche un database PostgreSQL.
+Il proxy è pronto quando `curl localhost:4000/health/liveliness` risponde `"I'm alive!"`, di solito in meno di un minuto.
 
-## Docker
+Per fermare tutto: `docker compose -f memoryleakers/docker-compose.yml down`. Con `down -v` si cancella anche il database.
+
+### Strada 2: dai sorgenti
+
+Serve per sviluppare, perché usa il codice di questo repository. Il database parte comunque in Docker.
+
+```bash
+uv sync --frozen --python 3.13 --extra proxy --extra proxy-runtime --extra extra_proxy --extra semantic-router
+uv run --no-sync python -m nodeenv --node=lts --prebuilt ~/.cache/prisma-python/nodeenv
+PATH="$PWD/.venv/bin:$PATH" prisma generate --schema=./schema.prisma
+docker compose -f memoryleakers/docker-compose.yml up -d db
+set -a; . memoryleakers/.env; set +a
+uv run --no-sync litellm --config memoryleakers/config-finto.yaml --port 4000
+```
+
+I comandi dal primo al terzo si eseguono una volta sola. La seconda riga evita l'errore di `prisma generate` descritto nei problemi noti. L'ultima usa `uv run` perché il proxy, all'avvio, crea le tabelle del database con il comando `prisma` della `.venv`: lanciando `.venv/bin/litellm` direttamente non lo trova, salta la creazione e poi fallisce a ogni richiesta con `The table ... does not exist`.
+
+### Strada 3: Docker, con la nostra immagine
+
+Serve per provare il codice di questo repository nell'immagine costruita dal nostro `Dockerfile`. La prima build richiede alcuni minuti.
+
 ```bash
 docker build -t memory-leakers-poc .
-docker run --rm -p 4000:4000 -v "$PWD/config.locale.yaml:/app/config.yaml" memory-leakers-poc --config /app/config.yaml --port 4000
+docker compose -f memoryleakers/docker-compose.yml up -d db
+docker run --rm -p 4000:4000 --network poc-memoryleakers_default \
+  --env-file memoryleakers/.env \
+  -e DATABASE_URL=postgresql://llmproxy:dbpassword9090@db:5432/litellm \
+  -v "$PWD/memoryleakers/config-finto.yaml:/app/config.yaml:ro" \
+  memory-leakers-poc --config /app/config.yaml --port 4000
 ```
+
+Il secondo comando avvia solo il database. Il terzo avvia il proxy sulla stessa rete: `DATABASE_URL` cambia perché dentro Docker il database si chiama `db`, non `localhost`. Le strade usano tutte la porta 4000, quindi se ne avvia una alla volta.
+
+### Prova
+
+Con il proxy avviato, da un altro terminale:
+
+```bash
+set -a; . memoryleakers/.env; set +a
+curl -s localhost:4000/v1/chat/completions \
+  -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "finto", "messages": [{"role": "user", "content": "Ciao"}]}'
+```
+
+La risposta contiene `"content":"Risposta simulata dal proxy del PoC."`.
+
+Poi aprire <http://localhost:4000/ui/?page=logs> ed entrare con utente `admin` e la *master key* come password. Nella pagina *Logs* la richiesta compare con stato *Success*. Se il browser aveva una sessione di un avvio precedente, la dashboard può mostrare richieste *Failure*: basta uscire e rientrare.
+
+### Problemi noti
+
+**La build dell'immagine si ferma con `failed to parse platform : "" is an invalid OS component`.** Manca il plugin `buildx`: senza, Docker usa il builder vecchio, che non conosce `$BUILDPLATFORM` né `RUN --mount`. Si risolve installando `docker-buildx`.
+
+**`prisma generate` fallisce dai sorgenti** con `ValueError: invalid literal for int() with base 10: '0-alpha'`. Scarica l'ultima versione di Node, che al 2026-12-16 è una alpha (`27.0.0-alpha`), e non riesce a leggerne il numero. La seconda riga della strada 2 installa in anticipo Node LTS nella cartella dove `prisma` lo cerca. La variabile `PRISMA_NODEENV_EXTRA_ARGS` non funziona con questa versione.
 
 ## Il gate
 ```bash
-make install-hooks   # una volta sola
+make install-test-deps   # una volta sola
+make install-hooks       # una volta sola
 make gate
 ```
 
@@ -64,6 +130,7 @@ Non servono chiavi API. Nelle altre cartelle di `tests/` alcuni test chiedono un
 | `litellm/` | SDK e proxy di LiteLLM; la cache è in `litellm/caching/` |
 | `ui/litellm-dashboard/` | sorgente della dashboard (Next.js) |
 | `litellm-proxy-extras/`, `schema.prisma`, `db_scripts/` | database: schema, migrazioni e script |
+| `memoryleakers/` | configurazione e database per l'avvio in locale |
 | `tests/test_litellm/` | test unitari, con la stessa struttura di `litellm/` |
 | `scripts/` | il gate (`gate.py`) e gli altri script |
 | `docs/plugin_architecture.md`, `ARCHITECTURE.md` | architettura di LiteLLM |
