@@ -34,7 +34,7 @@ docker compose up -d --build
 This command will:
 
 -   Build the Docker image using `Dockerfile.non_root`.
--   Start the `litellm`, `litellm_db`, and `prometheus` services in detached mode (`-d`).
+-   Start the `litellm` and `db` services in detached mode (`-d`).
 -   The `--build` flag ensures that the image is rebuilt if there are any changes to the Dockerfile or the application code.
 
 ### 3. Verifying the Application is Running
