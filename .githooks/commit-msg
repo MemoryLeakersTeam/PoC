@@ -9,7 +9,6 @@
 #   - !       is optional and marks a breaking change
 #   - <description> is mandatory and must be non-empty
 #
-# Bypass: commit with --no-verify.
 # Merge, revert, fixup!, squash!, and amend! messages are passed through.
 
 set -eu
@@ -66,7 +65,5 @@ cat >&2 <<EOF
     refactor!: drop Python 3.8 support
 
 See https://www.conventionalcommits.org/en/v1.0.0/
-
-To bypass (use sparingly): git commit --no-verify
 EOF
 exit 1

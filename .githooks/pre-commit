@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+#
+# pre-commit — ferma il commit se le righe nuove sembrano contenere una chiave.
+#
+# Controlla solo ciò che sta per entrare nel commit. Il resto dei controlli è in `make gate`.
+
+set -eu
+
+root=$(git rev-parse --show-toplevel)
+
+for python in "$root/.venv/bin/python" "$root/.venv/Scripts/python.exe"; do
+    if [ -x "$python" ] && "$python" -c "import detect_secrets" 2>/dev/null; then
+        exec "$python" "$root/scripts/secret_scan.py"
+    fi
+done
+
+cat >&2 <<EOF
+❌ Commit fermato: l'ambiente Python manca o è incompleto, quindi la ricerca delle chiavi non può partire.
+Crealo con: make install-test-deps
+EOF
+exit 1

@@ -31,8 +31,9 @@ cat <<EOF
   core.hooksPath = .githooks
   active hooks:  $(ls "$hooks_dir" | tr '\n' ' ')
 
-These hooks enforce Conventional Commits and Conventional Branches.
-Bypass with --no-verify when you need to (e.g. for emergency hotfixes).
+pre-commit looks for keys, commit-msg enforces Conventional Commits and
+pre-push checks the branch name and refuses main and develop.
+The full check is: make gate
 
 To uninstall:  git config --unset core.hooksPath
 EOF
