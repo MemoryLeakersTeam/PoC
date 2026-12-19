@@ -36,7 +36,7 @@ Quasi tutto il codice è di LiteLLM: non va riscritto né riformattato senza un 
 | cache | `litellm/caching/` |
 | API per la dashboard FinOps | `litellm/proxy/` |
 | dashboard | `ui/litellm-dashboard/` |
-| configurazione per l'avvio locale | `memoryleakers/`, in arrivo con Documenti#192 |
+| configurazione per l'avvio locale | `memoryleakers/` |
 | test | `tests/test_litellm/`, con la stessa struttura di `litellm/`; quelli del gate in `tests/gate/` |
 
 - La cartella `enterprise/` è stata tolta perché la sua licenza non è open source. Non reintrodurla, non copiarne il codice e non aggiungere la dipendenza `litellm-enterprise`. Gli `import` di `litellm_enterprise` rimasti in `litellm/` sono facoltativi e protetti: senza il pacchetto la funzione viene saltata oppure, se la configurazione la chiede, dà un errore esplicito.
