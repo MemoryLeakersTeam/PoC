@@ -34,7 +34,7 @@ docker compose up -d --build
 This command will:
 
 -   Build the Docker image using `Dockerfile.non_root`.
--   Start the `litellm`, `litellm_db`, and `prometheus` services in detached mode (`-d`).
+-   Start the `litellm` and `db` services in detached mode (`-d`).
 -   The `--build` flag ensures that the image is rebuilt if there are any changes to the Dockerfile or the application code.
 
 ### 3. Verifying the Application is Running
@@ -58,33 +58,6 @@ To stop the running containers, use the following command:
 ```bash
 docker compose down
 ```
-
-## Hardened / Offline Testing
-
-To ensure changes are safe for non-root, read-only root filesystems and restricted egress, always validate with the hardened compose file:
-
-```bash
-docker compose -f docker-compose.yml -f docker-compose.hardened.yml build --no-cache
-docker compose -f docker-compose.yml -f docker-compose.hardened.yml up -d
-```
-
-This setup:
-- Builds from `docker/Dockerfile.non_root` with Prisma engines and Node toolchain baked into the image.
-- Runs the proxy as a non-root user with a read-only rootfs and only writable tmpfs mounts:
-  - `/app/cache` (Prisma/NPM cache; backing `PRISMA_BINARY_CACHE_DIR`, `NPM_CONFIG_CACHE`, `XDG_CACHE_HOME`)
-  - `/app/migrations` (Prisma migration workspace; backing `LITELLM_MIGRATION_DIR`)
-- Pre-builds and serves the admin UI from read-only paths:
-  - `/var/lib/litellm/ui` (pre-restructured Next.js UI with `.litellm_ui_ready` marker)
-  - `/var/lib/litellm/assets` (UI logos and assets)
-- Routes all outbound traffic through a local Squid proxy that denies egress, so Prisma migrations must use the cached CLI and engines.
-
-You should also verify offline Prisma behaviour with:
-
-```bash
-docker run --rm --network none --entrypoint prisma ghcr.io/berriai/litellm:main-stable --version
-```
-
-This command should succeed (showing engine versions) even with `--network none`, confirming that Prisma binaries are available without network access.
 
 ## Troubleshooting
 
