@@ -2,7 +2,8 @@
 .venv
 .venv_policy_test
 .env
-.claude
+.claude/*
+!.claude/settings.json
 .newenv
 newenv/*
 litellm/proxy/myenv/*
@@ -103,3 +104,7 @@ test-config
 
 # pytest coverage data
 .coverage
+
+# make gate
+.gate.log
+ui/litellm-dashboard/out
