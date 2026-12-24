@@ -9,7 +9,6 @@
 #   - !       is optional and marks a breaking change
 #   - <description> is mandatory and must be non-empty
 #
-# Bypass: commit with --no-verify.
 # Merge, revert, fixup!, squash!, and amend! messages are passed through.
 
 set -eu
@@ -43,10 +42,7 @@ case "$subject" in
 esac
 
 ALLOWED_TYPES="feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert"
-# Description must not start with an uppercase letter — kept in sync with the
-# subjectPattern in .github/workflows/conventional-commits.yml so the local
-# hook is the strictly tighter of the two gates. (Without this guard, a commit
-# like "feat: Add thing" passes locally but fails the PR-title CI check.)
+# Description must not start with an uppercase letter.
 PATTERN="^(${ALLOWED_TYPES})(\([^)]+\))?!?: [^A-Z].*"
 
 if printf '%s' "$subject" | grep -Eq "$PATTERN"; then
@@ -69,7 +65,5 @@ cat >&2 <<EOF
     refactor!: drop Python 3.8 support
 
 See https://www.conventionalcommits.org/en/v1.0.0/
-
-To bypass (use sparingly): git commit --no-verify
 EOF
 exit 1
