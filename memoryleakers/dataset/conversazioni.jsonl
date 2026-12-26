@@ -1,25 +1,25 @@
 {"id":"c001","argomento":"helpdesk","lingua":"it","turni":["Come reimposto la password di Outlook?"]}
 {"id":"c002","argomento":"helpdesk","lingua":"it","turni":["Ho dimenticato la password di Outlook: come la cambio?"]}
-{"id":"c003","argomento":"helpdesk","lingua":"it","turni":["Qual è la procedura per cambiare la password di Outlook?"]}
-{"id":"c004","argomento":"helpdesk","lingua":"it","turni":["Come reimposto la password di Teams?"]}
-{"id":"c005","argomento":"helpdesk","lingua":"it","turni":["Ho dimenticato la password di Teams: come la cambio?"]}
-{"id":"c006","argomento":"helpdesk","lingua":"it","turni":["Qual è la procedura per cambiare la password di Teams?"]}
-{"id":"c007","argomento":"helpdesk","lingua":"it","turni":["Come reimposto la password di SharePoint?"]}
-{"id":"c008","argomento":"helpdesk","lingua":"it","turni":["Ho dimenticato la password di SharePoint: come la cambio?"]}
-{"id":"c009","argomento":"helpdesk","lingua":"it","turni":["Qual è la procedura per cambiare la password di SharePoint?"]}
+{"id":"c003","argomento":"helpdesk","lingua":"it","turni":["Qual è la procedura per reimpostare la password di Outlook?"]}
+{"id":"c004","argomento":"helpdesk","lingua":"it","turni":["Come reimposto la password di GitHub?"]}
+{"id":"c005","argomento":"helpdesk","lingua":"it","turni":["Ho dimenticato la password di GitHub: come la cambio?"]}
+{"id":"c006","argomento":"helpdesk","lingua":"it","turni":["Qual è la procedura per reimpostare la password di GitHub?"]}
+{"id":"c007","argomento":"helpdesk","lingua":"it","turni":["Come reimposto la password di Google Workspace?"]}
+{"id":"c008","argomento":"helpdesk","lingua":"it","turni":["Ho dimenticato la password di Google Workspace: come la cambio?"]}
+{"id":"c009","argomento":"helpdesk","lingua":"it","turni":["Qual è la procedura per reimpostare la password di Google Workspace?"]}
 {"id":"c010","argomento":"helpdesk","lingua":"it","turni":["Come reimposto la password di Outlook?","E se lo devo fare dal telefono?"]}
-{"id":"c011","argomento":"helpdesk","lingua":"it","turni":["Come reimposto la password di Teams?","E se lo devo fare dal telefono?"]}
-{"id":"c012","argomento":"helpdesk","lingua":"it","turni":["Come reimposto la password di SharePoint?","E se lo devo fare dal telefono?"]}
+{"id":"c011","argomento":"helpdesk","lingua":"it","turni":["Come reimposto la password di GitHub?","E se lo devo fare dal telefono?"]}
+{"id":"c012","argomento":"helpdesk","lingua":"it","turni":["Come reimposto la password di Google Workspace?","E se lo devo fare dal telefono?"]}
 {"id":"c013","argomento":"helpdesk","lingua":"en","turni":["How do I reset my Outlook password?"]}
 {"id":"c014","argomento":"helpdesk","lingua":"it","turni":["Come collego una stampante di rete al portatile aziendale?"]}
 {"id":"c015","argomento":"helpdesk","lingua":"it","turni":["Qual è il modo per connettere una stampante di rete al computer di lavoro?"]}
-{"id":"c016","argomento":"helpdesk","lingua":"it","turni":["Mi spieghi come si collega una stampante di rete al portatile dell'ufficio?"]}
+{"id":"c016","argomento":"helpdesk","lingua":"it","turni":["Mi spieghi come collegare una stampante di rete al portatile dell'ufficio?"]}
 {"id":"c017","argomento":"helpdesk","lingua":"it","turni":["Come collego un secondo monitor al portatile aziendale?"]}
 {"id":"c018","argomento":"helpdesk","lingua":"it","turni":["Qual è il modo per connettere un secondo monitor al computer di lavoro?"]}
-{"id":"c019","argomento":"helpdesk","lingua":"it","turni":["Mi spieghi come si collega un secondo monitor al portatile dell'ufficio?"]}
+{"id":"c019","argomento":"helpdesk","lingua":"it","turni":["Mi spieghi come collegare un secondo monitor al portatile dell'ufficio?"]}
 {"id":"c020","argomento":"helpdesk","lingua":"it","turni":["Come collego delle cuffie Bluetooth al portatile aziendale?"]}
 {"id":"c021","argomento":"helpdesk","lingua":"it","turni":["Qual è il modo per connettere delle cuffie Bluetooth al computer di lavoro?"]}
-{"id":"c022","argomento":"helpdesk","lingua":"it","turni":["Mi spieghi come si collega delle cuffie Bluetooth al portatile dell'ufficio?"]}
+{"id":"c022","argomento":"helpdesk","lingua":"it","turni":["Mi spieghi come collegare delle cuffie Bluetooth al portatile dell'ufficio?"]}
 {"id":"c023","argomento":"helpdesk","lingua":"it","turni":["Come collego una stampante di rete al portatile aziendale?","E se il portatile ha Linux?"]}
 {"id":"c024","argomento":"helpdesk","lingua":"it","turni":["Come collego un secondo monitor al portatile aziendale?","E se il portatile ha Linux?"]}
 {"id":"c025","argomento":"helpdesk","lingua":"it","turni":["Come collego delle cuffie Bluetooth al portatile aziendale?","E se il portatile ha Linux?"]}
@@ -117,16 +117,16 @@
 {"id":"c117","argomento":"finops","lingua":"en","turni":["How do I set a monthly budget for a team?"]}
 {"id":"c118","argomento":"dati","lingua":"it","turni":["Come calcolo la media della colonna Prezzo in Excel?"]}
 {"id":"c119","argomento":"dati","lingua":"it","turni":["In Excel, che formula uso per la media della colonna Prezzo?"]}
-{"id":"c120","argomento":"dati","lingua":"it","turni":["Come trovo il valore medio della colonna Prezzo su Excel?"]}
-{"id":"c121","argomento":"dati","lingua":"it","turni":["Come calcolo la media della colonna Quantità in Excel?"]}
-{"id":"c122","argomento":"dati","lingua":"it","turni":["In Excel, che formula uso per la media della colonna Quantità?"]}
-{"id":"c123","argomento":"dati","lingua":"it","turni":["Come trovo il valore medio della colonna Quantità su Excel?"]}
-{"id":"c124","argomento":"dati","lingua":"it","turni":["Come calcolo la media della colonna Sconto in Excel?"]}
-{"id":"c125","argomento":"dati","lingua":"it","turni":["In Excel, che formula uso per la media della colonna Sconto?"]}
-{"id":"c126","argomento":"dati","lingua":"it","turni":["Come trovo il valore medio della colonna Sconto su Excel?"]}
-{"id":"c127","argomento":"dati","lingua":"it","turni":["Come calcolo la media della colonna Prezzo in Excel?","E se voglio escludere le celle vuote?"]}
-{"id":"c128","argomento":"dati","lingua":"it","turni":["Come calcolo la media della colonna Quantità in Excel?","E se voglio escludere le celle vuote?"]}
-{"id":"c129","argomento":"dati","lingua":"it","turni":["Come calcolo la media della colonna Sconto in Excel?","E se voglio escludere le celle vuote?"]}
+{"id":"c120","argomento":"dati","lingua":"it","turni":["Come trovo la media della colonna Prezzo su Excel?"]}
+{"id":"c121","argomento":"dati","lingua":"it","turni":["Come calcolo la somma della colonna Prezzo in Excel?"]}
+{"id":"c122","argomento":"dati","lingua":"it","turni":["In Excel, che formula uso per la somma della colonna Prezzo?"]}
+{"id":"c123","argomento":"dati","lingua":"it","turni":["Come trovo la somma della colonna Prezzo su Excel?"]}
+{"id":"c124","argomento":"dati","lingua":"it","turni":["Come calcolo il valore massimo della colonna Prezzo in Excel?"]}
+{"id":"c125","argomento":"dati","lingua":"it","turni":["In Excel, che formula uso per il valore massimo della colonna Prezzo?"]}
+{"id":"c126","argomento":"dati","lingua":"it","turni":["Come trovo il valore massimo della colonna Prezzo su Excel?"]}
+{"id":"c127","argomento":"dati","lingua":"it","turni":["Come calcolo la media della colonna Prezzo in Excel?","E se voglio considerare solo le righe visibili dopo un filtro?"]}
+{"id":"c128","argomento":"dati","lingua":"it","turni":["Come calcolo la somma della colonna Prezzo in Excel?","E se voglio considerare solo le righe visibili dopo un filtro?"]}
+{"id":"c129","argomento":"dati","lingua":"it","turni":["Come calcolo il valore massimo della colonna Prezzo in Excel?","E se voglio considerare solo le righe visibili dopo un filtro?"]}
 {"id":"c130","argomento":"dati","lingua":"en","turni":["How do I calculate the average of the Prezzo column in Excel?"]}
 {"id":"c131","argomento":"dati","lingua":"it","turni":["Scrivi una query SQL che conti gli ordini di oggi."]}
 {"id":"c132","argomento":"dati","lingua":"it","turni":["Mi serve una query SQL per contare gli ordini di oggi."]}

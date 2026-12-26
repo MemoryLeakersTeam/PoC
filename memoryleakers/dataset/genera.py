@@ -141,7 +141,7 @@ def costruisci(modelli: Sequence[Modello] = MODELLI) -> Dataset:
 def scrivi(dataset: Dataset, cartella: Path) -> None:
     cartella.mkdir(parents=True, exist_ok=True)
     righe = "".join(f"{conversazione.model_dump_json()}\n" for conversazione in dataset.conversazioni)
-    (cartella / CONVERSAZIONI).write_text(righe, encoding="utf-8")
+    (cartella / CONVERSAZIONI).write_text(righe, encoding="utf-8", newline="\n")
     with (cartella / COPPIE).open("w", encoding="utf-8", newline="") as file:
         scrittore = csv.writer(file, lineterminator="\n")
         scrittore.writerow(("prima", "seconda", "tipo", "esito"))

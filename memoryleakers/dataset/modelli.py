@@ -22,9 +22,9 @@ MODELLI: tuple[Modello, ...] = (
         domande=(
             "Come reimposto la password di {valore}?",
             "Ho dimenticato la password di {valore}: come la cambio?",
-            "Qual è la procedura per cambiare la password di {valore}?",
+            "Qual è la procedura per reimpostare la password di {valore}?",
         ),
-        valori=("Outlook", "Teams", "SharePoint"),
+        valori=("Outlook", "GitHub", "Google Workspace"),
         seguito="E se lo devo fare dal telefono?",
         in_inglese="How do I reset my Outlook password?",
     ),
@@ -33,7 +33,7 @@ MODELLI: tuple[Modello, ...] = (
         domande=(
             "Come collego {valore} al portatile aziendale?",
             "Qual è il modo per connettere {valore} al computer di lavoro?",
-            "Mi spieghi come si collega {valore} al portatile dell'ufficio?",
+            "Mi spieghi come collegare {valore} al portatile dell'ufficio?",
         ),
         valori=("una stampante di rete", "un secondo monitor", "delle cuffie Bluetooth"),
         seguito="E se il portatile ha Linux?",
@@ -123,12 +123,12 @@ MODELLI: tuple[Modello, ...] = (
     Modello(
         argomento="dati",
         domande=(
-            "Come calcolo la media della colonna {valore} in Excel?",
-            "In Excel, che formula uso per la media della colonna {valore}?",
-            "Come trovo il valore medio della colonna {valore} su Excel?",
+            "Come calcolo {valore} della colonna Prezzo in Excel?",
+            "In Excel, che formula uso per {valore} della colonna Prezzo?",
+            "Come trovo {valore} della colonna Prezzo su Excel?",
         ),
-        valori=("Prezzo", "Quantità", "Sconto"),
-        seguito="E se voglio escludere le celle vuote?",
+        valori=("la media", "la somma", "il valore massimo"),
+        seguito="E se voglio considerare solo le righe visibili dopo un filtro?",
         in_inglese="How do I calculate the average of the Prezzo column in Excel?",
     ),
     Modello(
