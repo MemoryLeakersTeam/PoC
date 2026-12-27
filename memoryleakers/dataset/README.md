@@ -44,10 +44,10 @@ Ogni modello di `modelli.py` ha tre domande con lo stesso significato e tre valo
 Una conversazione per riga:
 
 ```json
-{"id":"c010","argomento":"helpdesk","lingua":"it","turni":["Come reimposto la password di Outlook?","E se lo devo fare dal telefono?"]}
+{"id":"c010","argomento":"helpdesk","lingua":"it","turni":["Come reimposto la password di Outlook?","E se lo devo fare dal telefono?"],"risposta_variabile":false}
 ```
 
-I turni sono solo quelli dell'utente.
+I turni sono solo quelli dell'utente. `risposta_variabile` è `true` per le conversazioni dei modelli la cui risposta giusta cambia con la data o con chi chiede, non solo con il testo: si imposta nel modello, in `modelli.py`.
 
 ### `coppie_attese.csv`
 
@@ -78,7 +78,7 @@ L'esito dipende solo dal tipo:
 ### Che cosa si misura per ora
 
 - **Solo le domande singole.** Le 30 coppie `contesto_diverso` si escludono, quindi la misura usa 150 coppie. La cache di base di LiteLLM unisce tutti i messaggi della conversazione, comprese le risposte, e le risposte del modello simulato sono tutte uguali; in più il dataset non ha ancora hit a più turni. Il risultato sulle chat a più turni sarebbe quindi falsato. Quando si misureranno, si conterà l'ultimo turno.
-- **Due conteggi per le parafrasi.** Le 6 coppie `parafrasi` del modello sulla spesa («Quanto abbiamo speso in modelli AI negli ultimi … giorni?») e le 6 del modello sui riassunti («Riassumi in tre punti …») sono hit per significato. Nel prodotto però la risposta dipende dalla data, dall'utente e dai suoi permessi. La misura si riporta con e senza queste 12 coppie.
+- **Due conteggi per le parafrasi.** Le 6 coppie `parafrasi` del modello sulla spesa («Quanto abbiamo speso in modelli AI negli ultimi … giorni?») e le 6 del modello sui riassunti («Riassumi in tre punti …») sono hit per significato. Nel prodotto però la risposta dipende dalla data, dall'utente e dai suoi permessi. La misura si riporta con e senza queste 12 coppie, che si riconoscono da `risposta_variabile` delle loro conversazioni.
 - **Due numeri, non uno.** Oltre alla quota di hit corretti sul totale degli hit (obiettivo dell'80%, D94), si riporta quanti hit si trovano sulle 90 coppie `parafrasi`. Senza il secondo numero non si vede quanti hit la cache perde.
 
 ## Limiti
