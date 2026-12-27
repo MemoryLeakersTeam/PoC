@@ -1,0 +1,31 @@
+# Cache semantica di base di LiteLLM su Redis, con il modello simulato di
+# config-finto.yaml (Documenti#195). Gli embedding li calcola in locale
+# snowflake-arctic-embed2 su Ollama, scelto nella Documenti#193 perché non c'erano
+# ancora le chiavi AWS (rischio RT2). La soglia 0.85 è provvisoria: vale solo per
+# questo modello e si rimisura con quello su Bedrock.
+
+model_list:
+  - model_name: finto
+    litellm_params:
+      model: openai/finto
+      api_key: chiave-finta
+      mock_response: "Risposta simulata dal proxy del PoC."
+  - model_name: embedding-locale
+    litellm_params:
+      model: ollama/snowflake-arctic-embed2
+      api_base: http://ollama:11434
+
+litellm_settings:
+  cache: true
+  cache_params:
+    type: redis-semantic
+    redis_url: redis://redis:6379
+    similarity_threshold: 0.85
+    redis_semantic_cache_embedding_model: embedding-locale
+    redis_semantic_cache_index_name: poc-cache-semantica
+    ttl: 604800
+    supported_call_types: ["completion", "acompletion"]
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
