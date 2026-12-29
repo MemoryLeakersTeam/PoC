@@ -1,0 +1,3089 @@
+[
+  {
+    "modello": "bge-m3",
+    "prefisso": false,
+    "dimensioni": 1024,
+    "media_per_tipo": {
+      "altra_lingua": 0.9113470351338026,
+      "non_correlata": 0.39826869580740687,
+      "parafrasi": 0.9237854864770784,
+      "simile_diversa": 0.8184947678751484
+    },
+    "auc": 0.7988888888888889,
+    "migliore_150": {
+      "soglia": 0.91,
+      "corretti": 63,
+      "sbagliati": 15,
+      "quota": 0.8076923076923077
+    },
+    "sbagliati_per_tipo": {
+      "altra_lingua": 10,
+      "simile_diversa": 5
+    },
+    "migliore_senza_sensibili": {
+      "soglia": 0.93,
+      "corretti": 43,
+      "sbagliati": 10,
+      "quota": 0.8113207547169812
+    },
+    "senza_altra_lingua": {
+      "coppie": 135,
+      "auc": 0.885679012345679,
+      "trovate_per_quota": {
+        "0.80": 89,
+        "0.90": 73,
+        "0.95": 8
+      },
+      "simile_diversa_servite_con_80_parafrasi": 12
+    },
+    "per_soglia": [
+      {
+        "soglia": 0.5,
+        "corretti": 90,
+        "sbagliati": 45,
+        "quota": 0.6666666666666666
+      },
+      {
+        "soglia": 0.51,
+        "corretti": 90,
+        "sbagliati": 45,
+        "quota": 0.6666666666666666
+      },
+      {
+        "soglia": 0.52,
+        "corretti": 90,
+        "sbagliati": 45,
+        "quota": 0.6666666666666666
+      },
+      {
+        "soglia": 0.53,
+        "corretti": 90,
+        "sbagliati": 45,
+        "quota": 0.6666666666666666
+      },
+      {
+        "soglia": 0.54,
+        "corretti": 90,
+        "sbagliati": 45,
+        "quota": 0.6666666666666666
+      },
+      {
+        "soglia": 0.55,
+        "corretti": 90,
+        "sbagliati": 45,
+        "quota": 0.6666666666666666
+      },
+      {
+        "soglia": 0.56,
+        "corretti": 90,
+        "sbagliati": 44,
+        "quota": 0.6716417910447762
+      },
+      {
+        "soglia": 0.57,
+        "corretti": 90,
+        "sbagliati": 44,
+        "quota": 0.6716417910447762
+      },
+      {
+        "soglia": 0.58,
+        "corretti": 90,
+        "sbagliati": 43,
+        "quota": 0.6766917293233082
+      },
+      {
+        "soglia": 0.59,
+        "corretti": 90,
+        "sbagliati": 43,
+        "quota": 0.6766917293233082
+      },
+      {
+        "soglia": 0.6,
+        "corretti": 90,
+        "sbagliati": 43,
+        "quota": 0.6766917293233082
+      },
+      {
+        "soglia": 0.61,
+        "corretti": 90,
+        "sbagliati": 43,
+        "quota": 0.6766917293233082
+      },
+      {
+        "soglia": 0.62,
+        "corretti": 90,
+        "sbagliati": 43,
+        "quota": 0.6766917293233082
+      },
+      {
+        "soglia": 0.63,
+        "corretti": 90,
+        "sbagliati": 43,
+        "quota": 0.6766917293233082
+      },
+      {
+        "soglia": 0.64,
+        "corretti": 90,
+        "sbagliati": 43,
+        "quota": 0.6766917293233082
+      },
+      {
+        "soglia": 0.65,
+        "corretti": 90,
+        "sbagliati": 43,
+        "quota": 0.6766917293233082
+      },
+      {
+        "soglia": 0.66,
+        "corretti": 90,
+        "sbagliati": 43,
+        "quota": 0.6766917293233082
+      },
+      {
+        "soglia": 0.67,
+        "corretti": 90,
+        "sbagliati": 42,
+        "quota": 0.6818181818181818
+      },
+      {
+        "soglia": 0.68,
+        "corretti": 90,
+        "sbagliati": 40,
+        "quota": 0.6923076923076923
+      },
+      {
+        "soglia": 0.69,
+        "corretti": 90,
+        "sbagliati": 40,
+        "quota": 0.6923076923076923
+      },
+      {
+        "soglia": 0.7,
+        "corretti": 90,
+        "sbagliati": 40,
+        "quota": 0.6923076923076923
+      },
+      {
+        "soglia": 0.71,
+        "corretti": 90,
+        "sbagliati": 40,
+        "quota": 0.6923076923076923
+      },
+      {
+        "soglia": 0.72,
+        "corretti": 90,
+        "sbagliati": 40,
+        "quota": 0.6923076923076923
+      },
+      {
+        "soglia": 0.73,
+        "corretti": 90,
+        "sbagliati": 40,
+        "quota": 0.6923076923076923
+      },
+      {
+        "soglia": 0.74,
+        "corretti": 90,
+        "sbagliati": 40,
+        "quota": 0.6923076923076923
+      },
+      {
+        "soglia": 0.75,
+        "corretti": 89,
+        "sbagliati": 39,
+        "quota": 0.6953125
+      },
+      {
+        "soglia": 0.76,
+        "corretti": 89,
+        "sbagliati": 39,
+        "quota": 0.6953125
+      },
+      {
+        "soglia": 0.77,
+        "corretti": 89,
+        "sbagliati": 38,
+        "quota": 0.7007874015748031
+      },
+      {
+        "soglia": 0.78,
+        "corretti": 89,
+        "sbagliati": 38,
+        "quota": 0.7007874015748031
+      },
+      {
+        "soglia": 0.79,
+        "corretti": 89,
+        "sbagliati": 34,
+        "quota": 0.7235772357723578
+      },
+      {
+        "soglia": 0.8,
+        "corretti": 88,
+        "sbagliati": 32,
+        "quota": 0.7333333333333333
+      },
+      {
+        "soglia": 0.81,
+        "corretti": 88,
+        "sbagliati": 32,
+        "quota": 0.7333333333333333
+      },
+      {
+        "soglia": 0.82,
+        "corretti": 88,
+        "sbagliati": 30,
+        "quota": 0.7457627118644068
+      },
+      {
+        "soglia": 0.83,
+        "corretti": 87,
+        "sbagliati": 29,
+        "quota": 0.75
+      },
+      {
+        "soglia": 0.84,
+        "corretti": 86,
+        "sbagliati": 27,
+        "quota": 0.7610619469026548
+      },
+      {
+        "soglia": 0.85,
+        "corretti": 86,
+        "sbagliati": 27,
+        "quota": 0.7610619469026548
+      },
+      {
+        "soglia": 0.86,
+        "corretti": 81,
+        "sbagliati": 26,
+        "quota": 0.7570093457943925
+      },
+      {
+        "soglia": 0.87,
+        "corretti": 76,
+        "sbagliati": 23,
+        "quota": 0.7676767676767676
+      },
+      {
+        "soglia": 0.88,
+        "corretti": 73,
+        "sbagliati": 21,
+        "quota": 0.776595744680851
+      },
+      {
+        "soglia": 0.89,
+        "corretti": 73,
+        "sbagliati": 20,
+        "quota": 0.7849462365591398
+      },
+      {
+        "soglia": 0.9,
+        "corretti": 67,
+        "sbagliati": 18,
+        "quota": 0.788235294117647
+      },
+      {
+        "soglia": 0.91,
+        "corretti": 63,
+        "sbagliati": 15,
+        "quota": 0.8076923076923077
+      },
+      {
+        "soglia": 0.92,
+        "corretti": 54,
+        "sbagliati": 14,
+        "quota": 0.7941176470588235
+      },
+      {
+        "soglia": 0.93,
+        "corretti": 45,
+        "sbagliati": 10,
+        "quota": 0.8181818181818182
+      },
+      {
+        "soglia": 0.94,
+        "corretti": 37,
+        "sbagliati": 10,
+        "quota": 0.7872340425531915
+      },
+      {
+        "soglia": 0.95,
+        "corretti": 27,
+        "sbagliati": 6,
+        "quota": 0.8181818181818182
+      },
+      {
+        "soglia": 0.96,
+        "corretti": 16,
+        "sbagliati": 5,
+        "quota": 0.7619047619047619
+      },
+      {
+        "soglia": 0.97,
+        "corretti": 13,
+        "sbagliati": 3,
+        "quota": 0.8125
+      },
+      {
+        "soglia": 0.98,
+        "corretti": 8,
+        "sbagliati": 1,
+        "quota": 0.8888888888888888
+      },
+      {
+        "soglia": 0.99,
+        "corretti": 4,
+        "sbagliati": 0,
+        "quota": 1.0
+      }
+    ],
+    "latenza_ms": {
+      "p50": 17.058992499983106,
+      "p90": 18.198939199993447
+    }
+  },
+  {
+    "modello": "paraphrase-multilingual",
+    "prefisso": false,
+    "dimensioni": 768,
+    "media_per_tipo": {
+      "altra_lingua": 0.9342674504828139,
+      "non_correlata": 0.10914838395331841,
+      "parafrasi": 0.9238563054207376,
+      "simile_diversa": 0.732438368050024
+    },
+    "auc": 0.7818518518518518,
+    "migliore_150": {
+      "soglia": 0.94,
+      "corretti": 46,
+      "sbagliati": 11,
+      "quota": 0.8070175438596491
+    },
+    "sbagliati_per_tipo": {
+      "altra_lingua": 9,
+      "simile_diversa": 2
+    },
+    "migliore_senza_sensibili": {
+      "soglia": 0.95,
+      "corretti": 33,
+      "sbagliati": 8,
+      "quota": 0.8048780487804879
+    },
+    "senza_altra_lingua": {
+      "coppie": 135,
+      "auc": 0.9024691358024691,
+      "trovate_per_quota": {
+        "0.80": 89,
+        "0.90": 81,
+        "0.95": 46
+      },
+      "simile_diversa_servite_con_80_parafrasi": 9
+    },
+    "per_soglia": [
+      {
+        "soglia": 0.5,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.51,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.52,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.53,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.54,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.55,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.56,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.57,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.58,
+        "corretti": 89,
+        "sbagliati": 41,
+        "quota": 0.6846153846153846
+      },
+      {
+        "soglia": 0.59,
+        "corretti": 89,
+        "sbagliati": 40,
+        "quota": 0.689922480620155
+      },
+      {
+        "soglia": 0.6,
+        "corretti": 89,
+        "sbagliati": 38,
+        "quota": 0.7007874015748031
+      },
+      {
+        "soglia": 0.61,
+        "corretti": 89,
+        "sbagliati": 38,
+        "quota": 0.7007874015748031
+      },
+      {
+        "soglia": 0.62,
+        "corretti": 89,
+        "sbagliati": 38,
+        "quota": 0.7007874015748031
+      },
+      {
+        "soglia": 0.63,
+        "corretti": 89,
+        "sbagliati": 38,
+        "quota": 0.7007874015748031
+      },
+      {
+        "soglia": 0.64,
+        "corretti": 89,
+        "sbagliati": 35,
+        "quota": 0.717741935483871
+      },
+      {
+        "soglia": 0.65,
+        "corretti": 89,
+        "sbagliati": 34,
+        "quota": 0.7235772357723578
+      },
+      {
+        "soglia": 0.66,
+        "corretti": 89,
+        "sbagliati": 33,
+        "quota": 0.7295081967213115
+      },
+      {
+        "soglia": 0.67,
+        "corretti": 89,
+        "sbagliati": 33,
+        "quota": 0.7295081967213115
+      },
+      {
+        "soglia": 0.68,
+        "corretti": 89,
+        "sbagliati": 32,
+        "quota": 0.7355371900826446
+      },
+      {
+        "soglia": 0.69,
+        "corretti": 89,
+        "sbagliati": 32,
+        "quota": 0.7355371900826446
+      },
+      {
+        "soglia": 0.7,
+        "corretti": 89,
+        "sbagliati": 32,
+        "quota": 0.7355371900826446
+      },
+      {
+        "soglia": 0.71,
+        "corretti": 89,
+        "sbagliati": 32,
+        "quota": 0.7355371900826446
+      },
+      {
+        "soglia": 0.72,
+        "corretti": 89,
+        "sbagliati": 32,
+        "quota": 0.7355371900826446
+      },
+      {
+        "soglia": 0.73,
+        "corretti": 88,
+        "sbagliati": 31,
+        "quota": 0.7394957983193278
+      },
+      {
+        "soglia": 0.74,
+        "corretti": 88,
+        "sbagliati": 31,
+        "quota": 0.7394957983193278
+      },
+      {
+        "soglia": 0.75,
+        "corretti": 87,
+        "sbagliati": 30,
+        "quota": 0.7435897435897436
+      },
+      {
+        "soglia": 0.76,
+        "corretti": 86,
+        "sbagliati": 29,
+        "quota": 0.7478260869565218
+      },
+      {
+        "soglia": 0.77,
+        "corretti": 86,
+        "sbagliati": 28,
+        "quota": 0.7543859649122807
+      },
+      {
+        "soglia": 0.78,
+        "corretti": 85,
+        "sbagliati": 28,
+        "quota": 0.7522123893805309
+      },
+      {
+        "soglia": 0.79,
+        "corretti": 83,
+        "sbagliati": 28,
+        "quota": 0.7477477477477478
+      },
+      {
+        "soglia": 0.8,
+        "corretti": 83,
+        "sbagliati": 27,
+        "quota": 0.7545454545454545
+      },
+      {
+        "soglia": 0.81,
+        "corretti": 83,
+        "sbagliati": 27,
+        "quota": 0.7545454545454545
+      },
+      {
+        "soglia": 0.82,
+        "corretti": 82,
+        "sbagliati": 27,
+        "quota": 0.7522935779816514
+      },
+      {
+        "soglia": 0.83,
+        "corretti": 82,
+        "sbagliati": 26,
+        "quota": 0.7592592592592593
+      },
+      {
+        "soglia": 0.84,
+        "corretti": 81,
+        "sbagliati": 24,
+        "quota": 0.7714285714285715
+      },
+      {
+        "soglia": 0.85,
+        "corretti": 81,
+        "sbagliati": 24,
+        "quota": 0.7714285714285715
+      },
+      {
+        "soglia": 0.86,
+        "corretti": 81,
+        "sbagliati": 24,
+        "quota": 0.7714285714285715
+      },
+      {
+        "soglia": 0.87,
+        "corretti": 81,
+        "sbagliati": 22,
+        "quota": 0.7864077669902912
+      },
+      {
+        "soglia": 0.88,
+        "corretti": 80,
+        "sbagliati": 21,
+        "quota": 0.7920792079207921
+      },
+      {
+        "soglia": 0.89,
+        "corretti": 78,
+        "sbagliati": 20,
+        "quota": 0.7959183673469388
+      },
+      {
+        "soglia": 0.9,
+        "corretti": 76,
+        "sbagliati": 20,
+        "quota": 0.7916666666666666
+      },
+      {
+        "soglia": 0.91,
+        "corretti": 71,
+        "sbagliati": 20,
+        "quota": 0.7802197802197802
+      },
+      {
+        "soglia": 0.92,
+        "corretti": 63,
+        "sbagliati": 19,
+        "quota": 0.7682926829268293
+      },
+      {
+        "soglia": 0.93,
+        "corretti": 54,
+        "sbagliati": 15,
+        "quota": 0.782608695652174
+      },
+      {
+        "soglia": 0.94,
+        "corretti": 46,
+        "sbagliati": 11,
+        "quota": 0.8070175438596491
+      },
+      {
+        "soglia": 0.95,
+        "corretti": 36,
+        "sbagliati": 8,
+        "quota": 0.8181818181818182
+      },
+      {
+        "soglia": 0.96,
+        "corretti": 21,
+        "sbagliati": 7,
+        "quota": 0.75
+      },
+      {
+        "soglia": 0.97,
+        "corretti": 15,
+        "sbagliati": 6,
+        "quota": 0.7142857142857143
+      },
+      {
+        "soglia": 0.98,
+        "corretti": 4,
+        "sbagliati": 3,
+        "quota": 0.5714285714285714
+      },
+      {
+        "soglia": 0.99,
+        "corretti": 3,
+        "sbagliati": 0,
+        "quota": 1.0
+      }
+    ],
+    "latenza_ms": {
+      "p50": 6.639346500008969,
+      "p90": 7.15157559999966
+    }
+  },
+  {
+    "modello": "granite-embedding:278m",
+    "prefisso": false,
+    "dimensioni": 768,
+    "media_per_tipo": {
+      "altra_lingua": 0.9238533220850002,
+      "non_correlata": 0.4595556940427989,
+      "parafrasi": 0.9190995935514734,
+      "simile_diversa": 0.8304135931239521
+    },
+    "auc": 0.7707407407407407,
+    "migliore_150": {
+      "soglia": 0.94,
+      "corretti": 34,
+      "sbagliati": 8,
+      "quota": 0.8095238095238095
+    },
+    "sbagliati_per_tipo": {
+      "altra_lingua": 5,
+      "simile_diversa": 3
+    },
+    "migliore_senza_sensibili": {
+      "soglia": 0.96,
+      "corretti": 14,
+      "sbagliati": 3,
+      "quota": 0.8235294117647058
+    },
+    "senza_altra_lingua": {
+      "coppie": 135,
+      "auc": 0.8679012345679012,
+      "trovate_per_quota": {
+        "0.80": 87,
+        "0.90": 73,
+        "0.95": 19
+      },
+      "simile_diversa_servite_con_80_parafrasi": 13
+    },
+    "per_soglia": [
+      {
+        "soglia": 0.5,
+        "corretti": 90,
+        "sbagliati": 49,
+        "quota": 0.6474820143884892
+      },
+      {
+        "soglia": 0.51,
+        "corretti": 90,
+        "sbagliati": 49,
+        "quota": 0.6474820143884892
+      },
+      {
+        "soglia": 0.52,
+        "corretti": 90,
+        "sbagliati": 49,
+        "quota": 0.6474820143884892
+      },
+      {
+        "soglia": 0.53,
+        "corretti": 90,
+        "sbagliati": 49,
+        "quota": 0.6474820143884892
+      },
+      {
+        "soglia": 0.54,
+        "corretti": 90,
+        "sbagliati": 47,
+        "quota": 0.656934306569343
+      },
+      {
+        "soglia": 0.55,
+        "corretti": 90,
+        "sbagliati": 47,
+        "quota": 0.656934306569343
+      },
+      {
+        "soglia": 0.56,
+        "corretti": 90,
+        "sbagliati": 47,
+        "quota": 0.656934306569343
+      },
+      {
+        "soglia": 0.57,
+        "corretti": 90,
+        "sbagliati": 47,
+        "quota": 0.656934306569343
+      },
+      {
+        "soglia": 0.58,
+        "corretti": 90,
+        "sbagliati": 47,
+        "quota": 0.656934306569343
+      },
+      {
+        "soglia": 0.59,
+        "corretti": 90,
+        "sbagliati": 46,
+        "quota": 0.6617647058823529
+      },
+      {
+        "soglia": 0.6,
+        "corretti": 90,
+        "sbagliati": 46,
+        "quota": 0.6617647058823529
+      },
+      {
+        "soglia": 0.61,
+        "corretti": 90,
+        "sbagliati": 45,
+        "quota": 0.6666666666666666
+      },
+      {
+        "soglia": 0.62,
+        "corretti": 90,
+        "sbagliati": 44,
+        "quota": 0.6716417910447762
+      },
+      {
+        "soglia": 0.63,
+        "corretti": 90,
+        "sbagliati": 43,
+        "quota": 0.6766917293233082
+      },
+      {
+        "soglia": 0.64,
+        "corretti": 90,
+        "sbagliati": 43,
+        "quota": 0.6766917293233082
+      },
+      {
+        "soglia": 0.65,
+        "corretti": 90,
+        "sbagliati": 43,
+        "quota": 0.6766917293233082
+      },
+      {
+        "soglia": 0.66,
+        "corretti": 90,
+        "sbagliati": 43,
+        "quota": 0.6766917293233082
+      },
+      {
+        "soglia": 0.67,
+        "corretti": 90,
+        "sbagliati": 43,
+        "quota": 0.6766917293233082
+      },
+      {
+        "soglia": 0.68,
+        "corretti": 90,
+        "sbagliati": 42,
+        "quota": 0.6818181818181818
+      },
+      {
+        "soglia": 0.69,
+        "corretti": 90,
+        "sbagliati": 42,
+        "quota": 0.6818181818181818
+      },
+      {
+        "soglia": 0.7,
+        "corretti": 90,
+        "sbagliati": 42,
+        "quota": 0.6818181818181818
+      },
+      {
+        "soglia": 0.71,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.72,
+        "corretti": 90,
+        "sbagliati": 40,
+        "quota": 0.6923076923076923
+      },
+      {
+        "soglia": 0.73,
+        "corretti": 90,
+        "sbagliati": 40,
+        "quota": 0.6923076923076923
+      },
+      {
+        "soglia": 0.74,
+        "corretti": 90,
+        "sbagliati": 40,
+        "quota": 0.6923076923076923
+      },
+      {
+        "soglia": 0.75,
+        "corretti": 90,
+        "sbagliati": 40,
+        "quota": 0.6923076923076923
+      },
+      {
+        "soglia": 0.76,
+        "corretti": 88,
+        "sbagliati": 38,
+        "quota": 0.6984126984126984
+      },
+      {
+        "soglia": 0.77,
+        "corretti": 87,
+        "sbagliati": 37,
+        "quota": 0.7016129032258065
+      },
+      {
+        "soglia": 0.78,
+        "corretti": 87,
+        "sbagliati": 37,
+        "quota": 0.7016129032258065
+      },
+      {
+        "soglia": 0.79,
+        "corretti": 87,
+        "sbagliati": 37,
+        "quota": 0.7016129032258065
+      },
+      {
+        "soglia": 0.8,
+        "corretti": 87,
+        "sbagliati": 35,
+        "quota": 0.7131147540983607
+      },
+      {
+        "soglia": 0.81,
+        "corretti": 86,
+        "sbagliati": 34,
+        "quota": 0.7166666666666667
+      },
+      {
+        "soglia": 0.82,
+        "corretti": 86,
+        "sbagliati": 32,
+        "quota": 0.7288135593220338
+      },
+      {
+        "soglia": 0.83,
+        "corretti": 85,
+        "sbagliati": 31,
+        "quota": 0.7327586206896551
+      },
+      {
+        "soglia": 0.84,
+        "corretti": 83,
+        "sbagliati": 31,
+        "quota": 0.7280701754385965
+      },
+      {
+        "soglia": 0.85,
+        "corretti": 82,
+        "sbagliati": 29,
+        "quota": 0.7387387387387387
+      },
+      {
+        "soglia": 0.86,
+        "corretti": 81,
+        "sbagliati": 28,
+        "quota": 0.7431192660550459
+      },
+      {
+        "soglia": 0.87,
+        "corretti": 80,
+        "sbagliati": 27,
+        "quota": 0.7476635514018691
+      },
+      {
+        "soglia": 0.88,
+        "corretti": 76,
+        "sbagliati": 23,
+        "quota": 0.7676767676767676
+      },
+      {
+        "soglia": 0.89,
+        "corretti": 71,
+        "sbagliati": 20,
+        "quota": 0.7802197802197802
+      },
+      {
+        "soglia": 0.9,
+        "corretti": 65,
+        "sbagliati": 18,
+        "quota": 0.7831325301204819
+      },
+      {
+        "soglia": 0.91,
+        "corretti": 60,
+        "sbagliati": 17,
+        "quota": 0.7792207792207793
+      },
+      {
+        "soglia": 0.92,
+        "corretti": 53,
+        "sbagliati": 16,
+        "quota": 0.7681159420289855
+      },
+      {
+        "soglia": 0.93,
+        "corretti": 41,
+        "sbagliati": 14,
+        "quota": 0.7454545454545455
+      },
+      {
+        "soglia": 0.94,
+        "corretti": 34,
+        "sbagliati": 8,
+        "quota": 0.8095238095238095
+      },
+      {
+        "soglia": 0.95,
+        "corretti": 21,
+        "sbagliati": 5,
+        "quota": 0.8076923076923077
+      },
+      {
+        "soglia": 0.96,
+        "corretti": 18,
+        "sbagliati": 3,
+        "quota": 0.8571428571428571
+      },
+      {
+        "soglia": 0.97,
+        "corretti": 8,
+        "sbagliati": 2,
+        "quota": 0.8
+      },
+      {
+        "soglia": 0.98,
+        "corretti": 6,
+        "sbagliati": 1,
+        "quota": 0.8571428571428571
+      },
+      {
+        "soglia": 0.99,
+        "corretti": 3,
+        "sbagliati": 0,
+        "quota": 1.0
+      }
+    ],
+    "latenza_ms": {
+      "p50": 6.491370000020424,
+      "p90": 6.954296700013174
+    }
+  },
+  {
+    "modello": "nomic-embed-text-v2-moe",
+    "prefisso": false,
+    "dimensioni": 768,
+    "media_per_tipo": {
+      "altra_lingua": 0.8477533048736954,
+      "non_correlata": 0.19783186159306457,
+      "parafrasi": 0.8911058358472821,
+      "simile_diversa": 0.7316985050316843
+    },
+    "auc": 0.8107407407407408,
+    "migliore_150": {
+      "soglia": 0.86,
+      "corretti": 69,
+      "sbagliati": 14,
+      "quota": 0.8313253012048193
+    },
+    "sbagliati_per_tipo": {
+      "altra_lingua": 8,
+      "simile_diversa": 6
+    },
+    "migliore_senza_sensibili": {
+      "soglia": 0.86,
+      "corretti": 57,
+      "sbagliati": 14,
+      "quota": 0.8028169014084507
+    },
+    "senza_altra_lingua": {
+      "coppie": 135,
+      "auc": 0.8627160493827161,
+      "trovate_per_quota": {
+        "0.80": 89,
+        "0.90": 69,
+        "0.95": 7
+      },
+      "simile_diversa_servite_con_80_parafrasi": 14
+    },
+    "per_soglia": [
+      {
+        "soglia": 0.5,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.51,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.52,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.53,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.54,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.55,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.56,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.57,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.58,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.59,
+        "corretti": 90,
+        "sbagliati": 39,
+        "quota": 0.6976744186046512
+      },
+      {
+        "soglia": 0.6,
+        "corretti": 90,
+        "sbagliati": 38,
+        "quota": 0.703125
+      },
+      {
+        "soglia": 0.61,
+        "corretti": 90,
+        "sbagliati": 38,
+        "quota": 0.703125
+      },
+      {
+        "soglia": 0.62,
+        "corretti": 89,
+        "sbagliati": 38,
+        "quota": 0.7007874015748031
+      },
+      {
+        "soglia": 0.63,
+        "corretti": 89,
+        "sbagliati": 37,
+        "quota": 0.7063492063492064
+      },
+      {
+        "soglia": 0.64,
+        "corretti": 89,
+        "sbagliati": 36,
+        "quota": 0.712
+      },
+      {
+        "soglia": 0.65,
+        "corretti": 89,
+        "sbagliati": 34,
+        "quota": 0.7235772357723578
+      },
+      {
+        "soglia": 0.66,
+        "corretti": 89,
+        "sbagliati": 33,
+        "quota": 0.7295081967213115
+      },
+      {
+        "soglia": 0.67,
+        "corretti": 89,
+        "sbagliati": 32,
+        "quota": 0.7355371900826446
+      },
+      {
+        "soglia": 0.68,
+        "corretti": 88,
+        "sbagliati": 32,
+        "quota": 0.7333333333333333
+      },
+      {
+        "soglia": 0.69,
+        "corretti": 87,
+        "sbagliati": 32,
+        "quota": 0.7310924369747899
+      },
+      {
+        "soglia": 0.7,
+        "corretti": 87,
+        "sbagliati": 32,
+        "quota": 0.7310924369747899
+      },
+      {
+        "soglia": 0.71,
+        "corretti": 87,
+        "sbagliati": 32,
+        "quota": 0.7310924369747899
+      },
+      {
+        "soglia": 0.72,
+        "corretti": 87,
+        "sbagliati": 31,
+        "quota": 0.7372881355932204
+      },
+      {
+        "soglia": 0.73,
+        "corretti": 87,
+        "sbagliati": 31,
+        "quota": 0.7372881355932204
+      },
+      {
+        "soglia": 0.74,
+        "corretti": 86,
+        "sbagliati": 30,
+        "quota": 0.7413793103448276
+      },
+      {
+        "soglia": 0.75,
+        "corretti": 85,
+        "sbagliati": 30,
+        "quota": 0.7391304347826086
+      },
+      {
+        "soglia": 0.76,
+        "corretti": 85,
+        "sbagliati": 29,
+        "quota": 0.7456140350877193
+      },
+      {
+        "soglia": 0.77,
+        "corretti": 85,
+        "sbagliati": 28,
+        "quota": 0.7522123893805309
+      },
+      {
+        "soglia": 0.78,
+        "corretti": 82,
+        "sbagliati": 26,
+        "quota": 0.7592592592592593
+      },
+      {
+        "soglia": 0.79,
+        "corretti": 81,
+        "sbagliati": 26,
+        "quota": 0.7570093457943925
+      },
+      {
+        "soglia": 0.8,
+        "corretti": 79,
+        "sbagliati": 25,
+        "quota": 0.7596153846153846
+      },
+      {
+        "soglia": 0.81,
+        "corretti": 77,
+        "sbagliati": 23,
+        "quota": 0.77
+      },
+      {
+        "soglia": 0.82,
+        "corretti": 77,
+        "sbagliati": 23,
+        "quota": 0.77
+      },
+      {
+        "soglia": 0.83,
+        "corretti": 74,
+        "sbagliati": 20,
+        "quota": 0.7872340425531915
+      },
+      {
+        "soglia": 0.84,
+        "corretti": 73,
+        "sbagliati": 19,
+        "quota": 0.7934782608695652
+      },
+      {
+        "soglia": 0.85,
+        "corretti": 70,
+        "sbagliati": 19,
+        "quota": 0.7865168539325843
+      },
+      {
+        "soglia": 0.86,
+        "corretti": 69,
+        "sbagliati": 14,
+        "quota": 0.8313253012048193
+      },
+      {
+        "soglia": 0.87,
+        "corretti": 67,
+        "sbagliati": 12,
+        "quota": 0.8481012658227848
+      },
+      {
+        "soglia": 0.88,
+        "corretti": 64,
+        "sbagliati": 12,
+        "quota": 0.8421052631578947
+      },
+      {
+        "soglia": 0.89,
+        "corretti": 58,
+        "sbagliati": 12,
+        "quota": 0.8285714285714286
+      },
+      {
+        "soglia": 0.9,
+        "corretti": 56,
+        "sbagliati": 10,
+        "quota": 0.8484848484848485
+      },
+      {
+        "soglia": 0.91,
+        "corretti": 46,
+        "sbagliati": 9,
+        "quota": 0.8363636363636363
+      },
+      {
+        "soglia": 0.92,
+        "corretti": 34,
+        "sbagliati": 9,
+        "quota": 0.7906976744186046
+      },
+      {
+        "soglia": 0.93,
+        "corretti": 22,
+        "sbagliati": 7,
+        "quota": 0.7586206896551724
+      },
+      {
+        "soglia": 0.94,
+        "corretti": 18,
+        "sbagliati": 6,
+        "quota": 0.75
+      },
+      {
+        "soglia": 0.95,
+        "corretti": 17,
+        "sbagliati": 4,
+        "quota": 0.8095238095238095
+      },
+      {
+        "soglia": 0.96,
+        "corretti": 12,
+        "sbagliati": 1,
+        "quota": 0.9230769230769231
+      },
+      {
+        "soglia": 0.97,
+        "corretti": 5,
+        "sbagliati": 0,
+        "quota": 1.0
+      },
+      {
+        "soglia": 0.98,
+        "corretti": 3,
+        "sbagliati": 0,
+        "quota": 1.0
+      },
+      {
+        "soglia": 0.99,
+        "corretti": 2,
+        "sbagliati": 0,
+        "quota": 1.0
+      }
+    ],
+    "latenza_ms": {
+      "p50": 13.815211499974112,
+      "p90": 14.361697899954606
+    }
+  },
+  {
+    "modello": "nomic-embed-text-v2-moe",
+    "prefisso": true,
+    "dimensioni": 768,
+    "media_per_tipo": {
+      "altra_lingua": 0.8321115526934588,
+      "non_correlata": 0.20977146722762172,
+      "parafrasi": 0.8798748184705513,
+      "simile_diversa": 0.7368592300426999
+    },
+    "auc": 0.8038888888888889,
+    "migliore_150": {
+      "soglia": 0.85,
+      "corretti": 72,
+      "sbagliati": 15,
+      "quota": 0.8275862068965517
+    },
+    "sbagliati_per_tipo": {
+      "altra_lingua": 8,
+      "simile_diversa": 7
+    },
+    "migliore_senza_sensibili": {
+      "soglia": 0.85,
+      "corretti": 60,
+      "sbagliati": 15,
+      "quota": 0.8
+    },
+    "senza_altra_lingua": {
+      "coppie": 135,
+      "auc": 0.8493827160493828,
+      "trovate_per_quota": {
+        "0.80": 87,
+        "0.90": 72,
+        "0.95": 12
+      },
+      "simile_diversa_servite_con_80_parafrasi": 16
+    },
+    "per_soglia": [
+      {
+        "soglia": 0.5,
+        "corretti": 90,
+        "sbagliati": 42,
+        "quota": 0.6818181818181818
+      },
+      {
+        "soglia": 0.51,
+        "corretti": 90,
+        "sbagliati": 42,
+        "quota": 0.6818181818181818
+      },
+      {
+        "soglia": 0.52,
+        "corretti": 90,
+        "sbagliati": 42,
+        "quota": 0.6818181818181818
+      },
+      {
+        "soglia": 0.53,
+        "corretti": 90,
+        "sbagliati": 42,
+        "quota": 0.6818181818181818
+      },
+      {
+        "soglia": 0.54,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.55,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.56,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.57,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.58,
+        "corretti": 90,
+        "sbagliati": 40,
+        "quota": 0.6923076923076923
+      },
+      {
+        "soglia": 0.59,
+        "corretti": 89,
+        "sbagliati": 40,
+        "quota": 0.689922480620155
+      },
+      {
+        "soglia": 0.6,
+        "corretti": 89,
+        "sbagliati": 40,
+        "quota": 0.689922480620155
+      },
+      {
+        "soglia": 0.61,
+        "corretti": 88,
+        "sbagliati": 40,
+        "quota": 0.6875
+      },
+      {
+        "soglia": 0.62,
+        "corretti": 88,
+        "sbagliati": 40,
+        "quota": 0.6875
+      },
+      {
+        "soglia": 0.63,
+        "corretti": 88,
+        "sbagliati": 39,
+        "quota": 0.6929133858267716
+      },
+      {
+        "soglia": 0.64,
+        "corretti": 87,
+        "sbagliati": 36,
+        "quota": 0.7073170731707317
+      },
+      {
+        "soglia": 0.65,
+        "corretti": 87,
+        "sbagliati": 35,
+        "quota": 0.7131147540983607
+      },
+      {
+        "soglia": 0.66,
+        "corretti": 87,
+        "sbagliati": 34,
+        "quota": 0.71900826446281
+      },
+      {
+        "soglia": 0.67,
+        "corretti": 86,
+        "sbagliati": 34,
+        "quota": 0.7166666666666667
+      },
+      {
+        "soglia": 0.68,
+        "corretti": 85,
+        "sbagliati": 34,
+        "quota": 0.7142857142857143
+      },
+      {
+        "soglia": 0.69,
+        "corretti": 84,
+        "sbagliati": 34,
+        "quota": 0.711864406779661
+      },
+      {
+        "soglia": 0.7,
+        "corretti": 83,
+        "sbagliati": 32,
+        "quota": 0.7217391304347827
+      },
+      {
+        "soglia": 0.71,
+        "corretti": 82,
+        "sbagliati": 31,
+        "quota": 0.7256637168141593
+      },
+      {
+        "soglia": 0.72,
+        "corretti": 82,
+        "sbagliati": 29,
+        "quota": 0.7387387387387387
+      },
+      {
+        "soglia": 0.73,
+        "corretti": 82,
+        "sbagliati": 28,
+        "quota": 0.7454545454545455
+      },
+      {
+        "soglia": 0.74,
+        "corretti": 82,
+        "sbagliati": 28,
+        "quota": 0.7454545454545455
+      },
+      {
+        "soglia": 0.75,
+        "corretti": 82,
+        "sbagliati": 27,
+        "quota": 0.7522935779816514
+      },
+      {
+        "soglia": 0.76,
+        "corretti": 82,
+        "sbagliati": 27,
+        "quota": 0.7522935779816514
+      },
+      {
+        "soglia": 0.77,
+        "corretti": 80,
+        "sbagliati": 27,
+        "quota": 0.7476635514018691
+      },
+      {
+        "soglia": 0.78,
+        "corretti": 76,
+        "sbagliati": 27,
+        "quota": 0.7378640776699029
+      },
+      {
+        "soglia": 0.79,
+        "corretti": 75,
+        "sbagliati": 27,
+        "quota": 0.7352941176470589
+      },
+      {
+        "soglia": 0.8,
+        "corretti": 73,
+        "sbagliati": 24,
+        "quota": 0.7525773195876289
+      },
+      {
+        "soglia": 0.81,
+        "corretti": 72,
+        "sbagliati": 22,
+        "quota": 0.7659574468085106
+      },
+      {
+        "soglia": 0.82,
+        "corretti": 72,
+        "sbagliati": 21,
+        "quota": 0.7741935483870968
+      },
+      {
+        "soglia": 0.83,
+        "corretti": 72,
+        "sbagliati": 19,
+        "quota": 0.7912087912087912
+      },
+      {
+        "soglia": 0.84,
+        "corretti": 72,
+        "sbagliati": 18,
+        "quota": 0.8
+      },
+      {
+        "soglia": 0.85,
+        "corretti": 72,
+        "sbagliati": 15,
+        "quota": 0.8275862068965517
+      },
+      {
+        "soglia": 0.86,
+        "corretti": 68,
+        "sbagliati": 14,
+        "quota": 0.8292682926829268
+      },
+      {
+        "soglia": 0.87,
+        "corretti": 65,
+        "sbagliati": 12,
+        "quota": 0.8441558441558441
+      },
+      {
+        "soglia": 0.88,
+        "corretti": 57,
+        "sbagliati": 11,
+        "quota": 0.8382352941176471
+      },
+      {
+        "soglia": 0.89,
+        "corretti": 54,
+        "sbagliati": 10,
+        "quota": 0.84375
+      },
+      {
+        "soglia": 0.9,
+        "corretti": 47,
+        "sbagliati": 9,
+        "quota": 0.8392857142857143
+      },
+      {
+        "soglia": 0.91,
+        "corretti": 42,
+        "sbagliati": 8,
+        "quota": 0.84
+      },
+      {
+        "soglia": 0.92,
+        "corretti": 36,
+        "sbagliati": 7,
+        "quota": 0.8372093023255814
+      },
+      {
+        "soglia": 0.93,
+        "corretti": 27,
+        "sbagliati": 7,
+        "quota": 0.7941176470588235
+      },
+      {
+        "soglia": 0.94,
+        "corretti": 24,
+        "sbagliati": 6,
+        "quota": 0.8
+      },
+      {
+        "soglia": 0.95,
+        "corretti": 16,
+        "sbagliati": 3,
+        "quota": 0.8421052631578947
+      },
+      {
+        "soglia": 0.96,
+        "corretti": 12,
+        "sbagliati": 1,
+        "quota": 0.9230769230769231
+      },
+      {
+        "soglia": 0.97,
+        "corretti": 5,
+        "sbagliati": 0,
+        "quota": 1.0
+      },
+      {
+        "soglia": 0.98,
+        "corretti": 2,
+        "sbagliati": 0,
+        "quota": 1.0
+      },
+      {
+        "soglia": 0.99,
+        "corretti": 2,
+        "sbagliati": 0,
+        "quota": 1.0
+      }
+    ],
+    "latenza_ms": null
+  },
+  {
+    "modello": "snowflake-arctic-embed2",
+    "prefisso": false,
+    "dimensioni": 1024,
+    "media_per_tipo": {
+      "altra_lingua": 0.8835403519975545,
+      "non_correlata": 0.23955090658554157,
+      "parafrasi": 0.9221224240009527,
+      "simile_diversa": 0.7422690946349463
+    },
+    "auc": 0.8711111111111111,
+    "migliore_150": {
+      "soglia": 0.85,
+      "corretti": 84,
+      "sbagliati": 21,
+      "quota": 0.8
+    },
+    "sbagliati_per_tipo": {
+      "altra_lingua": 12,
+      "simile_diversa": 9
+    },
+    "migliore_senza_sensibili": {
+      "soglia": 0.87,
+      "corretti": 69,
+      "sbagliati": 15,
+      "quota": 0.8214285714285714
+    },
+    "senza_altra_lingua": {
+      "coppie": 135,
+      "auc": 0.937037037037037,
+      "trovate_per_quota": {
+        "0.80": 90,
+        "0.90": 85,
+        "0.95": 81
+      },
+      "simile_diversa_servite_con_80_parafrasi": 4
+    },
+    "per_soglia": [
+      {
+        "soglia": 0.5,
+        "corretti": 90,
+        "sbagliati": 42,
+        "quota": 0.6818181818181818
+      },
+      {
+        "soglia": 0.51,
+        "corretti": 90,
+        "sbagliati": 42,
+        "quota": 0.6818181818181818
+      },
+      {
+        "soglia": 0.52,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.53,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.54,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.55,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.56,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.57,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.58,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.59,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.6,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.61,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.62,
+        "corretti": 90,
+        "sbagliati": 40,
+        "quota": 0.6923076923076923
+      },
+      {
+        "soglia": 0.63,
+        "corretti": 90,
+        "sbagliati": 40,
+        "quota": 0.6923076923076923
+      },
+      {
+        "soglia": 0.64,
+        "corretti": 90,
+        "sbagliati": 37,
+        "quota": 0.7086614173228346
+      },
+      {
+        "soglia": 0.65,
+        "corretti": 90,
+        "sbagliati": 37,
+        "quota": 0.7086614173228346
+      },
+      {
+        "soglia": 0.66,
+        "corretti": 90,
+        "sbagliati": 37,
+        "quota": 0.7086614173228346
+      },
+      {
+        "soglia": 0.67,
+        "corretti": 90,
+        "sbagliati": 37,
+        "quota": 0.7086614173228346
+      },
+      {
+        "soglia": 0.68,
+        "corretti": 90,
+        "sbagliati": 37,
+        "quota": 0.7086614173228346
+      },
+      {
+        "soglia": 0.69,
+        "corretti": 90,
+        "sbagliati": 35,
+        "quota": 0.72
+      },
+      {
+        "soglia": 0.7,
+        "corretti": 90,
+        "sbagliati": 34,
+        "quota": 0.7258064516129032
+      },
+      {
+        "soglia": 0.71,
+        "corretti": 90,
+        "sbagliati": 34,
+        "quota": 0.7258064516129032
+      },
+      {
+        "soglia": 0.72,
+        "corretti": 90,
+        "sbagliati": 34,
+        "quota": 0.7258064516129032
+      },
+      {
+        "soglia": 0.73,
+        "corretti": 90,
+        "sbagliati": 33,
+        "quota": 0.7317073170731707
+      },
+      {
+        "soglia": 0.74,
+        "corretti": 90,
+        "sbagliati": 33,
+        "quota": 0.7317073170731707
+      },
+      {
+        "soglia": 0.75,
+        "corretti": 90,
+        "sbagliati": 32,
+        "quota": 0.7377049180327869
+      },
+      {
+        "soglia": 0.76,
+        "corretti": 90,
+        "sbagliati": 31,
+        "quota": 0.743801652892562
+      },
+      {
+        "soglia": 0.77,
+        "corretti": 90,
+        "sbagliati": 30,
+        "quota": 0.75
+      },
+      {
+        "soglia": 0.78,
+        "corretti": 90,
+        "sbagliati": 29,
+        "quota": 0.7563025210084033
+      },
+      {
+        "soglia": 0.79,
+        "corretti": 89,
+        "sbagliati": 26,
+        "quota": 0.7739130434782608
+      },
+      {
+        "soglia": 0.8,
+        "corretti": 88,
+        "sbagliati": 26,
+        "quota": 0.7719298245614035
+      },
+      {
+        "soglia": 0.81,
+        "corretti": 88,
+        "sbagliati": 26,
+        "quota": 0.7719298245614035
+      },
+      {
+        "soglia": 0.82,
+        "corretti": 88,
+        "sbagliati": 23,
+        "quota": 0.7927927927927928
+      },
+      {
+        "soglia": 0.83,
+        "corretti": 86,
+        "sbagliati": 23,
+        "quota": 0.7889908256880734
+      },
+      {
+        "soglia": 0.84,
+        "corretti": 85,
+        "sbagliati": 23,
+        "quota": 0.7870370370370371
+      },
+      {
+        "soglia": 0.85,
+        "corretti": 84,
+        "sbagliati": 21,
+        "quota": 0.8
+      },
+      {
+        "soglia": 0.86,
+        "corretti": 83,
+        "sbagliati": 18,
+        "quota": 0.8217821782178217
+      },
+      {
+        "soglia": 0.87,
+        "corretti": 81,
+        "sbagliati": 15,
+        "quota": 0.84375
+      },
+      {
+        "soglia": 0.88,
+        "corretti": 77,
+        "sbagliati": 13,
+        "quota": 0.8555555555555555
+      },
+      {
+        "soglia": 0.89,
+        "corretti": 71,
+        "sbagliati": 13,
+        "quota": 0.8452380952380952
+      },
+      {
+        "soglia": 0.9,
+        "corretti": 62,
+        "sbagliati": 10,
+        "quota": 0.8611111111111112
+      },
+      {
+        "soglia": 0.91,
+        "corretti": 52,
+        "sbagliati": 8,
+        "quota": 0.8666666666666667
+      },
+      {
+        "soglia": 0.92,
+        "corretti": 47,
+        "sbagliati": 7,
+        "quota": 0.8703703703703703
+      },
+      {
+        "soglia": 0.93,
+        "corretti": 42,
+        "sbagliati": 6,
+        "quota": 0.875
+      },
+      {
+        "soglia": 0.94,
+        "corretti": 35,
+        "sbagliati": 6,
+        "quota": 0.8536585365853658
+      },
+      {
+        "soglia": 0.95,
+        "corretti": 27,
+        "sbagliati": 3,
+        "quota": 0.9
+      },
+      {
+        "soglia": 0.96,
+        "corretti": 21,
+        "sbagliati": 3,
+        "quota": 0.875
+      },
+      {
+        "soglia": 0.97,
+        "corretti": 13,
+        "sbagliati": 0,
+        "quota": 1.0
+      },
+      {
+        "soglia": 0.98,
+        "corretti": 11,
+        "sbagliati": 0,
+        "quota": 1.0
+      },
+      {
+        "soglia": 0.99,
+        "corretti": 3,
+        "sbagliati": 0,
+        "quota": 1.0
+      }
+    ],
+    "latenza_ms": {
+      "p50": 16.8748080000114,
+      "p90": 18.008946299988793
+    }
+  },
+  {
+    "modello": "snowflake-arctic-embed2",
+    "prefisso": true,
+    "dimensioni": 1024,
+    "media_per_tipo": {
+      "altra_lingua": 0.8788242769056961,
+      "non_correlata": 0.1634659037675254,
+      "parafrasi": 0.9176748078829512,
+      "simile_diversa": 0.7182416497914593
+    },
+    "auc": 0.8746296296296296,
+    "migliore_150": {
+      "soglia": 0.82,
+      "corretti": 85,
+      "sbagliati": 21,
+      "quota": 0.8018867924528302
+    },
+    "sbagliati_per_tipo": {
+      "altra_lingua": 12,
+      "simile_diversa": 9
+    },
+    "migliore_senza_sensibili": {
+      "soglia": 0.85,
+      "corretti": 68,
+      "sbagliati": 17,
+      "quota": 0.8
+    },
+    "senza_altra_lingua": {
+      "coppie": 135,
+      "auc": 0.9461728395061728,
+      "trovate_per_quota": {
+        "0.80": 90,
+        "0.90": 85,
+        "0.95": 66
+      },
+      "simile_diversa_servite_con_80_parafrasi": 5
+    },
+    "per_soglia": [
+      {
+        "soglia": 0.5,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.51,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.52,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.53,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.54,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.55,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.56,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.57,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.58,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.59,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.6,
+        "corretti": 90,
+        "sbagliati": 40,
+        "quota": 0.6923076923076923
+      },
+      {
+        "soglia": 0.61,
+        "corretti": 90,
+        "sbagliati": 40,
+        "quota": 0.6923076923076923
+      },
+      {
+        "soglia": 0.62,
+        "corretti": 90,
+        "sbagliati": 39,
+        "quota": 0.6976744186046512
+      },
+      {
+        "soglia": 0.63,
+        "corretti": 90,
+        "sbagliati": 38,
+        "quota": 0.703125
+      },
+      {
+        "soglia": 0.64,
+        "corretti": 90,
+        "sbagliati": 38,
+        "quota": 0.703125
+      },
+      {
+        "soglia": 0.65,
+        "corretti": 90,
+        "sbagliati": 37,
+        "quota": 0.7086614173228346
+      },
+      {
+        "soglia": 0.66,
+        "corretti": 90,
+        "sbagliati": 37,
+        "quota": 0.7086614173228346
+      },
+      {
+        "soglia": 0.67,
+        "corretti": 90,
+        "sbagliati": 36,
+        "quota": 0.7142857142857143
+      },
+      {
+        "soglia": 0.68,
+        "corretti": 90,
+        "sbagliati": 35,
+        "quota": 0.72
+      },
+      {
+        "soglia": 0.69,
+        "corretti": 90,
+        "sbagliati": 33,
+        "quota": 0.7317073170731707
+      },
+      {
+        "soglia": 0.7,
+        "corretti": 90,
+        "sbagliati": 33,
+        "quota": 0.7317073170731707
+      },
+      {
+        "soglia": 0.71,
+        "corretti": 90,
+        "sbagliati": 33,
+        "quota": 0.7317073170731707
+      },
+      {
+        "soglia": 0.72,
+        "corretti": 90,
+        "sbagliati": 32,
+        "quota": 0.7377049180327869
+      },
+      {
+        "soglia": 0.73,
+        "corretti": 90,
+        "sbagliati": 31,
+        "quota": 0.743801652892562
+      },
+      {
+        "soglia": 0.74,
+        "corretti": 90,
+        "sbagliati": 28,
+        "quota": 0.7627118644067796
+      },
+      {
+        "soglia": 0.75,
+        "corretti": 90,
+        "sbagliati": 28,
+        "quota": 0.7627118644067796
+      },
+      {
+        "soglia": 0.76,
+        "corretti": 89,
+        "sbagliati": 28,
+        "quota": 0.7606837606837606
+      },
+      {
+        "soglia": 0.77,
+        "corretti": 88,
+        "sbagliati": 27,
+        "quota": 0.7652173913043478
+      },
+      {
+        "soglia": 0.78,
+        "corretti": 88,
+        "sbagliati": 25,
+        "quota": 0.7787610619469026
+      },
+      {
+        "soglia": 0.79,
+        "corretti": 88,
+        "sbagliati": 24,
+        "quota": 0.7857142857142857
+      },
+      {
+        "soglia": 0.8,
+        "corretti": 86,
+        "sbagliati": 22,
+        "quota": 0.7962962962962963
+      },
+      {
+        "soglia": 0.81,
+        "corretti": 85,
+        "sbagliati": 22,
+        "quota": 0.794392523364486
+      },
+      {
+        "soglia": 0.82,
+        "corretti": 85,
+        "sbagliati": 21,
+        "quota": 0.8018867924528302
+      },
+      {
+        "soglia": 0.83,
+        "corretti": 84,
+        "sbagliati": 19,
+        "quota": 0.8155339805825242
+      },
+      {
+        "soglia": 0.84,
+        "corretti": 83,
+        "sbagliati": 18,
+        "quota": 0.8217821782178217
+      },
+      {
+        "soglia": 0.85,
+        "corretti": 80,
+        "sbagliati": 17,
+        "quota": 0.8247422680412371
+      },
+      {
+        "soglia": 0.86,
+        "corretti": 79,
+        "sbagliati": 17,
+        "quota": 0.8229166666666666
+      },
+      {
+        "soglia": 0.87,
+        "corretti": 72,
+        "sbagliati": 16,
+        "quota": 0.8181818181818182
+      },
+      {
+        "soglia": 0.88,
+        "corretti": 68,
+        "sbagliati": 14,
+        "quota": 0.8292682926829268
+      },
+      {
+        "soglia": 0.89,
+        "corretti": 66,
+        "sbagliati": 12,
+        "quota": 0.8461538461538461
+      },
+      {
+        "soglia": 0.9,
+        "corretti": 61,
+        "sbagliati": 7,
+        "quota": 0.8970588235294118
+      },
+      {
+        "soglia": 0.91,
+        "corretti": 54,
+        "sbagliati": 7,
+        "quota": 0.8852459016393442
+      },
+      {
+        "soglia": 0.92,
+        "corretti": 50,
+        "sbagliati": 6,
+        "quota": 0.8928571428571429
+      },
+      {
+        "soglia": 0.93,
+        "corretti": 43,
+        "sbagliati": 5,
+        "quota": 0.8958333333333334
+      },
+      {
+        "soglia": 0.94,
+        "corretti": 35,
+        "sbagliati": 4,
+        "quota": 0.8974358974358975
+      },
+      {
+        "soglia": 0.95,
+        "corretti": 31,
+        "sbagliati": 2,
+        "quota": 0.9393939393939394
+      },
+      {
+        "soglia": 0.96,
+        "corretti": 22,
+        "sbagliati": 1,
+        "quota": 0.9565217391304348
+      },
+      {
+        "soglia": 0.97,
+        "corretti": 16,
+        "sbagliati": 1,
+        "quota": 0.9411764705882353
+      },
+      {
+        "soglia": 0.98,
+        "corretti": 9,
+        "sbagliati": 1,
+        "quota": 0.9
+      },
+      {
+        "soglia": 0.99,
+        "corretti": 3,
+        "sbagliati": 0,
+        "quota": 1.0
+      }
+    ],
+    "latenza_ms": null
+  },
+  {
+    "modello": "qwen3-embedding:0.6b",
+    "prefisso": false,
+    "dimensioni": 1024,
+    "media_per_tipo": {
+      "altra_lingua": 0.8528331303087217,
+      "non_correlata": 0.2559973763240863,
+      "parafrasi": 0.9042746528376814,
+      "simile_diversa": 0.7663356415016763
+    },
+    "auc": 0.8462962962962963,
+    "migliore_150": {
+      "soglia": 0.86,
+      "corretti": 72,
+      "sbagliati": 17,
+      "quota": 0.8089887640449438
+    },
+    "sbagliati_per_tipo": {
+      "altra_lingua": 7,
+      "simile_diversa": 10
+    },
+    "migliore_senza_sensibili": {
+      "soglia": 0.9,
+      "corretti": 46,
+      "sbagliati": 10,
+      "quota": 0.8214285714285714
+    },
+    "senza_altra_lingua": {
+      "coppie": 135,
+      "auc": 0.8881481481481481,
+      "trovate_per_quota": {
+        "0.80": 87,
+        "0.90": 58,
+        "0.95": 48
+      },
+      "simile_diversa_servite_con_80_parafrasi": 12
+    },
+    "per_soglia": [
+      {
+        "soglia": 0.5,
+        "corretti": 89,
+        "sbagliati": 43,
+        "quota": 0.6742424242424242
+      },
+      {
+        "soglia": 0.51,
+        "corretti": 89,
+        "sbagliati": 43,
+        "quota": 0.6742424242424242
+      },
+      {
+        "soglia": 0.52,
+        "corretti": 89,
+        "sbagliati": 43,
+        "quota": 0.6742424242424242
+      },
+      {
+        "soglia": 0.53,
+        "corretti": 89,
+        "sbagliati": 43,
+        "quota": 0.6742424242424242
+      },
+      {
+        "soglia": 0.54,
+        "corretti": 89,
+        "sbagliati": 42,
+        "quota": 0.6793893129770993
+      },
+      {
+        "soglia": 0.55,
+        "corretti": 89,
+        "sbagliati": 42,
+        "quota": 0.6793893129770993
+      },
+      {
+        "soglia": 0.56,
+        "corretti": 89,
+        "sbagliati": 41,
+        "quota": 0.6846153846153846
+      },
+      {
+        "soglia": 0.57,
+        "corretti": 89,
+        "sbagliati": 41,
+        "quota": 0.6846153846153846
+      },
+      {
+        "soglia": 0.58,
+        "corretti": 88,
+        "sbagliati": 41,
+        "quota": 0.6821705426356589
+      },
+      {
+        "soglia": 0.59,
+        "corretti": 88,
+        "sbagliati": 41,
+        "quota": 0.6821705426356589
+      },
+      {
+        "soglia": 0.6,
+        "corretti": 87,
+        "sbagliati": 40,
+        "quota": 0.6850393700787402
+      },
+      {
+        "soglia": 0.61,
+        "corretti": 87,
+        "sbagliati": 40,
+        "quota": 0.6850393700787402
+      },
+      {
+        "soglia": 0.62,
+        "corretti": 87,
+        "sbagliati": 40,
+        "quota": 0.6850393700787402
+      },
+      {
+        "soglia": 0.63,
+        "corretti": 87,
+        "sbagliati": 39,
+        "quota": 0.6904761904761905
+      },
+      {
+        "soglia": 0.64,
+        "corretti": 87,
+        "sbagliati": 39,
+        "quota": 0.6904761904761905
+      },
+      {
+        "soglia": 0.65,
+        "corretti": 87,
+        "sbagliati": 38,
+        "quota": 0.696
+      },
+      {
+        "soglia": 0.66,
+        "corretti": 87,
+        "sbagliati": 36,
+        "quota": 0.7073170731707317
+      },
+      {
+        "soglia": 0.67,
+        "corretti": 87,
+        "sbagliati": 35,
+        "quota": 0.7131147540983607
+      },
+      {
+        "soglia": 0.68,
+        "corretti": 87,
+        "sbagliati": 35,
+        "quota": 0.7131147540983607
+      },
+      {
+        "soglia": 0.69,
+        "corretti": 87,
+        "sbagliati": 34,
+        "quota": 0.71900826446281
+      },
+      {
+        "soglia": 0.7,
+        "corretti": 87,
+        "sbagliati": 34,
+        "quota": 0.71900826446281
+      },
+      {
+        "soglia": 0.71,
+        "corretti": 87,
+        "sbagliati": 34,
+        "quota": 0.71900826446281
+      },
+      {
+        "soglia": 0.72,
+        "corretti": 87,
+        "sbagliati": 33,
+        "quota": 0.725
+      },
+      {
+        "soglia": 0.73,
+        "corretti": 87,
+        "sbagliati": 33,
+        "quota": 0.725
+      },
+      {
+        "soglia": 0.74,
+        "corretti": 87,
+        "sbagliati": 33,
+        "quota": 0.725
+      },
+      {
+        "soglia": 0.75,
+        "corretti": 87,
+        "sbagliati": 33,
+        "quota": 0.725
+      },
+      {
+        "soglia": 0.76,
+        "corretti": 87,
+        "sbagliati": 33,
+        "quota": 0.725
+      },
+      {
+        "soglia": 0.77,
+        "corretti": 87,
+        "sbagliati": 32,
+        "quota": 0.7310924369747899
+      },
+      {
+        "soglia": 0.78,
+        "corretti": 85,
+        "sbagliati": 29,
+        "quota": 0.7456140350877193
+      },
+      {
+        "soglia": 0.79,
+        "corretti": 85,
+        "sbagliati": 28,
+        "quota": 0.7522123893805309
+      },
+      {
+        "soglia": 0.8,
+        "corretti": 84,
+        "sbagliati": 28,
+        "quota": 0.75
+      },
+      {
+        "soglia": 0.81,
+        "corretti": 83,
+        "sbagliati": 25,
+        "quota": 0.7685185185185185
+      },
+      {
+        "soglia": 0.82,
+        "corretti": 83,
+        "sbagliati": 23,
+        "quota": 0.7830188679245284
+      },
+      {
+        "soglia": 0.83,
+        "corretti": 82,
+        "sbagliati": 23,
+        "quota": 0.780952380952381
+      },
+      {
+        "soglia": 0.84,
+        "corretti": 78,
+        "sbagliati": 22,
+        "quota": 0.78
+      },
+      {
+        "soglia": 0.85,
+        "corretti": 75,
+        "sbagliati": 20,
+        "quota": 0.7894736842105263
+      },
+      {
+        "soglia": 0.86,
+        "corretti": 72,
+        "sbagliati": 17,
+        "quota": 0.8089887640449438
+      },
+      {
+        "soglia": 0.87,
+        "corretti": 71,
+        "sbagliati": 16,
+        "quota": 0.8160919540229885
+      },
+      {
+        "soglia": 0.88,
+        "corretti": 70,
+        "sbagliati": 16,
+        "quota": 0.813953488372093
+      },
+      {
+        "soglia": 0.89,
+        "corretti": 65,
+        "sbagliati": 14,
+        "quota": 0.8227848101265823
+      },
+      {
+        "soglia": 0.9,
+        "corretti": 58,
+        "sbagliati": 10,
+        "quota": 0.8529411764705882
+      },
+      {
+        "soglia": 0.91,
+        "corretti": 56,
+        "sbagliati": 8,
+        "quota": 0.875
+      },
+      {
+        "soglia": 0.92,
+        "corretti": 50,
+        "sbagliati": 6,
+        "quota": 0.8928571428571429
+      },
+      {
+        "soglia": 0.93,
+        "corretti": 43,
+        "sbagliati": 5,
+        "quota": 0.8958333333333334
+      },
+      {
+        "soglia": 0.94,
+        "corretti": 36,
+        "sbagliati": 2,
+        "quota": 0.9473684210526315
+      },
+      {
+        "soglia": 0.95,
+        "corretti": 28,
+        "sbagliati": 2,
+        "quota": 0.9333333333333333
+      },
+      {
+        "soglia": 0.96,
+        "corretti": 16,
+        "sbagliati": 1,
+        "quota": 0.9411764705882353
+      },
+      {
+        "soglia": 0.97,
+        "corretti": 8,
+        "sbagliati": 0,
+        "quota": 1.0
+      },
+      {
+        "soglia": 0.98,
+        "corretti": 3,
+        "sbagliati": 0,
+        "quota": 1.0
+      },
+      {
+        "soglia": 0.99,
+        "corretti": 0,
+        "sbagliati": 0,
+        "quota": 0.0
+      }
+    ],
+    "latenza_ms": {
+      "p50": 28.085943500002486,
+      "p90": 35.8565683000279
+    }
+  },
+  {
+    "modello": "qwen3-embedding:0.6b",
+    "prefisso": true,
+    "dimensioni": 1024,
+    "media_per_tipo": {
+      "altra_lingua": 0.9051650388891691,
+      "non_correlata": 0.411089001020595,
+      "parafrasi": 0.9386842390445103,
+      "simile_diversa": 0.8083708206152075
+    },
+    "auc": 0.8751851851851852,
+    "migliore_150": {
+      "soglia": 0.88,
+      "corretti": 83,
+      "sbagliati": 20,
+      "quota": 0.8058252427184466
+    },
+    "sbagliati_per_tipo": {
+      "altra_lingua": 11,
+      "simile_diversa": 9
+    },
+    "migliore_senza_sensibili": {
+      "soglia": 0.9,
+      "corretti": 64,
+      "sbagliati": 16,
+      "quota": 0.8
+    },
+    "senza_altra_lingua": {
+      "coppie": 135,
+      "auc": 0.9261728395061728,
+      "trovate_per_quota": {
+        "0.80": 89,
+        "0.90": 85,
+        "0.95": 62
+      },
+      "simile_diversa_servite_con_80_parafrasi": 9
+    },
+    "per_soglia": [
+      {
+        "soglia": 0.5,
+        "corretti": 90,
+        "sbagliati": 46,
+        "quota": 0.6617647058823529
+      },
+      {
+        "soglia": 0.51,
+        "corretti": 90,
+        "sbagliati": 46,
+        "quota": 0.6617647058823529
+      },
+      {
+        "soglia": 0.52,
+        "corretti": 90,
+        "sbagliati": 46,
+        "quota": 0.6617647058823529
+      },
+      {
+        "soglia": 0.53,
+        "corretti": 90,
+        "sbagliati": 45,
+        "quota": 0.6666666666666666
+      },
+      {
+        "soglia": 0.54,
+        "corretti": 90,
+        "sbagliati": 45,
+        "quota": 0.6666666666666666
+      },
+      {
+        "soglia": 0.55,
+        "corretti": 90,
+        "sbagliati": 45,
+        "quota": 0.6666666666666666
+      },
+      {
+        "soglia": 0.56,
+        "corretti": 90,
+        "sbagliati": 45,
+        "quota": 0.6666666666666666
+      },
+      {
+        "soglia": 0.57,
+        "corretti": 90,
+        "sbagliati": 44,
+        "quota": 0.6716417910447762
+      },
+      {
+        "soglia": 0.58,
+        "corretti": 90,
+        "sbagliati": 43,
+        "quota": 0.6766917293233082
+      },
+      {
+        "soglia": 0.59,
+        "corretti": 90,
+        "sbagliati": 43,
+        "quota": 0.6766917293233082
+      },
+      {
+        "soglia": 0.6,
+        "corretti": 90,
+        "sbagliati": 43,
+        "quota": 0.6766917293233082
+      },
+      {
+        "soglia": 0.61,
+        "corretti": 90,
+        "sbagliati": 43,
+        "quota": 0.6766917293233082
+      },
+      {
+        "soglia": 0.62,
+        "corretti": 90,
+        "sbagliati": 42,
+        "quota": 0.6818181818181818
+      },
+      {
+        "soglia": 0.63,
+        "corretti": 90,
+        "sbagliati": 42,
+        "quota": 0.6818181818181818
+      },
+      {
+        "soglia": 0.64,
+        "corretti": 90,
+        "sbagliati": 42,
+        "quota": 0.6818181818181818
+      },
+      {
+        "soglia": 0.65,
+        "corretti": 90,
+        "sbagliati": 42,
+        "quota": 0.6818181818181818
+      },
+      {
+        "soglia": 0.66,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.67,
+        "corretti": 90,
+        "sbagliati": 41,
+        "quota": 0.6870229007633588
+      },
+      {
+        "soglia": 0.68,
+        "corretti": 90,
+        "sbagliati": 40,
+        "quota": 0.6923076923076923
+      },
+      {
+        "soglia": 0.69,
+        "corretti": 89,
+        "sbagliati": 40,
+        "quota": 0.689922480620155
+      },
+      {
+        "soglia": 0.7,
+        "corretti": 89,
+        "sbagliati": 40,
+        "quota": 0.689922480620155
+      },
+      {
+        "soglia": 0.71,
+        "corretti": 89,
+        "sbagliati": 39,
+        "quota": 0.6953125
+      },
+      {
+        "soglia": 0.72,
+        "corretti": 89,
+        "sbagliati": 39,
+        "quota": 0.6953125
+      },
+      {
+        "soglia": 0.73,
+        "corretti": 89,
+        "sbagliati": 37,
+        "quota": 0.7063492063492064
+      },
+      {
+        "soglia": 0.74,
+        "corretti": 89,
+        "sbagliati": 37,
+        "quota": 0.7063492063492064
+      },
+      {
+        "soglia": 0.75,
+        "corretti": 89,
+        "sbagliati": 35,
+        "quota": 0.717741935483871
+      },
+      {
+        "soglia": 0.76,
+        "corretti": 89,
+        "sbagliati": 35,
+        "quota": 0.717741935483871
+      },
+      {
+        "soglia": 0.77,
+        "corretti": 89,
+        "sbagliati": 35,
+        "quota": 0.717741935483871
+      },
+      {
+        "soglia": 0.78,
+        "corretti": 88,
+        "sbagliati": 35,
+        "quota": 0.7154471544715447
+      },
+      {
+        "soglia": 0.79,
+        "corretti": 88,
+        "sbagliati": 32,
+        "quota": 0.7333333333333333
+      },
+      {
+        "soglia": 0.8,
+        "corretti": 88,
+        "sbagliati": 32,
+        "quota": 0.7333333333333333
+      },
+      {
+        "soglia": 0.81,
+        "corretti": 88,
+        "sbagliati": 31,
+        "quota": 0.7394957983193278
+      },
+      {
+        "soglia": 0.82,
+        "corretti": 88,
+        "sbagliati": 29,
+        "quota": 0.7521367521367521
+      },
+      {
+        "soglia": 0.83,
+        "corretti": 88,
+        "sbagliati": 29,
+        "quota": 0.7521367521367521
+      },
+      {
+        "soglia": 0.84,
+        "corretti": 86,
+        "sbagliati": 28,
+        "quota": 0.7543859649122807
+      },
+      {
+        "soglia": 0.85,
+        "corretti": 86,
+        "sbagliati": 27,
+        "quota": 0.7610619469026548
+      },
+      {
+        "soglia": 0.86,
+        "corretti": 86,
+        "sbagliati": 24,
+        "quota": 0.7818181818181819
+      },
+      {
+        "soglia": 0.87,
+        "corretti": 84,
+        "sbagliati": 22,
+        "quota": 0.7924528301886793
+      },
+      {
+        "soglia": 0.88,
+        "corretti": 83,
+        "sbagliati": 20,
+        "quota": 0.8058252427184466
+      },
+      {
+        "soglia": 0.89,
+        "corretti": 78,
+        "sbagliati": 18,
+        "quota": 0.8125
+      },
+      {
+        "soglia": 0.9,
+        "corretti": 76,
+        "sbagliati": 16,
+        "quota": 0.8260869565217391
+      },
+      {
+        "soglia": 0.91,
+        "corretti": 74,
+        "sbagliati": 15,
+        "quota": 0.8314606741573034
+      },
+      {
+        "soglia": 0.92,
+        "corretti": 71,
+        "sbagliati": 10,
+        "quota": 0.8765432098765432
+      },
+      {
+        "soglia": 0.93,
+        "corretti": 65,
+        "sbagliati": 10,
+        "quota": 0.8666666666666667
+      },
+      {
+        "soglia": 0.94,
+        "corretti": 60,
+        "sbagliati": 9,
+        "quota": 0.8695652173913043
+      },
+      {
+        "soglia": 0.95,
+        "corretti": 48,
+        "sbagliati": 5,
+        "quota": 0.9056603773584906
+      },
+      {
+        "soglia": 0.96,
+        "corretti": 37,
+        "sbagliati": 3,
+        "quota": 0.925
+      },
+      {
+        "soglia": 0.97,
+        "corretti": 18,
+        "sbagliati": 1,
+        "quota": 0.9473684210526315
+      },
+      {
+        "soglia": 0.98,
+        "corretti": 3,
+        "sbagliati": 0,
+        "quota": 1.0
+      },
+      {
+        "soglia": 0.99,
+        "corretti": 3,
+        "sbagliati": 0,
+        "quota": 1.0
+      }
+    ],
+    "latenza_ms": null
+  }
+]

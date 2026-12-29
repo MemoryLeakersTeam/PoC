@@ -1,0 +1,6 @@
+bge-m3 790764642607
+granite-embedding:278m 1a37926bf842
+nomic-embed-text-v2-moe ff9c2f10ef5e
+paraphrase-multilingual ba13c2e06707
+qwen3-embedding:0.6b ac6da0dfba84
+snowflake-arctic-embed2 5de93a84837d
