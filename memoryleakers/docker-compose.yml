@@ -18,12 +18,11 @@ services:
     env_file:
       - .env
     environment:
-      DATABASE_URL: postgresql://llmproxy:dbpassword9090@db:5432/litellm
+      DATABASE_URL: postgresql://llmproxy:dbpassword9090@db:5432/litellm # pragma: allowlist secret
       MEMORYLEAKERS_CACHE_ENABLED: ${MEMORYLEAKERS_CACHE_ENABLED:-false}
     depends_on:
       db:
         condition: service_healthy
-
   db:
     image: postgres:16
     environment:

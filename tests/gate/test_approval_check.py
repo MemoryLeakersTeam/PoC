@@ -3,7 +3,7 @@
 import json
 
 import pytest
-from conftest import load_script
+from tests.gate.conftest import load_script
 
 HEAD = "a" * 40
 ROLES = {

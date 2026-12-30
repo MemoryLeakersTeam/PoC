@@ -1,6 +1,6 @@
 """Il gate visto da chi lo lancia: codice di uscita e testo stampato."""
 
-from conftest import REPO
+from tests.gate.conftest import REPO
 
 
 def test_unchanged_code_is_green_in_one_line(run_gate):
