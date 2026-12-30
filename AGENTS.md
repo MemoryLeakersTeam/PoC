@@ -70,3 +70,9 @@ Nel codice, nei test e nei commit si usano questi termini. Le definizioni comple
 ## Commit
 - In inglese, secondo i Conventional Commits, con il trailer `Refs: MemoryLeakersTeam/Documenti#<numero>`.
 - Commit e push solo dopo che l'autore ha letto le modifiche e sa spiegarle.
+## Cache semantica Memory Leakers
+- Modulo personalizzato in `memoryleakers/cache/` (`semantic_cache.py`, `__init__.py`), basato su `RedisSemanticCache` e agganciato in modo minimo in `litellm/caching/caching.py`.
+- Attivazione tramite `MEMORYLEAKERS_CACHE_ENABLED` (default `false` in `memoryleakers/.env.example` e in `memoryleakers/docker-compose.yml`), con fallback sicuro se disabilitato o non configurato.
+- Configurazione dedicata in `memoryleakers/config-cache-memoryleakers.yaml`, pensata per l'uso con il profilo `cache` (`redis` + `ollama`).
+- Avvio locale in `memoryleakers/docker-compose.yml` configurato con build locale del proxy (`context: ..`, `dockerfile: Dockerfile`) al posto dell'immagine fissa.
+
