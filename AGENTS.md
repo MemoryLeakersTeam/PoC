@@ -75,4 +75,10 @@ Nel codice, nei test e nei commit si usano questi termini. Le definizioni comple
 - Attivazione tramite `MEMORYLEAKERS_CACHE_ENABLED` (default `false` in `memoryleakers/.env.example` e in `memoryleakers/docker-compose.yml`), con fallback sicuro se disabilitato o non configurato.
 - Configurazione dedicata in `memoryleakers/config-cache-memoryleakers.yaml`, pensata per l'uso con il profilo `cache` (`redis` + `ollama`).
 - Avvio locale in `memoryleakers/docker-compose.yml` configurato con build locale del proxy (`context: ..`, `dockerfile: Dockerfile`) al posto dell'immagine fissa.
+### Gate su Windows (PowerShell)
+Prima di lanciare il gate in PowerShell, metti la Bash di Git davanti nel PATH e forza UTF-8 in Python. Altrimenti molti test di test_git_hooks.py falliscono:
 
+$env:Path = "C:\Program Files\Git\bin;" + $env:Path
+$env:PYTHONUTF8 = "1"
+
+Vale solo per la finestra aperta. Possono restare rossi 4 test (collegamenti simbolici e fine riga): non dipendono dal codice, conta il gate su GitHub.
