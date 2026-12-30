@@ -1,7 +1,8 @@
 """Modelli delle domande del dataset di conversazioni simulate (issue #194).
 
 Testi scritti dal gruppo, senza dati personali. In ogni modello le domande hanno lo stesso significato
-e la prima è quella di riferimento; ogni valore sostituito a {valore} cambia il significato.
+e la prima è quella di riferimento; ogni valore sostituito a {valore} cambia il significato. Un modello con
+risposta_variabile ha domande la cui risposta giusta cambia con la data o con chi chiede, non solo con il testo.
 """
 
 from dataclasses import dataclass
@@ -14,6 +15,7 @@ class Modello:
     valori: tuple[str, ...]
     seguito: str
     in_inglese: str
+    risposta_variabile: bool = False
 
 
 MODELLI: tuple[Modello, ...] = (
@@ -97,6 +99,7 @@ MODELLI: tuple[Modello, ...] = (
         valori=("ultimi 7 giorni", "ultimi 30 giorni", "ultimi 90 giorni"),
         seguito="E solo per il mio team?",
         in_inglese="How much did we spend on AI models in the last 7 days?",
+        risposta_variabile=True,
     ),
     Modello(
         argomento="finops",
@@ -178,6 +181,7 @@ MODELLI: tuple[Modello, ...] = (
         ),
         seguito="Aggiungi una frase di introduzione.",
         in_inglese="Summarize the remote work policy in three points.",
+        risposta_variabile=True,
     ),
     Modello(
         argomento="scrittura",

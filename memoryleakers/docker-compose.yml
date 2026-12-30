@@ -1,5 +1,7 @@
-# Avvio locale di LiteLLM 1.91.2 con l'immagine ufficiale già compilata,
-# un database Postgres e il modello simulato di config-finto.yaml.
+# Avvio locale di LiteLLM 1.91.2 con l'immagine ufficiale già compilata e un
+# database Postgres. La configurazione si sceglie con POC_CONFIG (di default il
+# modello simulato di config-finto.yaml). Il profilo "cache" aggiunge Redis, che
+# conserva le voci in cache, e Ollama, che calcola gli embedding in locale.
 
 name: poc-memoryleakers
 
@@ -10,7 +12,7 @@ services:
     ports:
       - "4000:4000"
     volumes:
-      - ./config-finto.yaml:/app/config.yaml:ro
+      - ./${POC_CONFIG:-config-finto.yaml}:/app/config.yaml:ro
     env_file:
       - .env
     environment:
@@ -35,5 +37,26 @@ services:
       timeout: 5s
       retries: 15
 
+  redis:
+    image: redis:8.4
+    profiles: ["cache"]
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+  ollama:
+    image: ollama/ollama:0.40.26
+    profiles: ["cache"]
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - poc_ollama:/root/.ollama
+
 volumes:
   poc_postgres:
+  poc_ollama:

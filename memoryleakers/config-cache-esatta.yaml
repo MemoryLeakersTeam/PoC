@@ -1,0 +1,23 @@
+# Cache esatta di LiteLLM su Redis, con il modello simulato di config-finto.yaml.
+# È il termine di confronto della cache semantica (Documenti#195): una domanda
+# è un hit solo se il testo coincide con quello di una voce salvata.
+
+model_list:
+  - model_name: finto
+    litellm_params:
+      model: openai/finto
+      api_key: chiave-finta
+      mock_response: "Risposta simulata dal proxy del PoC."
+
+litellm_settings:
+  cache: true
+  cache_params:
+    type: redis
+    host: redis
+    port: "6379"
+    ttl: 604800
+    supported_call_types: ["completion", "acompletion"]
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL

@@ -85,6 +85,16 @@ def test_inglese_al_massimo_un_decimo() -> None:
     assert 0 < inglesi * 10 <= len(DATASET.conversazioni)
 
 
+def test_le_parafrasi_con_risposta_variabile_sono_quelle_di_spesa_e_riassunti() -> None:
+    segnate = [(a, b) for a, b in _coppie(Tipo.PARAFRASI) if a.risposta_variabile]
+
+    assert len(segnate) == 12
+    assert {a.argomento for a, _ in segnate} == {"finops", "scrittura"}
+    assert all(b.risposta_variabile for _, b in segnate)
+    assert any("speso" in a.turni[0] for a, _ in segnate)
+    assert any("Riassumi" in a.turni[0] for a, _ in segnate)
+
+
 def test_nessun_segnaposto_rimasto_e_nessun_dato_personale() -> None:
     for conversazione in DATASET.conversazioni:
         for turno in conversazione.turni:
