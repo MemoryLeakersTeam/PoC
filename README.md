@@ -70,9 +70,11 @@ Serve per provare il codice di questo repository nell'immagine costruita dal nos
 ```bash
 docker build -t memory-leakers-poc .
 docker compose -f memoryleakers/docker-compose.yml up -d db
-docker run --rm -p 4000:4000 --network poc-memoryleakers_default \
+# pragma: allowlist nextline secret
+DATABASE_URL=postgresql://llmproxy:dbpassword9090@db:5432/litellm \
+  docker run --rm -p 4000:4000 --network poc-memoryleakers_default \
   --env-file memoryleakers/.env \
-  -e DATABASE_URL=postgresql://llmproxy:dbpassword9090@db:5432/litellm \
+  -e DATABASE_URL \
   -v "$PWD/memoryleakers/config-finto.yaml:/app/config.yaml:ro" \
   memory-leakers-poc --config /app/config.yaml --port 4000
 ```
