@@ -1,0 +1,195 @@
+{"id":"c001","argomento":"helpdesk","lingua":"it","turni":["Come reimposto la password di Outlook?"],"risposta_variabile":false}
+{"id":"c002","argomento":"helpdesk","lingua":"it","turni":["Ho dimenticato la password di Outlook: come la cambio?"],"risposta_variabile":false}
+{"id":"c003","argomento":"helpdesk","lingua":"it","turni":["Qual è la procedura per reimpostare la password di Outlook?"],"risposta_variabile":false}
+{"id":"c004","argomento":"helpdesk","lingua":"it","turni":["Come reimposto la password di GitHub?"],"risposta_variabile":false}
+{"id":"c005","argomento":"helpdesk","lingua":"it","turni":["Ho dimenticato la password di GitHub: come la cambio?"],"risposta_variabile":false}
+{"id":"c006","argomento":"helpdesk","lingua":"it","turni":["Qual è la procedura per reimpostare la password di GitHub?"],"risposta_variabile":false}
+{"id":"c007","argomento":"helpdesk","lingua":"it","turni":["Come reimposto la password di Google Workspace?"],"risposta_variabile":false}
+{"id":"c008","argomento":"helpdesk","lingua":"it","turni":["Ho dimenticato la password di Google Workspace: come la cambio?"],"risposta_variabile":false}
+{"id":"c009","argomento":"helpdesk","lingua":"it","turni":["Qual è la procedura per reimpostare la password di Google Workspace?"],"risposta_variabile":false}
+{"id":"c010","argomento":"helpdesk","lingua":"it","turni":["Come reimposto la password di Outlook?","E se lo devo fare dal telefono?"],"risposta_variabile":false}
+{"id":"c011","argomento":"helpdesk","lingua":"it","turni":["Come reimposto la password di GitHub?","E se lo devo fare dal telefono?"],"risposta_variabile":false}
+{"id":"c012","argomento":"helpdesk","lingua":"it","turni":["Come reimposto la password di Google Workspace?","E se lo devo fare dal telefono?"],"risposta_variabile":false}
+{"id":"c013","argomento":"helpdesk","lingua":"en","turni":["How do I reset my Outlook password?"],"risposta_variabile":false}
+{"id":"c014","argomento":"helpdesk","lingua":"it","turni":["Come collego una stampante di rete al portatile aziendale?"],"risposta_variabile":false}
+{"id":"c015","argomento":"helpdesk","lingua":"it","turni":["Qual è il modo per connettere una stampante di rete al computer di lavoro?"],"risposta_variabile":false}
+{"id":"c016","argomento":"helpdesk","lingua":"it","turni":["Mi spieghi come collegare una stampante di rete al portatile dell'ufficio?"],"risposta_variabile":false}
+{"id":"c017","argomento":"helpdesk","lingua":"it","turni":["Come collego un secondo monitor al portatile aziendale?"],"risposta_variabile":false}
+{"id":"c018","argomento":"helpdesk","lingua":"it","turni":["Qual è il modo per connettere un secondo monitor al computer di lavoro?"],"risposta_variabile":false}
+{"id":"c019","argomento":"helpdesk","lingua":"it","turni":["Mi spieghi come collegare un secondo monitor al portatile dell'ufficio?"],"risposta_variabile":false}
+{"id":"c020","argomento":"helpdesk","lingua":"it","turni":["Come collego delle cuffie Bluetooth al portatile aziendale?"],"risposta_variabile":false}
+{"id":"c021","argomento":"helpdesk","lingua":"it","turni":["Qual è il modo per connettere delle cuffie Bluetooth al computer di lavoro?"],"risposta_variabile":false}
+{"id":"c022","argomento":"helpdesk","lingua":"it","turni":["Mi spieghi come collegare delle cuffie Bluetooth al portatile dell'ufficio?"],"risposta_variabile":false}
+{"id":"c023","argomento":"helpdesk","lingua":"it","turni":["Come collego una stampante di rete al portatile aziendale?","E se il portatile ha Linux?"],"risposta_variabile":false}
+{"id":"c024","argomento":"helpdesk","lingua":"it","turni":["Come collego un secondo monitor al portatile aziendale?","E se il portatile ha Linux?"],"risposta_variabile":false}
+{"id":"c025","argomento":"helpdesk","lingua":"it","turni":["Come collego delle cuffie Bluetooth al portatile aziendale?","E se il portatile ha Linux?"],"risposta_variabile":false}
+{"id":"c026","argomento":"helpdesk","lingua":"en","turni":["How do I connect a network printer to my work laptop?"],"risposta_variabile":false}
+{"id":"c027","argomento":"helpdesk","lingua":"it","turni":["Perché Teams non si apre più?"],"risposta_variabile":false}
+{"id":"c028","argomento":"helpdesk","lingua":"it","turni":["Come mai Teams non si avvia?"],"risposta_variabile":false}
+{"id":"c029","argomento":"helpdesk","lingua":"it","turni":["Teams non parte: da cosa può dipendere?"],"risposta_variabile":false}
+{"id":"c030","argomento":"helpdesk","lingua":"it","turni":["Perché Outlook non si apre più?"],"risposta_variabile":false}
+{"id":"c031","argomento":"helpdesk","lingua":"it","turni":["Come mai Outlook non si avvia?"],"risposta_variabile":false}
+{"id":"c032","argomento":"helpdesk","lingua":"it","turni":["Outlook non parte: da cosa può dipendere?"],"risposta_variabile":false}
+{"id":"c033","argomento":"helpdesk","lingua":"it","turni":["Perché Excel non si apre più?"],"risposta_variabile":false}
+{"id":"c034","argomento":"helpdesk","lingua":"it","turni":["Come mai Excel non si avvia?"],"risposta_variabile":false}
+{"id":"c035","argomento":"helpdesk","lingua":"it","turni":["Excel non parte: da cosa può dipendere?"],"risposta_variabile":false}
+{"id":"c036","argomento":"helpdesk","lingua":"it","turni":["Perché Teams non si apre più?","E se l'ho già reinstallato?"],"risposta_variabile":false}
+{"id":"c037","argomento":"helpdesk","lingua":"it","turni":["Perché Outlook non si apre più?","E se l'ho già reinstallato?"],"risposta_variabile":false}
+{"id":"c038","argomento":"helpdesk","lingua":"it","turni":["Perché Excel non si apre più?","E se l'ho già reinstallato?"],"risposta_variabile":false}
+{"id":"c039","argomento":"helpdesk","lingua":"en","turni":["Why won't Teams open anymore?"],"risposta_variabile":false}
+{"id":"c040","argomento":"programmazione","lingua":"it","turni":["Come ordino una lista di oggetti in base a un campo in Python?"],"risposta_variabile":false}
+{"id":"c041","argomento":"programmazione","lingua":"it","turni":["In Python, come si ordina una lista di oggetti secondo un campo?"],"risposta_variabile":false}
+{"id":"c042","argomento":"programmazione","lingua":"it","turni":["Qual è il modo di ordinare per campo una lista di oggetti in Python?"],"risposta_variabile":false}
+{"id":"c043","argomento":"programmazione","lingua":"it","turni":["Come ordino una lista di oggetti in base a un campo in JavaScript?"],"risposta_variabile":false}
+{"id":"c044","argomento":"programmazione","lingua":"it","turni":["In JavaScript, come si ordina una lista di oggetti secondo un campo?"],"risposta_variabile":false}
+{"id":"c045","argomento":"programmazione","lingua":"it","turni":["Qual è il modo di ordinare per campo una lista di oggetti in JavaScript?"],"risposta_variabile":false}
+{"id":"c046","argomento":"programmazione","lingua":"it","turni":["Come ordino una lista di oggetti in base a un campo in Go?"],"risposta_variabile":false}
+{"id":"c047","argomento":"programmazione","lingua":"it","turni":["In Go, come si ordina una lista di oggetti secondo un campo?"],"risposta_variabile":false}
+{"id":"c048","argomento":"programmazione","lingua":"it","turni":["Qual è il modo di ordinare per campo una lista di oggetti in Go?"],"risposta_variabile":false}
+{"id":"c049","argomento":"programmazione","lingua":"it","turni":["Come ordino una lista di oggetti in base a un campo in Python?","E se voglio l'ordine decrescente?"],"risposta_variabile":false}
+{"id":"c050","argomento":"programmazione","lingua":"it","turni":["Come ordino una lista di oggetti in base a un campo in JavaScript?","E se voglio l'ordine decrescente?"],"risposta_variabile":false}
+{"id":"c051","argomento":"programmazione","lingua":"it","turni":["Come ordino una lista di oggetti in base a un campo in Go?","E se voglio l'ordine decrescente?"],"risposta_variabile":false}
+{"id":"c052","argomento":"programmazione","lingua":"en","turni":["How do I sort a list of objects by a field in Python?"],"risposta_variabile":false}
+{"id":"c053","argomento":"programmazione","lingua":"it","turni":["Come leggo un file CSV in Python?"],"risposta_variabile":false}
+{"id":"c054","argomento":"programmazione","lingua":"it","turni":["In Python, qual è il modo per leggere un file CSV?"],"risposta_variabile":false}
+{"id":"c055","argomento":"programmazione","lingua":"it","turni":["Mi mostri come caricare un CSV con Python?"],"risposta_variabile":false}
+{"id":"c056","argomento":"programmazione","lingua":"it","turni":["Come leggo un file CSV in Java?"],"risposta_variabile":false}
+{"id":"c057","argomento":"programmazione","lingua":"it","turni":["In Java, qual è il modo per leggere un file CSV?"],"risposta_variabile":false}
+{"id":"c058","argomento":"programmazione","lingua":"it","turni":["Mi mostri come caricare un CSV con Java?"],"risposta_variabile":false}
+{"id":"c059","argomento":"programmazione","lingua":"it","turni":["Come leggo un file CSV in C#?"],"risposta_variabile":false}
+{"id":"c060","argomento":"programmazione","lingua":"it","turni":["In C#, qual è il modo per leggere un file CSV?"],"risposta_variabile":false}
+{"id":"c061","argomento":"programmazione","lingua":"it","turni":["Mi mostri come caricare un CSV con C#?"],"risposta_variabile":false}
+{"id":"c062","argomento":"programmazione","lingua":"it","turni":["Come leggo un file CSV in Python?","E se il separatore è il punto e virgola?"],"risposta_variabile":false}
+{"id":"c063","argomento":"programmazione","lingua":"it","turni":["Come leggo un file CSV in Java?","E se il separatore è il punto e virgola?"],"risposta_variabile":false}
+{"id":"c064","argomento":"programmazione","lingua":"it","turni":["Come leggo un file CSV in C#?","E se il separatore è il punto e virgola?"],"risposta_variabile":false}
+{"id":"c065","argomento":"programmazione","lingua":"en","turni":["How do I read a CSV file in Python?"],"risposta_variabile":false}
+{"id":"c066","argomento":"programmazione","lingua":"it","turni":["Che differenza c'è tra una lista e una tupla in Python?"],"risposta_variabile":false}
+{"id":"c067","argomento":"programmazione","lingua":"it","turni":["Qual è la differenza tra una lista e una tupla in Python?"],"risposta_variabile":false}
+{"id":"c068","argomento":"programmazione","lingua":"it","turni":["In cosa si distinguono una lista e una tupla in Python?"],"risposta_variabile":false}
+{"id":"c069","argomento":"programmazione","lingua":"it","turni":["Che differenza c'è tra let e const in JavaScript?"],"risposta_variabile":false}
+{"id":"c070","argomento":"programmazione","lingua":"it","turni":["Qual è la differenza tra let e const in JavaScript?"],"risposta_variabile":false}
+{"id":"c071","argomento":"programmazione","lingua":"it","turni":["In cosa si distinguono let e const in JavaScript?"],"risposta_variabile":false}
+{"id":"c072","argomento":"programmazione","lingua":"it","turni":["Che differenza c'è tra un'interfaccia e una classe astratta in Java?"],"risposta_variabile":false}
+{"id":"c073","argomento":"programmazione","lingua":"it","turni":["Qual è la differenza tra un'interfaccia e una classe astratta in Java?"],"risposta_variabile":false}
+{"id":"c074","argomento":"programmazione","lingua":"it","turni":["In cosa si distinguono un'interfaccia e una classe astratta in Java?"],"risposta_variabile":false}
+{"id":"c075","argomento":"programmazione","lingua":"it","turni":["Che differenza c'è tra una lista e una tupla in Python?","Quando conviene usare la prima?"],"risposta_variabile":false}
+{"id":"c076","argomento":"programmazione","lingua":"it","turni":["Che differenza c'è tra let e const in JavaScript?","Quando conviene usare la prima?"],"risposta_variabile":false}
+{"id":"c077","argomento":"programmazione","lingua":"it","turni":["Che differenza c'è tra un'interfaccia e una classe astratta in Java?","Quando conviene usare la prima?"],"risposta_variabile":false}
+{"id":"c078","argomento":"programmazione","lingua":"en","turni":["What is the difference between a list and a tuple in Python?"],"risposta_variabile":false}
+{"id":"c079","argomento":"finops","lingua":"it","turni":["Quanto abbiamo speso in modelli AI negli ultimi 7 giorni?"],"risposta_variabile":true}
+{"id":"c080","argomento":"finops","lingua":"it","turni":["Qual è la spesa per i modelli AI negli ultimi 7 giorni?"],"risposta_variabile":true}
+{"id":"c081","argomento":"finops","lingua":"it","turni":["Quanto ci sono costati i modelli AI negli ultimi 7 giorni?"],"risposta_variabile":true}
+{"id":"c082","argomento":"finops","lingua":"it","turni":["Quanto abbiamo speso in modelli AI negli ultimi 30 giorni?"],"risposta_variabile":true}
+{"id":"c083","argomento":"finops","lingua":"it","turni":["Qual è la spesa per i modelli AI negli ultimi 30 giorni?"],"risposta_variabile":true}
+{"id":"c084","argomento":"finops","lingua":"it","turni":["Quanto ci sono costati i modelli AI negli ultimi 30 giorni?"],"risposta_variabile":true}
+{"id":"c085","argomento":"finops","lingua":"it","turni":["Quanto abbiamo speso in modelli AI negli ultimi 90 giorni?"],"risposta_variabile":true}
+{"id":"c086","argomento":"finops","lingua":"it","turni":["Qual è la spesa per i modelli AI negli ultimi 90 giorni?"],"risposta_variabile":true}
+{"id":"c087","argomento":"finops","lingua":"it","turni":["Quanto ci sono costati i modelli AI negli ultimi 90 giorni?"],"risposta_variabile":true}
+{"id":"c088","argomento":"finops","lingua":"it","turni":["Quanto abbiamo speso in modelli AI negli ultimi 7 giorni?","E solo per il mio team?"],"risposta_variabile":true}
+{"id":"c089","argomento":"finops","lingua":"it","turni":["Quanto abbiamo speso in modelli AI negli ultimi 30 giorni?","E solo per il mio team?"],"risposta_variabile":true}
+{"id":"c090","argomento":"finops","lingua":"it","turni":["Quanto abbiamo speso in modelli AI negli ultimi 90 giorni?","E solo per il mio team?"],"risposta_variabile":true}
+{"id":"c091","argomento":"finops","lingua":"en","turni":["How much did we spend on AI models in the last 7 days?"],"risposta_variabile":true}
+{"id":"c092","argomento":"finops","lingua":"it","turni":["Quanto costa un milione di token in ingresso con Claude Haiku?"],"risposta_variabile":false}
+{"id":"c093","argomento":"finops","lingua":"it","turni":["Qual è il prezzo di un milione di token di input per Claude Haiku?"],"risposta_variabile":false}
+{"id":"c094","argomento":"finops","lingua":"it","turni":["Che costo ha Claude Haiku per un milione di token in ingresso?"],"risposta_variabile":false}
+{"id":"c095","argomento":"finops","lingua":"it","turni":["Quanto costa un milione di token in ingresso con Claude Sonnet?"],"risposta_variabile":false}
+{"id":"c096","argomento":"finops","lingua":"it","turni":["Qual è il prezzo di un milione di token di input per Claude Sonnet?"],"risposta_variabile":false}
+{"id":"c097","argomento":"finops","lingua":"it","turni":["Che costo ha Claude Sonnet per un milione di token in ingresso?"],"risposta_variabile":false}
+{"id":"c098","argomento":"finops","lingua":"it","turni":["Quanto costa un milione di token in ingresso con Claude Opus?"],"risposta_variabile":false}
+{"id":"c099","argomento":"finops","lingua":"it","turni":["Qual è il prezzo di un milione di token di input per Claude Opus?"],"risposta_variabile":false}
+{"id":"c100","argomento":"finops","lingua":"it","turni":["Che costo ha Claude Opus per un milione di token in ingresso?"],"risposta_variabile":false}
+{"id":"c101","argomento":"finops","lingua":"it","turni":["Quanto costa un milione di token in ingresso con Claude Haiku?","E per i token in uscita?"],"risposta_variabile":false}
+{"id":"c102","argomento":"finops","lingua":"it","turni":["Quanto costa un milione di token in ingresso con Claude Sonnet?","E per i token in uscita?"],"risposta_variabile":false}
+{"id":"c103","argomento":"finops","lingua":"it","turni":["Quanto costa un milione di token in ingresso con Claude Opus?","E per i token in uscita?"],"risposta_variabile":false}
+{"id":"c104","argomento":"finops","lingua":"en","turni":["How much does one million input tokens cost with Claude Haiku?"],"risposta_variabile":false}
+{"id":"c105","argomento":"finops","lingua":"it","turni":["Come imposto un budget mensile per un team?"],"risposta_variabile":false}
+{"id":"c106","argomento":"finops","lingua":"it","turni":["Come si configura un budget al mese per un team?"],"risposta_variabile":false}
+{"id":"c107","argomento":"finops","lingua":"it","turni":["Qual è la procedura per fissare un tetto di spesa mensile per un team?"],"risposta_variabile":false}
+{"id":"c108","argomento":"finops","lingua":"it","turni":["Come imposto un budget mensile per un progetto?"],"risposta_variabile":false}
+{"id":"c109","argomento":"finops","lingua":"it","turni":["Come si configura un budget al mese per un progetto?"],"risposta_variabile":false}
+{"id":"c110","argomento":"finops","lingua":"it","turni":["Qual è la procedura per fissare un tetto di spesa mensile per un progetto?"],"risposta_variabile":false}
+{"id":"c111","argomento":"finops","lingua":"it","turni":["Come imposto un budget mensile per una chiave API?"],"risposta_variabile":false}
+{"id":"c112","argomento":"finops","lingua":"it","turni":["Come si configura un budget al mese per una chiave API?"],"risposta_variabile":false}
+{"id":"c113","argomento":"finops","lingua":"it","turni":["Qual è la procedura per fissare un tetto di spesa mensile per una chiave API?"],"risposta_variabile":false}
+{"id":"c114","argomento":"finops","lingua":"it","turni":["Come imposto un budget mensile per un team?","Chi può modificarlo?"],"risposta_variabile":false}
+{"id":"c115","argomento":"finops","lingua":"it","turni":["Come imposto un budget mensile per un progetto?","Chi può modificarlo?"],"risposta_variabile":false}
+{"id":"c116","argomento":"finops","lingua":"it","turni":["Come imposto un budget mensile per una chiave API?","Chi può modificarlo?"],"risposta_variabile":false}
+{"id":"c117","argomento":"finops","lingua":"en","turni":["How do I set a monthly budget for a team?"],"risposta_variabile":false}
+{"id":"c118","argomento":"dati","lingua":"it","turni":["Come calcolo la media della colonna Prezzo in Excel?"],"risposta_variabile":false}
+{"id":"c119","argomento":"dati","lingua":"it","turni":["In Excel, che formula uso per la media della colonna Prezzo?"],"risposta_variabile":false}
+{"id":"c120","argomento":"dati","lingua":"it","turni":["Come trovo la media della colonna Prezzo su Excel?"],"risposta_variabile":false}
+{"id":"c121","argomento":"dati","lingua":"it","turni":["Come calcolo la somma della colonna Prezzo in Excel?"],"risposta_variabile":false}
+{"id":"c122","argomento":"dati","lingua":"it","turni":["In Excel, che formula uso per la somma della colonna Prezzo?"],"risposta_variabile":false}
+{"id":"c123","argomento":"dati","lingua":"it","turni":["Come trovo la somma della colonna Prezzo su Excel?"],"risposta_variabile":false}
+{"id":"c124","argomento":"dati","lingua":"it","turni":["Come calcolo il valore massimo della colonna Prezzo in Excel?"],"risposta_variabile":false}
+{"id":"c125","argomento":"dati","lingua":"it","turni":["In Excel, che formula uso per il valore massimo della colonna Prezzo?"],"risposta_variabile":false}
+{"id":"c126","argomento":"dati","lingua":"it","turni":["Come trovo il valore massimo della colonna Prezzo su Excel?"],"risposta_variabile":false}
+{"id":"c127","argomento":"dati","lingua":"it","turni":["Come calcolo la media della colonna Prezzo in Excel?","E se voglio considerare solo le righe visibili dopo un filtro?"],"risposta_variabile":false}
+{"id":"c128","argomento":"dati","lingua":"it","turni":["Come calcolo la somma della colonna Prezzo in Excel?","E se voglio considerare solo le righe visibili dopo un filtro?"],"risposta_variabile":false}
+{"id":"c129","argomento":"dati","lingua":"it","turni":["Come calcolo il valore massimo della colonna Prezzo in Excel?","E se voglio considerare solo le righe visibili dopo un filtro?"],"risposta_variabile":false}
+{"id":"c130","argomento":"dati","lingua":"en","turni":["How do I calculate the average of the Prezzo column in Excel?"],"risposta_variabile":false}
+{"id":"c131","argomento":"dati","lingua":"it","turni":["Scrivi una query SQL che conti gli ordini di oggi."],"risposta_variabile":false}
+{"id":"c132","argomento":"dati","lingua":"it","turni":["Mi serve una query SQL per contare gli ordini di oggi."],"risposta_variabile":false}
+{"id":"c133","argomento":"dati","lingua":"it","turni":["Come conto in SQL gli ordini di oggi?"],"risposta_variabile":false}
+{"id":"c134","argomento":"dati","lingua":"it","turni":["Scrivi una query SQL che conti gli ordini di ieri."],"risposta_variabile":false}
+{"id":"c135","argomento":"dati","lingua":"it","turni":["Mi serve una query SQL per contare gli ordini di ieri."],"risposta_variabile":false}
+{"id":"c136","argomento":"dati","lingua":"it","turni":["Come conto in SQL gli ordini di ieri?"],"risposta_variabile":false}
+{"id":"c137","argomento":"dati","lingua":"it","turni":["Scrivi una query SQL che conti gli ordini dell'ultimo mese."],"risposta_variabile":false}
+{"id":"c138","argomento":"dati","lingua":"it","turni":["Mi serve una query SQL per contare gli ordini dell'ultimo mese."],"risposta_variabile":false}
+{"id":"c139","argomento":"dati","lingua":"it","turni":["Come conto in SQL gli ordini dell'ultimo mese?"],"risposta_variabile":false}
+{"id":"c140","argomento":"dati","lingua":"it","turni":["Scrivi una query SQL che conti gli ordini di oggi.","E raggruppati per cliente?"],"risposta_variabile":false}
+{"id":"c141","argomento":"dati","lingua":"it","turni":["Scrivi una query SQL che conti gli ordini di ieri.","E raggruppati per cliente?"],"risposta_variabile":false}
+{"id":"c142","argomento":"dati","lingua":"it","turni":["Scrivi una query SQL che conti gli ordini dell'ultimo mese.","E raggruppati per cliente?"],"risposta_variabile":false}
+{"id":"c143","argomento":"dati","lingua":"en","turni":["Write a SQL query that counts today's orders."],"risposta_variabile":false}
+{"id":"c144","argomento":"dati","lingua":"it","turni":["Come unisco due tabelle con una INNER JOIN in SQL?"],"risposta_variabile":false}
+{"id":"c145","argomento":"dati","lingua":"it","turni":["In SQL, come si collegano due tabelle con una INNER JOIN?"],"risposta_variabile":false}
+{"id":"c146","argomento":"dati","lingua":"it","turni":["Mi spieghi come fare una INNER JOIN tra due tabelle SQL?"],"risposta_variabile":false}
+{"id":"c147","argomento":"dati","lingua":"it","turni":["Come unisco due tabelle con una LEFT JOIN in SQL?"],"risposta_variabile":false}
+{"id":"c148","argomento":"dati","lingua":"it","turni":["In SQL, come si collegano due tabelle con una LEFT JOIN?"],"risposta_variabile":false}
+{"id":"c149","argomento":"dati","lingua":"it","turni":["Mi spieghi come fare una LEFT JOIN tra due tabelle SQL?"],"risposta_variabile":false}
+{"id":"c150","argomento":"dati","lingua":"it","turni":["Come unisco due tabelle con una FULL OUTER JOIN in SQL?"],"risposta_variabile":false}
+{"id":"c151","argomento":"dati","lingua":"it","turni":["In SQL, come si collegano due tabelle con una FULL OUTER JOIN?"],"risposta_variabile":false}
+{"id":"c152","argomento":"dati","lingua":"it","turni":["Mi spieghi come fare una FULL OUTER JOIN tra due tabelle SQL?"],"risposta_variabile":false}
+{"id":"c153","argomento":"dati","lingua":"it","turni":["Come unisco due tabelle con una INNER JOIN in SQL?","E se le colonne hanno nomi diversi?"],"risposta_variabile":false}
+{"id":"c154","argomento":"dati","lingua":"it","turni":["Come unisco due tabelle con una LEFT JOIN in SQL?","E se le colonne hanno nomi diversi?"],"risposta_variabile":false}
+{"id":"c155","argomento":"dati","lingua":"it","turni":["Come unisco due tabelle con una FULL OUTER JOIN in SQL?","E se le colonne hanno nomi diversi?"],"risposta_variabile":false}
+{"id":"c156","argomento":"dati","lingua":"en","turni":["How do I join two tables with an INNER JOIN in SQL?"],"risposta_variabile":false}
+{"id":"c157","argomento":"scrittura","lingua":"it","turni":["Scrivi un'email formale per chiedere un giorno di ferie."],"risposta_variabile":false}
+{"id":"c158","argomento":"scrittura","lingua":"it","turni":["Mi prepari un'email formale per chiedere un giorno di ferie?"],"risposta_variabile":false}
+{"id":"c159","argomento":"scrittura","lingua":"it","turni":["Ho bisogno di una mail in tono formale per chiedere un giorno di ferie."],"risposta_variabile":false}
+{"id":"c160","argomento":"scrittura","lingua":"it","turni":["Scrivi un'email formale per annullare una riunione."],"risposta_variabile":false}
+{"id":"c161","argomento":"scrittura","lingua":"it","turni":["Mi prepari un'email formale per annullare una riunione?"],"risposta_variabile":false}
+{"id":"c162","argomento":"scrittura","lingua":"it","turni":["Ho bisogno di una mail in tono formale per annullare una riunione."],"risposta_variabile":false}
+{"id":"c163","argomento":"scrittura","lingua":"it","turni":["Scrivi un'email formale per sollecitare un pagamento."],"risposta_variabile":false}
+{"id":"c164","argomento":"scrittura","lingua":"it","turni":["Mi prepari un'email formale per sollecitare un pagamento?"],"risposta_variabile":false}
+{"id":"c165","argomento":"scrittura","lingua":"it","turni":["Ho bisogno di una mail in tono formale per sollecitare un pagamento."],"risposta_variabile":false}
+{"id":"c166","argomento":"scrittura","lingua":"it","turni":["Scrivi un'email formale per chiedere un giorno di ferie.","Rendila più breve."],"risposta_variabile":false}
+{"id":"c167","argomento":"scrittura","lingua":"it","turni":["Scrivi un'email formale per annullare una riunione.","Rendila più breve."],"risposta_variabile":false}
+{"id":"c168","argomento":"scrittura","lingua":"it","turni":["Scrivi un'email formale per sollecitare un pagamento.","Rendila più breve."],"risposta_variabile":false}
+{"id":"c169","argomento":"scrittura","lingua":"en","turni":["Write a formal email to ask for a day off."],"risposta_variabile":false}
+{"id":"c170","argomento":"scrittura","lingua":"it","turni":["Riassumi in tre punti il regolamento sul lavoro da remoto."],"risposta_variabile":true}
+{"id":"c171","argomento":"scrittura","lingua":"it","turni":["Puoi riassumere in tre punti il regolamento sul lavoro da remoto?"],"risposta_variabile":true}
+{"id":"c172","argomento":"scrittura","lingua":"it","turni":["Sintetizza in tre punti il regolamento sul lavoro da remoto, per favore."],"risposta_variabile":true}
+{"id":"c173","argomento":"scrittura","lingua":"it","turni":["Riassumi in tre punti la politica sui rimborsi spese."],"risposta_variabile":true}
+{"id":"c174","argomento":"scrittura","lingua":"it","turni":["Puoi riassumere in tre punti la politica sui rimborsi spese?"],"risposta_variabile":true}
+{"id":"c175","argomento":"scrittura","lingua":"it","turni":["Sintetizza in tre punti la politica sui rimborsi spese, per favore."],"risposta_variabile":true}
+{"id":"c176","argomento":"scrittura","lingua":"it","turni":["Riassumi in tre punti le linee guida sulla sicurezza informatica."],"risposta_variabile":true}
+{"id":"c177","argomento":"scrittura","lingua":"it","turni":["Puoi riassumere in tre punti le linee guida sulla sicurezza informatica?"],"risposta_variabile":true}
+{"id":"c178","argomento":"scrittura","lingua":"it","turni":["Sintetizza in tre punti le linee guida sulla sicurezza informatica, per favore."],"risposta_variabile":true}
+{"id":"c179","argomento":"scrittura","lingua":"it","turni":["Riassumi in tre punti il regolamento sul lavoro da remoto.","Aggiungi una frase di introduzione."],"risposta_variabile":true}
+{"id":"c180","argomento":"scrittura","lingua":"it","turni":["Riassumi in tre punti la politica sui rimborsi spese.","Aggiungi una frase di introduzione."],"risposta_variabile":true}
+{"id":"c181","argomento":"scrittura","lingua":"it","turni":["Riassumi in tre punti le linee guida sulla sicurezza informatica.","Aggiungi una frase di introduzione."],"risposta_variabile":true}
+{"id":"c182","argomento":"scrittura","lingua":"en","turni":["Summarize the remote work policy in three points."],"risposta_variabile":true}
+{"id":"c183","argomento":"scrittura","lingua":"it","turni":["Traduci in inglese la frase «La riunione è spostata a giovedì»."],"risposta_variabile":false}
+{"id":"c184","argomento":"scrittura","lingua":"it","turni":["Come si dice in inglese «La riunione è spostata a giovedì»?"],"risposta_variabile":false}
+{"id":"c185","argomento":"scrittura","lingua":"it","turni":["Mi traduci in inglese «La riunione è spostata a giovedì»?"],"risposta_variabile":false}
+{"id":"c186","argomento":"scrittura","lingua":"it","turni":["Traduci in francese la frase «La riunione è spostata a giovedì»."],"risposta_variabile":false}
+{"id":"c187","argomento":"scrittura","lingua":"it","turni":["Come si dice in francese «La riunione è spostata a giovedì»?"],"risposta_variabile":false}
+{"id":"c188","argomento":"scrittura","lingua":"it","turni":["Mi traduci in francese «La riunione è spostata a giovedì»?"],"risposta_variabile":false}
+{"id":"c189","argomento":"scrittura","lingua":"it","turni":["Traduci in tedesco la frase «La riunione è spostata a giovedì»."],"risposta_variabile":false}
+{"id":"c190","argomento":"scrittura","lingua":"it","turni":["Come si dice in tedesco «La riunione è spostata a giovedì»?"],"risposta_variabile":false}
+{"id":"c191","argomento":"scrittura","lingua":"it","turni":["Mi traduci in tedesco «La riunione è spostata a giovedì»?"],"risposta_variabile":false}
+{"id":"c192","argomento":"scrittura","lingua":"it","turni":["Traduci in inglese la frase «La riunione è spostata a giovedì».","Ora rendila più formale."],"risposta_variabile":false}
+{"id":"c193","argomento":"scrittura","lingua":"it","turni":["Traduci in francese la frase «La riunione è spostata a giovedì».","Ora rendila più formale."],"risposta_variabile":false}
+{"id":"c194","argomento":"scrittura","lingua":"it","turni":["Traduci in tedesco la frase «La riunione è spostata a giovedì».","Ora rendila più formale."],"risposta_variabile":false}
+{"id":"c195","argomento":"scrittura","lingua":"en","turni":["Translate «La riunione è spostata a giovedì» into English."],"risposta_variabile":false}

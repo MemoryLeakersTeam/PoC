@@ -375,26 +375,13 @@ The `BaseLLMHTTPHandler` (`llms/custom_httpx/llm_http_handler.py`) calls these m
 
 1. Create `llms/{provider}/chat/transformation.py`
 2. Implement `Config` class with `transform_request()` and `transform_response()`
-3. Add tests in `tests/llm_translation/test_{provider}.py`
+3. Add tests in `tests/test_litellm/llms/{provider}/`
 
 ### To add a feature (e.g., prompt caching):
 
 1. Find the translation file from the table above
 2. Modify `transform_request()` to handle the new parameter
 3. Add unit tests that verify the transformation
-
-### Testing checklist
-
-When adding a feature, verify it works across all paths:
-
-| Test | File Pattern |
-|------|--------------|
-| OpenAI passthrough | `tests/llm_translation/test_openai*.py` |
-| Anthropic direct | `tests/llm_translation/test_anthropic*.py` |
-| Bedrock Invoke | `tests/llm_translation/test_bedrock*.py` |
-| Bedrock Converse | `tests/llm_translation/test_bedrock*converse*.py` |
-| Vertex AI | `tests/llm_translation/test_vertex*.py` |
-| Gemini | `tests/llm_translation/test_gemini*.py` |
 
 ### Unit testing translations
 

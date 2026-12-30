@@ -1,0 +1,38 @@
+name: Approvazione (dopo una review)
+
+# Una review cambia l'esito del controllo «approvazione»: questo workflow lo riesegue
+# sull'ultimo commit, invece di aggiungerne un secondo con lo stesso nome. Quello partito
+# prima dell'approvazione, altrimenti, resterebbe rosso e bloccherebbe il merge.
+# Stesso metodo di registro-review.yml nel repository Documenti.
+on:
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions:
+  actions: write
+
+jobs:
+  riesegui:
+    name: riesegui approvazione
+    if: contains(fromJSON('["develop", "main"]'), github.event.pull_request.base.ref)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Rerun the check of the last commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          TITLE: "approvazione #${{ github.event.pull_request.number }}"
+        run: |
+          runs="repos/${GITHUB_REPOSITORY}/actions/workflows/approvazione.yml/runs"
+          # Due pull request possono avere lo stesso ultimo commit: conta anche il numero nel titolo
+          run="$(gh api "${runs}?event=pull_request_target&head_sha=${SHA}&per_page=100" |
+            jq -r --arg title "$TITLE" '[.workflow_runs[] | select(.display_title == $title)][0].id // empty')"
+          if [ -z "$run" ]; then
+            echo "::error::Nessun controllo «approvazione» per il commit ${SHA}: modifica la descrizione della PR per farlo partire."
+            exit 1
+          fi
+          # Un controllo ancora in corso potrebbe aver letto le review prima di questa
+          gh run watch "$run" --repo "$GITHUB_REPOSITORY" --exit-status > /dev/null || true
+          gh run rerun "$run" --repo "$GITHUB_REPOSITORY"
+          echo "Rieseguito: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${run}" >> "$GITHUB_STEP_SUMMARY"

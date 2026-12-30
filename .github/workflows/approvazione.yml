@@ -1,0 +1,59 @@
+name: Approvazione
+run-name: "approvazione #${{ github.event.pull_request.number }}" # la cerca approvazione-review.yml
+
+# Controllo obbligatorio nel ruleset di develop e main (job «approvazione»).
+# Le regole sono in scripts/approval_check.py: approvazione di un Verificatore diverso
+# dall'autore sull'ultimo commit, gate modificato solo dall'Amministratore, main solo da develop.
+#
+# pull_request_target: questo file e lo script si leggono da develop, non dalla pull request,
+# che così non può allentare il controllo che la blocca. Per lo stesso motivo qui non si
+# scarica né si esegue mai il codice della pull request: solo i suoi dati, dall'API.
+# Dopo una review questo controllo lo riesegue approvazione-review.yml.
+on:
+  pull_request_target:
+    branches: [develop, main]
+    # edited: il ramo di destinazione può cambiare
+    types: [opened, synchronize, reopened, edited]
+
+concurrency:
+  group: approvazione-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  approvazione:
+    name: approvazione
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          ref: develop
+          sparse-checkout: scripts
+          persist-credentials: false
+
+      - name: Download the pull request data and the roles
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          api="repos/${GITHUB_REPOSITORY}/pulls/${PR}"
+          gh api "$api" > "$RUNNER_TEMP/pr.json"
+          gh api --paginate "$api/reviews" --jq '.[]' | jq -s . > "$RUNNER_TEMP/reviews.json"
+          gh api --paginate "$api/files" --jq '.[]' | jq -s . > "$RUNNER_TEMP/files.json"
+          gh api "repos/${GITHUB_REPOSITORY_OWNER}/Documenti/contents/.github/ruoli.yml?ref=main" \
+            -H "Accept: application/vnd.github.raw" > "$RUNNER_TEMP/ruoli.yml"
+          yq -o=json "$RUNNER_TEMP/ruoli.yml" > "$RUNNER_TEMP/roles.json"
+        shell: bash # attiva pipefail: un errore dell'API deve fermare il controllo
+
+      - name: Check approval, roles and branches
+        run: |
+          python3 -I scripts/approval_check.py \
+            --pr "$RUNNER_TEMP/pr.json" \
+            --reviews "$RUNNER_TEMP/reviews.json" \
+            --files "$RUNNER_TEMP/files.json" \
+            --roles "$RUNNER_TEMP/roles.json" | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
