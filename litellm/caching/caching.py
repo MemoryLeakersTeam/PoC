@@ -199,18 +199,9 @@ class Cache:
                     **kwargs,
                 )
         elif type == LiteLLMCacheType.REDIS_SEMANTIC:
-            from memoryleakers.cache import build_memoryleakers_cache
+            from memoryleakers.cache import memoryleakers_cache_class
 
-            ml_cache = build_memoryleakers_cache(
-                host=host,
-                port=port,
-                password=password,
-                similarity_threshold=similarity_threshold,
-                embedding_model=redis_semantic_cache_embedding_model,
-                index_name=redis_semantic_cache_index_name,
-                **kwargs,
-            )
-            self.cache = ml_cache if ml_cache is not None else RedisSemanticCache(
+            self.cache = (memoryleakers_cache_class() or RedisSemanticCache)(
                 host=host,
                 port=port,
                 password=password,

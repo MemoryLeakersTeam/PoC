@@ -34,17 +34,17 @@ cat memoryleakers/.env
 
 Più avanti compare la riga `set -a; . memoryleakers/.env; set +a`. Carica nel terminale le variabili scritte in `.env`, così i comandi successivi le vedono. Vale solo per quel terminale: in un terminale nuovo va ripetuta.
 
-### Strada 1: Docker, con l'immagine ufficiale
+### Strada 1: Docker, con tutti i servizi
 
-Serve per provare LiteLLM così com'è. Non compila niente: usa l'immagine `ghcr.io/berriai/litellm:v1.91.2`.
-
-> **Attenzione**: questa immagine contiene il codice di BerriAI, non quello di questo repository. Le modifiche del gruppo si provano con la strada 2 o la strada 3.
+Serve per provare il codice di questo repository insieme al database e, se serve, alla cache. Costruisce l'immagine dal nostro `Dockerfile`: la prima volta richiede alcuni minuti.
 
 ```bash
 docker compose -f memoryleakers/docker-compose.yml up -d
 ```
 
-Il proxy è pronto quando `curl localhost:4000/health/liveliness` risponde `"I'm alive!"`, di solito in meno di un minuto.
+Dopo una modifica al codice si aggiunge `--build`, altrimenti Docker riusa l'immagine già costruita.
+
+Il proxy è pronto quando `curl localhost:4000/health/liveliness` risponde `"I'm alive!"`, di solito in meno di un minuto dalla fine della build.
 
 Per fermare tutto: `docker compose -f memoryleakers/docker-compose.yml down`. Con `down -v` si cancella anche il database.
 
@@ -115,6 +115,14 @@ POC_CONFIG=config-cache-semantica.yaml docker compose -f memoryleakers/docker-co
 ```
 
 Si prova mandando due domande con lo stesso significato, come nella sezione «Prova». La seconda arriva dalla cache: la risposta ha l'header `x-litellm-cache-key`, che `curl -i` mostra. Senza `POC_CONFIG` il proxy usa `config-finto.yaml`, senza cache. Per fermare tutto: `docker compose -f memoryleakers/docker-compose.yml --profile cache down`.
+
+La cache del gruppo sta in `memoryleakers/cache/` e parte da quella semantica. Si attiva con `MEMORYLEAKERS_CACHE_ENABLED`, che di default è `false`:
+
+```bash
+MEMORYLEAKERS_CACHE_ENABLED=true POC_CONFIG=config-cache-memoryleakers.yaml docker compose -f memoryleakers/docker-compose.yml --profile cache up -d
+```
+
+Se è attiva davvero, `docker compose -f memoryleakers/docker-compose.yml logs litellm` contiene la riga `cache semantica di Memory Leakers attiva`.
 
 Il confronto tra le due cache sul dataset di conversazioni si ripete con un comando: vedi [`memoryleakers/misure/README.md`](memoryleakers/misure/README.md).
 

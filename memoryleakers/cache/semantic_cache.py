@@ -1,6 +1,6 @@
 import os
-from typing import Any, Optional
 
+from litellm._logging import verbose_logger
 from litellm.caching.redis_semantic_cache import RedisSemanticCache
 
 ENV_FLAG = "MEMORYLEAKERS_CACHE_ENABLED"
@@ -8,8 +8,7 @@ ENV_FLAG = "MEMORYLEAKERS_CACHE_ENABLED"
 
 def is_memoryleakers_cache_enabled() -> bool:
     """Ritorna True solo se la cache Memory Leakers è esplicitamente attivata."""
-    raw = os.getenv(ENV_FLAG, "")
-    return raw.strip().lower() in {"1", "true", "yes", "on"}
+    return os.getenv(ENV_FLAG, "").strip().lower() in {"1", "true", "yes", "on"}
 
 
 class MemoryLeakersSemanticCache(RedisSemanticCache):
@@ -19,25 +18,10 @@ class MemoryLeakersSemanticCache(RedisSemanticCache):
     """
 
 
-def build_memoryleakers_cache(
-    host: Optional[str] = None,
-    port: Optional[str] = None,
-    password: Optional[str] = None,
-    similarity_threshold: Optional[float] = None,
-    embedding_model: str = "text-embedding-ada-002",
-    index_name: Optional[str] = None,
-    **kwargs: Any,
-) -> Optional[MemoryLeakersSemanticCache]:
-    """Crea la cache nostra se il flag è attivo, altrimenti ritorna None."""
+def memoryleakers_cache_class() -> type[MemoryLeakersSemanticCache] | None:
+    """La classe della cache nostra se il flag è attivo, altrimenti None."""
     if not is_memoryleakers_cache_enabled():
         return None
-
-    return MemoryLeakersSemanticCache(
-        host=host,
-        port=port,
-        password=password,
-        similarity_threshold=similarity_threshold,
-        embedding_model=embedding_model,
-        index_name=index_name,
-        **kwargs,
-    )
+    # warning e non info: si deve vedere nei log anche con il livello predefinito
+    verbose_logger.warning("cache semantica di Memory Leakers attiva")
+    return MemoryLeakersSemanticCache

@@ -33,11 +33,12 @@ Quasi tutto il codice è di LiteLLM: non va riscritto né riformattato senza un 
 
 | Che cosa | Dove |
 |---|---|
-| cache | `litellm/caching/` |
+| cache del gruppo | `memoryleakers/cache/` |
+| cache di LiteLLM | `litellm/caching/`: non si modifica, tranne l'aggancio in `caching.py` |
 | API per la dashboard FinOps | `litellm/proxy/` |
 | dashboard | `ui/litellm-dashboard/` |
 | configurazione per l'avvio locale | `memoryleakers/` |
-| test | `tests/test_litellm/`, con la stessa struttura di `litellm/`; quelli del gate in `tests/gate/` |
+| test | `tests/memoryleakers/` per il codice del gruppo; `tests/test_litellm/`, con la stessa struttura di `litellm/`; quelli del gate in `tests/gate/` |
 
 - La cartella `enterprise/` è stata tolta perché la sua licenza non è open source. Non reintrodurla, non copiarne il codice e non aggiungere la dipendenza `litellm-enterprise`. Gli `import` di `litellm_enterprise` rimasti in `litellm/` sono facoltativi e protetti: senza il pacchetto la funzione viene saltata oppure, se la configurazione la chiede, dà un errore esplicito.
 - Lo schema del database è in tre copie, da tenere uguali: `schema.prisma`, `litellm/proxy/schema.prisma` e `litellm-proxy-extras/litellm_proxy_extras/schema.prisma`. Le migrazioni seguono `litellm-proxy-extras/migration_runbook.md`.
@@ -70,15 +71,19 @@ Nel codice, nei test e nei commit si usano questi termini. Le definizioni comple
 ## Commit
 - In inglese, secondo i Conventional Commits, con il trailer `Refs: MemoryLeakersTeam/Documenti#<numero>`.
 - Commit e push solo dopo che l'autore ha letto le modifiche e sa spiegarle.
+
 ## Cache semantica Memory Leakers
 - Modulo personalizzato in `memoryleakers/cache/` (`semantic_cache.py`, `__init__.py`), basato su `RedisSemanticCache` e agganciato in modo minimo in `litellm/caching/caching.py`.
-- Attivazione tramite `MEMORYLEAKERS_CACHE_ENABLED` (default `false` in `memoryleakers/.env.example` e in `memoryleakers/docker-compose.yml`), con fallback sicuro se disabilitato o non configurato.
+- Attivazione tramite `MEMORYLEAKERS_CACHE_ENABLED` (default `false` in `memoryleakers/.env.example` e in `memoryleakers/docker-compose.yml`). Se è spenta o non impostata si usa la cache semantica di LiteLLM. Quando è attiva, nei log del proxy compare `cache semantica di Memory Leakers attiva`.
 - Configurazione dedicata in `memoryleakers/config-cache-memoryleakers.yaml`, pensata per l'uso con il profilo `cache` (`redis` + `ollama`).
-- Avvio locale in `memoryleakers/docker-compose.yml` configurato con build locale del proxy (`context: ..`, `dockerfile: Dockerfile`) al posto dell'immagine fissa.
-### Gate su Windows (PowerShell)
-Prima di lanciare il gate in PowerShell, metti la Bash di Git davanti nel PATH e forza UTF-8 in Python. Altrimenti molti test di test_git_hooks.py falliscono:
+- Avvio locale in `memoryleakers/docker-compose.yml` configurato con build locale del proxy (`context: ..`, `dockerfile: Dockerfile`) al posto dell'immagine fissa. Dopo una modifica al codice serve `--build`.
 
+### Gate su Windows (PowerShell)
+Prima di lanciare il gate in PowerShell, metti la Bash di Git davanti nel `PATH` e forza UTF-8 in Python. Altrimenti molti test di `test_git_hooks.py` falliscono:
+
+```powershell
 $env:Path = "C:\Program Files\Git\bin;" + $env:Path
 $env:PYTHONUTF8 = "1"
+```
 
 Vale solo per la finestra aperta. Possono restare rossi 4 test (collegamenti simbolici e fine riga): non dipendono dal codice, conta il gate su GitHub.

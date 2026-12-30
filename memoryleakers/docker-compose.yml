@@ -1,5 +1,5 @@
-# Avvio locale di LiteLLM 1.91.2 con l'immagine ufficiale già compilata e un
-# database Postgres. La configurazione si sceglie con POC_CONFIG (di default il
+# Avvio locale di LiteLLM 1.91.2 con l'immagine costruita da questo repository e
+# un database Postgres. La configurazione si sceglie con POC_CONFIG (di default il
 # modello simulato di config-finto.yaml). Il profilo "cache" aggiunge Redis, che
 # conserva le voci in cache, e Ollama, che calcola gli embedding in locale.
 
