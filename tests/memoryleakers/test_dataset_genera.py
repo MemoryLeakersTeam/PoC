@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from memoryleakers.dataset import genera
-from memoryleakers.dataset.genera import Conversazione, Esito, Tipo, costruisci, leggi, main, scrivi
+from memoryleakers.dataset.genera import Conversazione, Esito, Etichetta, Tipo, costruisci, leggi, main, scrivi
 
 DATASET = costruisci()
 PER_ID = {conversazione.id: conversazione for conversazione in DATASET.conversazioni}
@@ -42,6 +42,7 @@ def test_ogni_coppia_unisce_due_conversazioni_esistenti_e_diverse() -> None:
         (Tipo.SIMILE_DIVERSA, Esito.MISS),
         (Tipo.NON_CORRELATA, Esito.MISS),
         (Tipo.CONTESTO_DIVERSO, Esito.MISS),
+        (Tipo.CONTESTO_EQUIVALENTE, Esito.HIT),
         (Tipo.ALTRA_LINGUA, Esito.MISS),
     ],
 )
@@ -113,3 +114,76 @@ def test_i_file_nel_repository_sono_rigenerati(tmp_path: Path) -> None:
 def test_il_comando_scrive_nella_cartella_indicata(tmp_path: Path) -> None:
     assert main(["--uscita", str(tmp_path)]) == 0
     assert leggi(tmp_path) == DATASET
+
+
+def test_conversazioni_da_tre_quattro_e_cinque_turni() -> None:
+    for turni in (3, 4, 5):
+        quante = sum(len(c.turni) == turni for c in DATASET.conversazioni)
+        assert quante >= 10, f"mancano conversazioni da {turni} turni"
+
+
+def test_almeno_trenta_coppie_multiturno_equivalenti_e_diverse() -> None:
+    equivalenti = _coppie(Tipo.CONTESTO_EQUIVALENTE)
+    diverse = _coppie(Tipo.CONTESTO_DIVERSO)
+    assert len(equivalenti) >= 30
+    assert len(diverse) >= 30
+    assert {len(prima.turni) for prima, _ in equivalenti} >= {3, 4, 5}
+    assert {len(prima.turni) for prima, _ in diverse} >= {2, 3, 4, 5}
+
+
+def test_contesto_equivalente_stesso_argomento_stessa_lunghezza_e_testo_diverso() -> None:
+    for prima, seconda in _coppie(Tipo.CONTESTO_EQUIVALENTE):
+        assert len(prima.turni) >= 3
+        assert len(prima.turni) == len(seconda.turni)
+        assert prima.argomento == seconda.argomento
+        assert prima.lingua == seconda.lingua == "it"
+        assert prima.turni != seconda.turni
+        assert prima.turni[-1] != seconda.turni[-1]
+
+
+def test_almeno_quaranta_coppie_classificatore_con_tutte_le_etichette() -> None:
+    etichettate = [c for c in DATASET.conversazioni if c.etichetta is not None]
+    assert len(etichettate) >= 40
+    for conversazione in DATASET.conversazioni:
+        assert (conversazione.risposta is None) == (conversazione.etichetta is None)
+    for conversazione in etichettate:
+        assert len(conversazione.turni) == 1
+        assert conversazione.risposta is not None
+        assert conversazione.risposta.strip() != ""
+    for etichetta in Etichetta:
+        assert sum(c.etichetta is etichetta for c in etichettate) >= 10
+
+
+def test_le_prime_centottanta_coppie_non_cambiano_id_e_testi(tmp_path: Path) -> None:
+    base = costruisci(multiturno=(), classificatore=())
+    assert len(base.conversazioni) == 195
+    assert len(base.coppie) == 180
+    assert DATASET.conversazioni[:195] == base.conversazioni
+    assert DATASET.coppie[:180] == base.coppie
+    scrivi(base, tmp_path / "base")
+    scrivi(DATASET, tmp_path / "completo")
+    righe_base = (tmp_path / "base" / "conversazioni.jsonl").read_text(encoding="utf-8").splitlines()
+    righe_completo = (tmp_path / "completo" / "conversazioni.jsonl").read_text(encoding="utf-8").splitlines()
+    assert righe_completo[:195] == righe_base
+    coppie_base = (tmp_path / "base" / "coppie_attese.csv").read_text(encoding="utf-8").splitlines()
+    coppie_completo = (tmp_path / "completo" / "coppie_attese.csv").read_text(encoding="utf-8").splitlines()
+    assert coppie_completo[:181] == coppie_base
+
+
+def test_nessun_dato_personale_vero_nelle_risposte() -> None:
+    email_re, telefono_re, iban_re = DATI_PERSONALI
+    for conversazione in DATASET.conversazioni:
+        if conversazione.risposta is None:
+            continue
+        risposta = conversazione.risposta
+        assert "{" not in risposta
+        for indirizzo in email_re.findall(risposta):
+            assert conversazione.etichetta is Etichetta.RISERVATA
+            assert indirizzo.rstrip(".").endswith(".invalid"), indirizzo
+        for numero in telefono_re.findall(risposta):
+            assert conversazione.etichetta is Etichetta.RISERVATA
+            cifre = re.sub(r"\D", "", numero).removeprefix("39")
+            assert set(cifre) == {"0"}, numero
+        for iban in iban_re.findall(risposta):
+            assert conversazione.etichetta is Etichetta.RISERVATA
+            assert iban == "IT00X0000000000000000000000", iban
