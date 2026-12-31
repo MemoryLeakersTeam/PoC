@@ -1,5 +1,5 @@
-# Avvio locale di LiteLLM 1.91.2 con l'immagine ufficiale già compilata e un
-# database Postgres. La configurazione si sceglie con POC_CONFIG (di default il
+# Avvio locale di LiteLLM 1.91.2 con l'immagine costruita da questo repository e
+# un database Postgres. La configurazione si sceglie con POC_CONFIG (di default il
 # modello simulato di config-finto.yaml). Il profilo "cache" aggiunge Redis, che
 # conserva le voci in cache, e Ollama, che calcola gli embedding in locale.
 
@@ -7,7 +7,9 @@ name: poc-memoryleakers
 
 services:
   litellm:
-    image: ghcr.io/berriai/litellm:v1.91.2
+    build:
+      context: ..
+      dockerfile: Dockerfile
     command: ["--config", "/app/config.yaml", "--port", "4000"]
     ports:
       - "4000:4000"
@@ -17,10 +19,10 @@ services:
       - .env
     environment:
       DATABASE_URL: postgresql://llmproxy:dbpassword9090@db:5432/litellm # pragma: allowlist secret
+      MEMORYLEAKERS_CACHE_ENABLED: ${MEMORYLEAKERS_CACHE_ENABLED:-false}
     depends_on:
       db:
         condition: service_healthy
-
   db:
     image: postgres:16
     environment:
