@@ -12,7 +12,7 @@ I file di prova sono in `memoryleakers/`. Il modello `finto` di `config-finto.ya
 
 - Docker con i plugin `compose` e `buildx`. Su Ubuntu: `sudo apt install docker-buildx docker-compose-v2`.
 - Solo per l'avvio dai sorgenti: [uv](https://docs.astral.sh/uv/). Python 3.13 lo scarica uv.
-- Porte libere: 4000 (proxy) e 5432 (Postgres).
+- Porte libere: 4000 (proxy) e 5432 (Postgres); con la cache anche 6379 (Redis) e 11434 (Ollama).
 
 ### Preparazione (una volta sola)
 
@@ -70,9 +70,11 @@ Serve per provare il codice di questo repository nell'immagine costruita dal nos
 ```bash
 docker build -t memory-leakers-poc .
 docker compose -f memoryleakers/docker-compose.yml up -d db
-docker run --rm -p 4000:4000 --network poc-memoryleakers_default \
+# pragma: allowlist nextline secret
+DATABASE_URL=postgresql://llmproxy:dbpassword9090@db:5432/litellm \
+  docker run --rm -p 4000:4000 --network poc-memoryleakers_default \
   --env-file memoryleakers/.env \
-  -e DATABASE_URL=postgresql://llmproxy:dbpassword9090@db:5432/litellm \
+  -e DATABASE_URL \
   -v "$PWD/memoryleakers/config-finto.yaml:/app/config.yaml:ro" \
   memory-leakers-poc --config /app/config.yaml --port 4000
 ```
@@ -94,6 +96,27 @@ curl -s localhost:4000/v1/chat/completions \
 La risposta contiene `"content":"Risposta simulata dal proxy del PoC."`.
 
 Poi aprire <http://localhost:4000/ui/?page=logs> ed entrare con utente `admin` e la *master key* come password. Nella pagina *Logs* la richiesta compare con stato *Success*. Se il browser aveva una sessione di un avvio precedente, la dashboard può mostrare richieste *Failure*: basta uscire e rientrare.
+
+### Cache esatta e semantica
+
+Con la strada 1 il proxy può usare la cache di LiteLLM, salvata su Redis. Le configurazioni sono due: `config-cache-esatta.yaml`, dove una domanda è un hit solo se il testo coincide, e `config-cache-semantica.yaml`, dove basta il significato. Nella seconda gli embedding li calcola Ollama, in locale, con il modello `snowflake-arctic-embed2`.
+
+Il profilo `cache` del compose aggiunge Redis (porta 6379) e Ollama (porta 11434), raggiungibili solo da questo PC. L'immagine di Ollama occupa circa 9 GB e il modello 1,2 GB. La prima volta si scarica il modello:
+
+```bash
+docker compose -f memoryleakers/docker-compose.yml --profile cache up -d redis ollama
+docker compose -f memoryleakers/docker-compose.yml exec ollama ollama pull snowflake-arctic-embed2
+```
+
+Poi si avvia tutto scegliendo la configurazione con `POC_CONFIG`:
+
+```bash
+POC_CONFIG=config-cache-semantica.yaml docker compose -f memoryleakers/docker-compose.yml --profile cache up -d
+```
+
+Si prova mandando due domande con lo stesso significato, come nella sezione «Prova». La seconda arriva dalla cache: la risposta ha l'header `x-litellm-cache-key`, che `curl -i` mostra. Senza `POC_CONFIG` il proxy usa `config-finto.yaml`, senza cache. Per fermare tutto: `docker compose -f memoryleakers/docker-compose.yml --profile cache down`.
+
+Il confronto tra le due cache sul dataset di conversazioni si ripete con un comando: vedi [`memoryleakers/misure/README.md`](memoryleakers/misure/README.md).
 
 ### Problemi noti
 
@@ -130,7 +153,7 @@ Non servono chiavi API. Nelle altre cartelle di `tests/` alcuni test chiedono un
 | `litellm/` | SDK e proxy di LiteLLM; la cache è in `litellm/caching/` |
 | `ui/litellm-dashboard/` | sorgente della dashboard (Next.js) |
 | `litellm-proxy-extras/`, `schema.prisma`, `db_scripts/` | database: schema, migrazioni e script |
-| `memoryleakers/` | configurazione e database per l'avvio in locale |
+| `memoryleakers/` | configurazioni per l'avvio in locale, dataset di conversazioni (`dataset/`) e misure della cache (`misure/`) |
 | `tests/test_litellm/` | test unitari, con la stessa struttura di `litellm/` |
 | `scripts/` | il gate (`gate.py`) e gli altri script |
 | `docs/plugin_architecture.md`, `ARCHITECTURE.md` | architettura di LiteLLM |

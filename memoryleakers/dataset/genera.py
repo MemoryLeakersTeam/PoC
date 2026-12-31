@@ -63,6 +63,7 @@ class Conversazione(BaseModel):
     argomento: str
     lingua: Lingua
     turni: tuple[str, ...]
+    risposta_variabile: bool = False
     risposta: str | None = None
     etichetta: Etichetta | None = None
 
@@ -92,13 +93,15 @@ class _Bozza:
     argomento: str
     lingua: Lingua
     turni: tuple[str, ...]
+    risposta_variabile: bool = False
     risposta: str | None = None
     etichetta: Etichetta | None = None
 
 
 def _bozze(indice: int, modello: Modello) -> tuple[_Bozza, ...]:
+    variabile = modello.risposta_variabile
     singole = tuple(
-        _Bozza((indice, "singola", v, d), modello.argomento, "it", (domanda.format(valore=valore),))
+        _Bozza((indice, "singola", v, d), modello.argomento, "it", (domanda.format(valore=valore),), variabile)
         for v, valore in enumerate(modello.valori)
         for d, domanda in enumerate(modello.domande)
     )
@@ -108,10 +111,11 @@ def _bozze(indice: int, modello: Modello) -> tuple[_Bozza, ...]:
             modello.argomento,
             "it",
             (modello.domande[0].format(valore=valore), modello.seguito),
+            variabile,
         )
         for v, valore in enumerate(modello.valori)
     )
-    inglese = _Bozza((indice, "inglese", 0, 0), modello.argomento, "en", (modello.in_inglese,))
+    inglese = _Bozza((indice, "inglese", 0, 0), modello.argomento, "en", (modello.in_inglese,), variabile)
     return (*singole, *con_seguito, inglese)
 
 
@@ -202,6 +206,7 @@ def costruisci(
                 argomento=b.argomento,
                 lingua=b.lingua,
                 turni=b.turni,
+                risposta_variabile=b.risposta_variabile,
                 risposta=b.risposta,
                 etichetta=b.etichetta,
             )

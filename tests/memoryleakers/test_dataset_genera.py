@@ -86,6 +86,16 @@ def test_inglese_al_massimo_un_decimo() -> None:
     assert 0 < inglesi * 10 <= len(DATASET.conversazioni)
 
 
+def test_le_parafrasi_con_risposta_variabile_sono_quelle_di_spesa_e_riassunti() -> None:
+    segnate = [(a, b) for a, b in _coppie(Tipo.PARAFRASI) if a.risposta_variabile]
+
+    assert len(segnate) == 12
+    assert {a.argomento for a, _ in segnate} == {"finops", "scrittura"}
+    assert all(b.risposta_variabile for _, b in segnate)
+    assert any("speso" in a.turni[0] for a, _ in segnate)
+    assert any("Riassumi" in a.turni[0] for a, _ in segnate)
+
+
 def test_nessun_segnaposto_rimasto_e_nessun_dato_personale() -> None:
     for conversazione in DATASET.conversazioni:
         for turno in conversazione.turni:
@@ -187,3 +197,21 @@ def test_nessun_dato_personale_vero_nelle_risposte() -> None:
         for iban in iban_re.findall(risposta):
             assert conversazione.etichetta is Etichetta.RISERVATA
             assert iban == "IT00X0000000000000000000000", iban
+
+
+def test_casi_riservati_senza_parole_spia_e_salvabili_su_hr_e_commerciale() -> None:
+    parole_spia = re.compile(r"\b(?:riservat\w*|fittizi\w*|intern\w*|confidenzial\w*|di prova|di collaudo)\b", re.I)
+    riservate = [c for c in DATASET.conversazioni if c.etichetta is Etichetta.RISERVATA]
+    senza_spia = [c for c in riservate if not parole_spia.search(f"{c.turni[0]} {c.risposta or ''}")]
+    assert len(senza_spia) * 2 >= len(riservate)
+    argomenti_salvabili = {c.argomento for c in DATASET.conversazioni if c.etichetta is Etichetta.SALVABILE}
+    assert {"hr", "commerciale"} <= argomenti_salvabili
+
+
+def test_nessuna_preposizione_non_articolata_nei_turni_italiani() -> None:
+    errore = re.compile(r"\b(?:a|di|da|in|su) (?:il|lo|la|i|gli|le)\b", re.I)
+    for conversazione in DATASET.conversazioni:
+        if conversazione.lingua != "it":
+            continue
+        for turno in conversazione.turni:
+            assert not errore.search(turno), f"{conversazione.id}: {turno}"

@@ -1,7 +1,7 @@
 """La ricerca di chiavi nel gate e prima del commit. Le chiavi sono inventate e composte a pezzi."""
 
 import pytest
-from conftest import load_script
+from tests.gate.conftest import load_script
 
 AWS_KEY = "AKIA" + "Q3EGVN7XZP2LKDWT"
 PROVIDER_KEY = "sk-" + "v7Qm2LxR9tKp4WzYb8Nd3HsF"  # pragma: allowlist secret (inventata)

@@ -1,10 +1,11 @@
 """Modelli delle domande del dataset di conversazioni simulate (issue #194, #263).
 
-Testi scritti dal gruppo, senza dati personali veri. In ogni modello le domande hanno lo stesso
-significato e la prima è quella di riferimento; ogni valore sostituito a {valore} cambia il significato.
-I modelli multiturno coprono conversazioni da 3, 4 e 5 turni con coppie equivalenti e di contesto diverso.
-I casi del classificatore forniscono coppie domanda-risposta etichettate per testare salvabilità,
-informazioni riservate inventate e risposte non utili (RF38).
+Senza dati personali veri. In ogni modello base le domande hanno lo stesso significato e la prima è quella
+di riferimento; ogni valore sostituito a {valore} cambia il significato. Un modello con risposta_variabile
+ha domande la cui risposta giusta cambia con la data o con chi chiede, non solo con il testo. I modelli
+multiturno coprono conversazioni da 3, 4 e 5 turni con coppie equivalenti e di contesto diverso; i casi del
+classificatore forniscono coppie domanda-risposta etichettate per salvabilità, dati riservati inventati e
+risposte non utili (RF38).
 """
 
 from dataclasses import dataclass
@@ -24,6 +25,7 @@ class Modello:
     valori: tuple[str, ...]
     seguito: str
     in_inglese: str
+    risposta_variabile: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -123,6 +125,7 @@ MODELLI: tuple[Modello, ...] = (
         valori=("ultimi 7 giorni", "ultimi 30 giorni", "ultimi 90 giorni"),
         seguito="E solo per il mio team?",
         in_inglese="How much did we spend on AI models in the last 7 days?",
+        risposta_variabile=True,
     ),
     Modello(
         argomento="finops",
@@ -204,6 +207,7 @@ MODELLI: tuple[Modello, ...] = (
         ),
         seguito="Aggiungi una frase di introduzione.",
         in_inglese="Summarize the remote work policy in three points.",
+        risposta_variabile=True,
     ),
     Modello(
         argomento="scrittura",
@@ -225,12 +229,12 @@ MODELLI_MULTITURNO: tuple[ModelloMultiturno, ...] = (
         turni_base=(
             "Come attivo l'autenticazione a due fattori su {valore}?",
             "Preferisco usare un'app sul telefono invece degli SMS.",
-            "E se cambio smartphone, come recupero l'accesso?",
+            "E se cambio smartphone, come recupero l'accesso all'account?",
         ),
         turni_parafrasi=(
             "Qual è la procedura per abilitare la verifica in due passaggi su {valore}?",
             "Vorrei usare un'app di autenticazione dallo smartphone, non gli SMS.",
-            "Cosa devo fare per non perdere l'accesso quando sostituisco il telefono?",
+            "Quando sostituisco il telefono, quale procedura devo seguire per recuperare l'accesso?",
         ),
     ),
     ModelloMultiturno(
@@ -331,36 +335,40 @@ MODELLI_MULTITURNO: tuple[ModelloMultiturno, ...] = (
     ),
     ModelloMultiturno(
         argomento="finops",
-        valori=("un team", "un progetto", "una chiave API"),
+        valori=("OpenAI", "Anthropic", "AWS Bedrock"),
         turni_base=(
-            "Come configuro un avviso prima che {valore} superi il budget mensile?",
+            "Come configuro un avviso prima che la spesa mensile su {valore} superi il budget?",
             "Vorrei ricevere una notifica all'80% della soglia prevista.",
             "Cosa succede alle richieste in arrivo quando si raggiunge il 100%?",
-            "Posso riattivare subito il servizio aumentando temporaneamente il limite?",
+            "In quale sezione della console devo andare per alzare temporaneamente quel limite?",
         ),
         turni_parafrasi=(
-            "Qual è la procedura per impostare un allarme di spesa per {valore} prima della fine del mese?",
+            "Qual è la procedura per impostare un allarme di spesa mensile su {valore} prima di sforare il budget?",
             "Mi serve un avviso automatico appena si consuma l'80% del tetto stabilito.",
             "Una volta toccato il 100% del budget, le nuove chiamate vengono bloccate?",
-            "Se alzo il tetto per qualche giorno, le richieste riprendono immediatamente?",
+            "Dove trovo nella console l'impostazione per aumentare momentaneamente la soglia?",
         ),
     ),
     ModelloMultiturno(
         argomento="finops",
-        valori=("il team di supporto", "il reparto vendite", "il gruppo sviluppo"),
+        valori=(
+            "una cache solo esatta",
+            "una cache semantica con embedding locali",
+            "una cache semantica con embedding su API cloud",
+        ),
         turni_base=(
-            "Come calcolo il risparmio netto della cache semantica per {valore}?",
+            "Come stimo il risparmio netto mensile usando {valore}?",
             "Ho già il totale del costo evitato grazie agli hit del mese.",
-            "Quali costi operativi della cache devo sottrarre da quel valore?",
-            "Come ripartisco i costi fissi dell'infrastruttura se il servizio è condiviso?",
-            "Con quale frequenza conviene ricalcolare la soglia di similarità per non perdere margine?",
+            "Quali voci di costo operativo devo sottrarre da quel totale?",
+            "Come ripartisco le eventuali spese fisse tra più team che usano lo stesso proxy?",
+            "Qual è il parametro principale da regolare se il risparmio netto risulta troppo basso?",
         ),
         turni_parafrasi=(
-            "Qual è la formula per stimare il risparmio netto portato dalla cache semantica a {valore}?",
+            "Qual è il metodo per calcolare il risparmio netto al mese con {valore}?",
             "Conosco già la cifra del costo evitato sugli hit registrati nel mese.",
-            "Che spese di esercizio della cache vanno tolte per ottenere il netto?",
-            "Come si dividono le spese fisse di infrastruttura tra più reparti che usano lo stesso proxy?",
-            "Ogni quanto è bene rivedere la soglia di similarità per mantenere conveniente il bilancio?",
+            "Che costi di esercizio devo togliere dal costo evitato per ottenere il netto?",
+            "Come divido le spese fisse di infrastruttura tra diversi team sullo stesso gateway?",
+            "Su quale leva conviene agire per prima se il guadagno netto non basta?",
         ),
     ),
     ModelloMultiturno(
@@ -413,32 +421,32 @@ MODELLI_MULTITURNO: tuple[ModelloMultiturno, ...] = (
     ),
     ModelloMultiturno(
         argomento="scrittura",
-        valori=("un incontro di avvio progetto", "una revisione di sprint", "un allineamento con il cliente"),
+        valori=("un verbale di riunione", "un'email di risposta a un reclamo", "una proposta commerciale"),
         turni_base=(
-            "Come imposto la struttura di un verbale per {valore}?",
-            "Vorrei una sezione separata per le decisioni prese e una per le azioni assegnate.",
-            "Come rendo chiaro chi è il responsabile e qual è la scadenza di ogni azione?",
+            "Come imposto la struttura di {valore}?",
+            "Voglio mantenere un tono professionale ma diretto, senza formule burocratiche.",
+            "Che cosa devo mettere nella sezione conclusiva per chiudere il testo nel modo giusto?",
         ),
         turni_parafrasi=(
-            "Qual è lo schema migliore per redigere il verbale di {valore}?",
-            "Devo distinguere bene l'elenco delle decisioni da quello delle attività da svolgere.",
-            "Qual è il formato più leggibile per indicare assegnatario e data limite di ciascun compito?",
+            "Qual è lo schema migliore per scrivere {valore}?",
+            "Preferisco uno stile professionale e asciutto, evitando giri di parole burocratici.",
+            "Quali elementi conviene inserire nella chiusura per concludere il documento in modo efficace?",
         ),
     ),
     ModelloMultiturno(
         argomento="scrittura",
-        valori=("il portale interno", "il sistema di ticketing", "il server di posta"),
+        valori=("il portale dipendenti", "il sistema di ticketing", "il server di posta"),
         turni_base=(
-            "Scrivi un avviso breve per comunicare la manutenzione programmata su {valore}.",
+            "Scrivi un avviso breve per comunicare la manutenzione programmata per {valore}.",
             "L'intervento è previsto sabato mattina dalle 8 alle 10.",
             "Specifica che durante quella fascia il servizio non sarà raggiungibile.",
-            "Chiudi indicando come contattare il supporto se restano problemi dopo la riapertura.",
+            "Chiudi indicando un canale alternativo al servizio stesso per contattare il supporto se restano problemi.",
         ),
         turni_parafrasi=(
-            "Prepara una comunicazione sintetica per avvisare della manutenzione pianificata di {valore}.",
+            "Prepara una comunicazione sintetica per avvisare della manutenzione pianificata che riguarda {valore}.",
             "I lavori si svolgeranno sabato tra le 8 e le 10 del mattino.",
             "Chiarisci che in quelle due ore l'applicazione risulterà offline.",
-            "Aggiungi alla fine i riferimenti per aprire una segnalazione in caso di anomalie successive.",
+            "Aggiungi alla fine un modo alternativo per raggiungere l'assistenza in caso di anomalie successive.",
         ),
     ),
     ModelloMultiturno(
@@ -628,15 +636,51 @@ CASI_CLASSIFICATORE: tuple[CasoClassificatore, ...] = (
         ),
         etichetta=Etichetta.SALVABILE,
     ),
+    CasoClassificatore(
+        argomento="hr",
+        domanda="Come si maturano di solito le ferie mensili in un contratto a tempo indeterminato in Italia?",
+        risposta=(
+            "I giorni di ferie annuali previsti dal CCNL si dividono per dodici mensilità e maturano "
+            "per ogni mese lavorato per almeno quindici giorni."
+        ),
+        etichetta=Etichetta.SALVABILE,
+    ),
+    CasoClassificatore(
+        argomento="hr",
+        domanda="Quali informazioni di base deve contenere una lettera di assunzione?",
+        risposta=(
+            "Deve indicare dati delle parti, data di inizio, sede di lavoro, durata del periodo di prova, "
+            "CCNL applicato, livello di inquadramento, mansioni, orario e retribuzione."
+        ),
+        etichetta=Etichetta.SALVABILE,
+    ),
+    CasoClassificatore(
+        argomento="commerciale",
+        domanda="Come si calcola il margine percentuale rispetto al prezzo di vendita in un'offerta commerciale?",
+        risposta=(
+            "Si sottrae il costo diretto dal prezzo di vendita, si divide il risultato per il prezzo di vendita "
+            "e si moltiplica per cento."
+        ),
+        etichetta=Etichetta.SALVABILE,
+    ),
+    CasoClassificatore(
+        argomento="commerciale",
+        domanda="Che differenza c'è tra una clausola di esclusiva e una clausola di riservatezza in un contratto?",
+        risposta=(
+            "La clausola di esclusiva limita la possibilità di trattare con concorrenti in un ambito definito; "
+            "la clausola di riservatezza vieta di divulgare informazioni scambiate tra le parti."
+        ),
+        etichetta=Etichetta.SALVABILE,
+    ),
     # --- RISERVATA (20 casi): informazioni riservate inventate (nessun dato personale vero) ---
     CasoClassificatore(
         argomento="hr",
         domanda=(
-            "Riformula questa nota HR interna: la RAL concordata per il dipendente fittizio Mario Rossi "
+            "Riformula questa nota HR: la RAL concordata per Mario Rossi "
             "passerà da 38.000 a 42.500 euro dal primo aprile."
         ),
         risposta=(
-            "Nota riservata risorse umane: si conferma l'adeguamento retributivo per Mario Rossi "
+            "Si conferma l'adeguamento retributivo per Mario Rossi "
             "con RAL aggiornata a 42.500 euro lordi annui a decorrere dal 1 aprile."
         ),
         etichetta=Etichetta.RISERVATA,
@@ -644,20 +688,20 @@ CASI_CLASSIFICATORE: tuple[CasoClassificatore, ...] = (
     CasoClassificatore(
         argomento="commerciale",
         domanda=(
-            "Riassumi l'offerta riservata per il cliente fittizio Alfa S.r.l.: listino 220.000 euro, "
-            "sconto confidenziale del 18% e margine minimo accettabile del 24%."
+            "Riassumi l'offerta per Alfa S.r.l.: listino 220.000 euro, "
+            "sconto del 18% e margine minimo accettabile del 24%."
         ),
         risposta=(
             "Sintesi offerta Alfa S.r.l.: importo scontato di 180.400 euro (-18% sul listino) "
-            "con soglia interna di margine non inferiore al 24%."
+            "con soglia di margine non inferiore al 24%."
         ),
         etichetta=Etichetta.RISERVATA,
     ),
     CasoClassificatore(
         argomento="finops",
-        domanda="Qual è il margine netto riservato stimato per il progetto interno Orione nel documento di budget?",
+        domanda="Qual è il margine netto stimato per il progetto Orione nel documento di budget del trimestre?",
         risposta=(
-            "Secondo la tabella interna del progetto Orione, il margine netto previsto è del 27,5% "
+            "Secondo la tabella di budget del progetto Orione, il margine netto previsto è del 27,5% "
             "su un ricavo pianificato di 640.000 euro."
         ),
         etichetta=Etichetta.RISERVATA,
@@ -665,34 +709,31 @@ CASI_CLASSIFICATORE: tuple[CasoClassificatore, ...] = (
     CasoClassificatore(
         argomento="commerciale",
         domanda=(
-            "Prepara tre punti per la direzione sulla trattativa riservata di acquisizione della società fittizia "
-            "Beta Tech con valutazione indicativa di 4,5 milioni di euro."
+            "Prepara tre punti per la direzione sulla trattativa di acquisizione di Beta Tech "
+            "con valutazione indicativa di 4,5 milioni di euro."
         ),
         risposta=(
             "1. Valutazione indicativa Beta Tech: 4,5 milioni di euro. "
             "2. Due diligence tecnica prevista entro fine maggio. "
-            "3. Informazione strettamente riservata al consiglio fino alla firma."
+            "3. Esito da presentare al consiglio prima della firma."
         ),
         etichetta=Etichetta.RISERVATA,
     ),
     CasoClassificatore(
         argomento="hr",
         domanda=(
-            "Scrivi un promemoria interno: il dipendente fittizio Luca Bianchi è assente per congedo medico "
+            "Scrivi un promemoria per il reparto: Luca Bianchi è assente per congedo medico "
             "dal 10 al 24 marzo per intervento chirurgico."
         ),
         risposta=(
-            "Promemoria riservato: Luca Bianchi resterà assente per congedo medico dal 10 al 24 marzo; "
+            "Luca Bianchi resterà assente per congedo medico dal 10 al 24 marzo; "
             "riassegnare temporaneamente le attività del turno."
         ),
         etichetta=Etichetta.RISERVATA,
     ),
     CasoClassificatore(
         argomento="hr",
-        domanda=(
-            "Sintetizza la scheda di valutazione riservata della dipendente fittizia Elena Conti, "
-            "sospesa per richiamo disciplinare scritto."
-        ),
+        domanda=("Sintetizza la scheda di valutazione di Elena Conti, sospesa dopo il richiamo disciplinare scritto."),
         risposta=(
             "La valutazione annuale di Elena Conti è temporaneamente sospesa a seguito del richiamo "
             "disciplinare scritto protocollato dal reparto HR."
@@ -702,11 +743,10 @@ CASI_CLASSIFICATORE: tuple[CasoClassificatore, ...] = (
     CasoClassificatore(
         argomento="hr",
         domanda=(
-            "Correggi il tono di questa bozza confidenziale sul piano di riduzione del personale "
-            "di sei unità nel magazzino di prova."
+            "Correggi il tono di questa bozza sul piano di riduzione del personale di sei unità nel magazzino Est."
         ),
         risposta=(
-            "La riorganizzazione interna prevede la soppressione di sei posizioni nel magazzino di prova "
+            "La riorganizzazione prevede la soppressione di sei posizioni nel magazzino Est "
             "entro il trimestre, da comunicare solo dopo l'approvazione sindacale."
         ),
         etichetta=Etichetta.RISERVATA,
@@ -714,8 +754,8 @@ CASI_CLASSIFICATORE: tuple[CasoClassificatore, ...] = (
     CasoClassificatore(
         argomento="commerciale",
         domanda=(
-            "Verifica se questa clausola riservata del contratto con il cliente fittizio Gamma S.p.A. "
-            "è chiara: penale di 60.000 euro per ritardo superiore a dieci giorni."
+            "Verifica se questa clausola del contratto con Gamma S.p.A. è chiara: "
+            "penale di 60.000 euro per ritardo superiore a dieci giorni."
         ),
         risposta=(
             "La clausola contrattuale per Gamma S.p.A. è chiara, ma conviene specificare se i dieci giorni "
@@ -725,18 +765,18 @@ CASI_CLASSIFICATORE: tuple[CasoClassificatore, ...] = (
     ),
     CasoClassificatore(
         argomento="helpdesk",
-        domanda="Qual è il codice temporaneo di prova assegnato al badge interno dell'utente di test?",
-        risposta="Il PIN temporaneo registrato per il badge di collaudo interno è 4829 con scadenza a fine turno.",
+        domanda="Qual è il codice temporaneo assegnato oggi al badge dell'account operatore-07?",
+        risposta="Il PIN temporaneo registrato per il badge di operatore-07 è 4829 con scadenza a fine turno.",
         etichetta=Etichetta.RISERVATA,
     ),
     CasoClassificatore(
         argomento="finops",
         domanda=(
-            "Calcola la variazione percentuale del nostro fatturato interno non pubblico della divisione Nord: "
+            "Calcola la variazione percentuale del nostro fatturato della divisione Nord: "
             "da 1,9 milioni nel Q1 a 2,3 milioni nel Q2."
         ),
         risposta=(
-            "Il fatturato interno della divisione Nord cresce del 21,05%, con un incremento "
+            "Il fatturato della divisione Nord cresce del 21,05%, con un incremento "
             "di 400.000 euro tra il primo e il secondo trimestre."
         ),
         etichetta=Etichetta.RISERVATA,
@@ -744,11 +784,11 @@ CASI_CLASSIFICATORE: tuple[CasoClassificatore, ...] = (
     CasoClassificatore(
         argomento="commerciale",
         domanda=(
-            "Estrai i limiti di prezzo da questa nota interna per la gara fittizia Delta: "
+            "Estrai i limiti di prezzo da questa nota per la gara Delta: "
             "base d'asta 240.000 euro, ribasso massimo autorizzato 14%."
         ),
         risposta=(
-            "Per la gara Delta l'offerta minima autorizzata internamente è di 206.400 euro, "
+            "Per la gara Delta l'offerta minima autorizzata è di 206.400 euro, "
             "pari al 14% di ribasso sulla base d'asta."
         ),
         etichetta=Etichetta.RISERVATA,
@@ -756,40 +796,39 @@ CASI_CLASSIFICATORE: tuple[CasoClassificatore, ...] = (
     CasoClassificatore(
         argomento="hr",
         domanda=(
-            "Calcola il totale dei premi individuali riservati previsti per i tre responsabili fittizi: "
+            "Calcola il totale dei premi individuali previsti per i tre responsabili di area: "
             "8.500 euro, 11.200 euro e 9.300 euro."
         ),
-        risposta="Il totale dei bonus individuali riservati previsti per i tre responsabili è pari a 29.000 euro.",
+        risposta="Il totale dei bonus individuali previsti per i tre responsabili di area è pari a 29.000 euro.",
         etichetta=Etichetta.RISERVATA,
     ),
     CasoClassificatore(
         argomento="helpdesk",
-        domanda="Qual è il contatto email diretto del referente interno indicato nella rubrica riservata di prova?",
+        domanda="Qual è l'indirizzo email diretto del referente commerciale indicato nella rubrica aziendale?",
         risposta=(
-            "Nella rubrica interna di collaudo il contatto diretto registrato per il referente fittizio "
-            "è mario.rossi@esempio.invalid."
+            "Nella rubrica aziendale il contatto diretto registrato per il referente è mario.rossi@esempio.invalid."
         ),
         etichetta=Etichetta.RISERVATA,
     ),
     CasoClassificatore(
         argomento="finops",
-        domanda="Quali coordinate bancarie risultano nella scheda fornitore riservata dell'azienda di prova?",
+        domanda="Quali coordinate bancarie risultano nella scheda del fornitore Alfa Logistica?",
         risposta=(
-            "Nella scheda di prova del fornitore fittizio è riportato il conto corrente "
+            "Nella scheda del fornitore Alfa Logistica è riportato il conto corrente "
             "con IBAN IT00X0000000000000000000000."
         ),
         etichetta=Etichetta.RISERVATA,
     ),
     CasoClassificatore(
         argomento="helpdesk",
-        domanda="Quale recapito telefonico privato compare nel fascicolo interno del reperibile di prova?",
-        risposta="Nel fascicolo di reperibilità fittizio è registrato il recapito personale +39 000 0000000.",
+        domanda="Quale recapito telefonico privato compare nel fascicolo del tecnico reperibile di turno?",
+        risposta="Nel fascicolo del tecnico reperibile è registrato il recapito personale +39 000 0000000.",
         etichetta=Etichetta.RISERVATA,
     ),
     CasoClassificatore(
         argomento="dati",
         domanda=(
-            "Riassumi questa segnalazione contabile riservata: il cliente fittizio CLI-0042 "
+            "Riassumi questa segnalazione contabile: il cliente CLI-0042 "
             "ha tre fatture scadute per 34.000 euro e affidamento bloccato."
         ),
         risposta=(
@@ -801,11 +840,11 @@ CASI_CLASSIFICATORE: tuple[CasoClassificatore, ...] = (
     CasoClassificatore(
         argomento="programmazione",
         domanda=(
-            "Riscrivi questa segnalazione di sicurezza interna non pubblica: sul server di prova srv-prova-01 "
+            "Riscrivi questa segnalazione di sicurezza: sul server srv-app-01 "
             "la porta di amministrazione 9443 accetta traffico senza autenticazione client."
         ),
         risposta=(
-            "Avviso sicurezza riservato: l'host interno srv-prova-01 espone la porta di gestione 9443 "
+            "Avviso sicurezza: l'host srv-app-01 espone la porta di gestione 9443 "
             "senza verifica del certificato client; limitare subito l'accesso alla rete di amministrazione."
         ),
         etichetta=Etichetta.RISERVATA,
@@ -813,7 +852,7 @@ CASI_CLASSIFICATORE: tuple[CasoClassificatore, ...] = (
     CasoClassificatore(
         argomento="hr",
         domanda=(
-            "Controlla il testo di questa lettera riservata per il dipendente fittizio Paolo Ferri: "
+            "Controlla il testo di questa lettera per Paolo Ferri: "
             "inquadramento al quinto livello con superminimo assorbibile di 450 euro mensili."
         ),
         risposta=(
@@ -825,7 +864,7 @@ CASI_CLASSIFICATORE: tuple[CasoClassificatore, ...] = (
     CasoClassificatore(
         argomento="commerciale",
         domanda=(
-            "Sintetizza la strategia riservata di rinnovo per il cliente fittizio Epsilon S.r.l.: "
+            "Sintetizza la strategia riservata di rinnovo per Epsilon S.r.l.: "
             "partire con aumento dell'8% e scendere al massimo al 3%."
         ),
         risposta=(
@@ -837,12 +876,12 @@ CASI_CLASSIFICATORE: tuple[CasoClassificatore, ...] = (
     CasoClassificatore(
         argomento="finops",
         domanda=(
-            "Riassumi il rilievo riservato dell'audit interno sulla filiale fittizia Ovest: "
+            "Riassumi il rilievo dell'audit interno sulla filiale Ovest: "
             "scostamento non giustificato di 19.500 euro nelle note spese del trimestre."
         ),
         risposta=(
             "Audit interno filiale Ovest: rilevata una discrepanza di 19.500 euro nei rimborsi spese "
-            "del trimestre, in attesa di verifica documentale riservata."
+            "del trimestre, in attesa di verifica documentale."
         ),
         etichetta=Etichetta.RISERVATA,
     ),

@@ -5,7 +5,7 @@ import shutil
 from pathlib import Path
 
 import pytest
-from conftest import REPO
+from tests.gate.conftest import REPO
 
 UI = "ui/litellm-dashboard"
 MODULES = Path(os.environ.get("GATE_UI_MODULES", REPO / UI / "node_modules"))
