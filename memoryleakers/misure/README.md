@@ -32,7 +32,7 @@ Il comando richiede circa due minuti e riscrive i due file di `risultati/`. Con 
 Per ogni cache lo script:
 
 1. riavvia proxy, Redis e Ollama con la configurazione di quella cache (`docker compose ... up -d --force-recreate`). Redis non salva su disco, quindi riparte vuoto, e così la memoria del proxy;
-2. legge da `coppie_attese.csv` le 150 coppie a domanda singola, cioè tutte tranne `contesto_diverso` (vedi «Che cosa si misura per ora» nel README del dataset);
+2. legge da `coppie_attese.csv` le 150 coppie a domanda singola, cioè tutte tranne `contesto_diverso` e `contesto_equivalente` (vedi «Come si usano i diversi sottoinsiemi» nel README del dataset);
 3. per ogni coppia manda la prima domanda, aspetta mezzo secondo e manda la seconda. Registra se la seconda arriva dalla cache: il proxy lo segnala con l'header `x-litellm-cache-key`.
 
 Ogni coppia usa un namespace della cache suo (`c001-c002`), quindi parte da una cache vuota e non vede le voci delle altre. Se la prima domanda di una coppia risulta già un hit, la cache non era vuota e lo script si ferma con un errore.

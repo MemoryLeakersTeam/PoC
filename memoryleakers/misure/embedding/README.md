@@ -29,7 +29,7 @@ Su CPU (16 core) richiede circa 10 minuti, quasi tutti per la latenza, e riscriv
 
 Per ogni variante, cioè modello e prefisso, lo script:
 
-1. legge da `coppie_attese.csv` le 150 coppie a domanda singola, cioè tutte tranne `contesto_diverso` (vedi «Che cosa si misura per ora» nel README del dataset), e come testo l'ultimo turno di ogni conversazione;
+1. legge da `coppie_attese.csv` le 150 coppie a domanda singola, cioè tutte tranne `contesto_diverso` e `contesto_equivalente` (vedi «Come si usano i diversi sottoinsiemi» nel README del dataset), e come testo l'ultimo turno di ogni conversazione;
 2. chiede a Ollama gli embedding di tutti i testi, con il prefisso davanti se la variante ne ha uno, e calcola la similarità del coseno di ogni coppia;
 3. solo per le varianti senza prefisso, misura la latenza: un embedding alla volta, chiamata HTTP compresa, 3 volte per ogni testo.
 

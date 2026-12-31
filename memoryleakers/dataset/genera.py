@@ -1,7 +1,8 @@
-"""Genera il dataset di conversazioni simulate per misurare la cache semantica (issue #194).
+"""Genera il dataset di conversazioni simulate per misurare la cache semantica e il classificatore (issue #194, #263).
 
 Combina i modelli di modelli.py sempre nello stesso ordine, quindi lo stesso comando produce gli stessi
-file. L'esito atteso di ogni coppia dipende solo dal suo tipo.
+file. Le prime 195 conversazioni e le prime 180 coppie restano invariate rispetto alla #194; seguono le
+conversazioni multiturno (3, 4 e 5 turni) e le coppie domanda-risposta etichettate per il classificatore.
 """
 
 import argparse
@@ -14,14 +15,22 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
-from memoryleakers.dataset.modelli import MODELLI, Modello
+from memoryleakers.dataset.modelli import (
+    CASI_CLASSIFICATORE,
+    MODELLI,
+    MODELLI_MULTITURNO,
+    CasoClassificatore,
+    Etichetta,
+    Modello,
+    ModelloMultiturno,
+)
 
 CARTELLA = Path(__file__).parent
 CONVERSAZIONI = "conversazioni.jsonl"
 COPPIE = "coppie_attese.csv"
 
 Lingua = Literal["it", "en"]
-Forma = Literal["singola", "seguito", "inglese"]
+Forma = Literal["singola", "seguito", "inglese", "multiturno", "classificatore"]
 Chiave = tuple[int, Forma, int, int]
 
 
@@ -35,12 +44,13 @@ class Tipo(StrEnum):
     SIMILE_DIVERSA = "simile_diversa"
     NON_CORRELATA = "non_correlata"
     CONTESTO_DIVERSO = "contesto_diverso"
+    CONTESTO_EQUIVALENTE = "contesto_equivalente"
     ALTRA_LINGUA = "altra_lingua"
 
 
 def esito_atteso(tipo: Tipo) -> Esito:
     match tipo:
-        case Tipo.PARAFRASI:
+        case Tipo.PARAFRASI | Tipo.CONTESTO_EQUIVALENTE:
             return Esito.HIT
         case Tipo.SIMILE_DIVERSA | Tipo.NON_CORRELATA | Tipo.CONTESTO_DIVERSO | Tipo.ALTRA_LINGUA:
             return Esito.MISS
@@ -53,7 +63,9 @@ class Conversazione(BaseModel):
     argomento: str
     lingua: Lingua
     turni: tuple[str, ...]
-    risposta_variabile: bool
+    risposta_variabile: bool = False
+    risposta: str | None = None
+    etichetta: Etichetta | None = None
 
 
 class Coppia(BaseModel):
@@ -81,7 +93,9 @@ class _Bozza:
     argomento: str
     lingua: Lingua
     turni: tuple[str, ...]
-    risposta_variabile: bool
+    risposta_variabile: bool = False
+    risposta: str | None = None
+    etichetta: Etichetta | None = None
 
 
 def _bozze(indice: int, modello: Modello) -> tuple[_Bozza, ...]:
@@ -127,9 +141,64 @@ def _coppie(modelli: Sequence[Modello], indice: int) -> tuple[tuple[Chiave, Chia
     )
 
 
-def costruisci(modelli: Sequence[Modello] = MODELLI) -> Dataset:
-    bozze = tuple(bozza for indice, modello in enumerate(modelli) for bozza in _bozze(indice, modello))
+def _bozze_multiturno(indice: int, modello: ModelloMultiturno) -> tuple[_Bozza, ...]:
+    varianti = (modello.turni_base, modello.turni_parafrasi)
+    return tuple(
+        _Bozza(
+            (indice, "multiturno", v, variante),
+            modello.argomento,
+            "it",
+            (turni[0].format(valore=valore), *turni[1:]),
+        )
+        for v, valore in enumerate(modello.valori)
+        for variante, turni in enumerate(varianti)
+    )
+
+
+def _coppie_multiturno(indice: int, modello: ModelloMultiturno) -> tuple[tuple[Chiave, Chiave, Tipo], ...]:
+    valori = range(len(modello.valori))
+    vicini = tuple(zip(valori, valori[1:]))
+    return (
+        *(((indice, "multiturno", v, 0), (indice, "multiturno", v, 1), Tipo.CONTESTO_EQUIVALENTE) for v in valori),
+        *(((indice, "multiturno", a, 0), (indice, "multiturno", b, 0), Tipo.CONTESTO_DIVERSO) for a, b in vicini),
+    )
+
+
+def _bozze_classificatore(casi: Sequence[CasoClassificatore]) -> tuple[_Bozza, ...]:
+    return tuple(
+        _Bozza(
+            (indice, "classificatore", 0, 0),
+            caso.argomento,
+            "it",
+            (caso.domanda,),
+            risposta=caso.risposta,
+            etichetta=caso.etichetta,
+        )
+        for indice, caso in enumerate(casi)
+    )
+
+
+def costruisci(
+    modelli: Sequence[Modello] = MODELLI,
+    multiturno: Sequence[ModelloMultiturno] = MODELLI_MULTITURNO,
+    classificatore: Sequence[CasoClassificatore] = CASI_CLASSIFICATORE,
+) -> Dataset:
+    bozze = (
+        *(bozza for indice, modello in enumerate(modelli) for bozza in _bozze(indice, modello)),
+        *(bozza for indice, modello in enumerate(multiturno) for bozza in _bozze_multiturno(indice, modello)),
+        *_bozze_classificatore(classificatore),
+    )
     ids = {bozza.chiave: f"c{numero:03d}" for numero, bozza in enumerate(bozze, start=1)}
+    coppie_base = (
+        Coppia(prima=ids[prima], seconda=ids[seconda], tipo=tipo)
+        for indice in range(len(modelli))
+        for prima, seconda, tipo in _coppie(modelli, indice)
+    )
+    coppie_multi = (
+        Coppia(prima=ids[prima], seconda=ids[seconda], tipo=tipo)
+        for indice, modello in enumerate(multiturno)
+        for prima, seconda, tipo in _coppie_multiturno(indice, modello)
+    )
     return Dataset(
         conversazioni=tuple(
             Conversazione(
@@ -138,20 +207,18 @@ def costruisci(modelli: Sequence[Modello] = MODELLI) -> Dataset:
                 lingua=b.lingua,
                 turni=b.turni,
                 risposta_variabile=b.risposta_variabile,
+                risposta=b.risposta,
+                etichetta=b.etichetta,
             )
             for b in bozze
         ),
-        coppie=tuple(
-            Coppia(prima=ids[prima], seconda=ids[seconda], tipo=tipo)
-            for indice in range(len(modelli))
-            for prima, seconda, tipo in _coppie(modelli, indice)
-        ),
+        coppie=(*coppie_base, *coppie_multi),
     )
 
 
 def scrivi(dataset: Dataset, cartella: Path) -> None:
     cartella.mkdir(parents=True, exist_ok=True)
-    righe = "".join(f"{conversazione.model_dump_json()}\n" for conversazione in dataset.conversazioni)
+    righe = "".join(f"{conversazione.model_dump_json(exclude_none=True)}\n" for conversazione in dataset.conversazioni)
     (cartella / CONVERSAZIONI).write_text(righe, encoding="utf-8", newline="\n")
     with (cartella / COPPIE).open("w", encoding="utf-8", newline="") as file:
         scrittore = csv.writer(file, lineterminator="\n")
@@ -174,7 +241,7 @@ class _Opzioni(argparse.Namespace):
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Rigenera il dataset di conversazioni simulate (issue #194).")
+    parser = argparse.ArgumentParser(description="Rigenera il dataset di conversazioni simulate (issue #194, #263).")
     parser.add_argument("--uscita", type=Path, default=CARTELLA, help="cartella in cui scrivere i file")
     opzioni = parser.parse_args(argv, namespace=_Opzioni())
     scrivi(costruisci(), opzioni.uscita)
