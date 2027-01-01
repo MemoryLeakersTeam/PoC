@@ -7,6 +7,11 @@ model_list:
       model: openai/finto
       api_key: chiave-finta
       mock_response: "Risposta simulata dal proxy del PoC."
+  - model_name: finto-2
+    litellm_params:
+      model: openai/finto-2
+      api_key: chiave-finta
+      mock_response: "Risposta simulata dal secondo modello del PoC."
   - model_name: embedding-locale
     litellm_params:
       model: ollama/snowflake-arctic-embed2
@@ -14,6 +19,8 @@ model_list:
 
 litellm_settings:
   cache: true
+  # Anche i parametri specifici di un provider, come top_k, entrano nella chiave: se sono diversi è un miss
+  enable_caching_on_provider_specific_optional_params: true
   cache_params:
     type: redis-semantic
     redis_url: redis://redis:6379
