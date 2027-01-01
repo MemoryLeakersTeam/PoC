@@ -16,7 +16,7 @@ import os
 import subprocess
 import time
 from collections import Counter
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
@@ -97,7 +97,10 @@ def _aspetta_il_salvataggio() -> None:
 
 
 def misura(
-    coppie: Sequence[Coppia], chiedi: Callable[[str, str], bool], attendi: Callable[[], None] = _aspetta_il_salvataggio
+    coppie: Sequence[Coppia],
+    chiedi: Callable[[str, str], bool],
+    attendi: Callable[[], None] = _aspetta_il_salvataggio,
+    chiedi_seconda: Callable[[str, str], bool] | None = None,
 ) -> list[Riga]:
     righe: list[Riga] = []
     for coppia in coppie:
@@ -105,7 +108,7 @@ def misura(
         if chiedi(coppia.testo_prima, spazio):
             raise RuntimeError(f"La cache non era vuota: {coppia.prima} è stata servita dalla cache")
         attendi()
-        hit = chiedi(coppia.testo_seconda, spazio)
+        hit = (chiedi_seconda or chiedi)(coppia.testo_seconda, spazio)
         righe.append(Riga(coppia, hit, esito(coppia.atteso, hit)))
     return righe
 
@@ -131,17 +134,21 @@ def riepiloga_senza_risposte_variabili(righe: Sequence[Riga]) -> dict[str, objec
     return riepiloga([r for r in righe if not (r.coppia.risposta_variabile and r.coppia.atteso == "hit")])
 
 
-def scrivi(misure: dict[Cache, list[Riga]], cartella: Path) -> None:
+def scrivi_coppie(colonna: str, misure: Iterable[tuple[str, Sequence[Riga]]], cartella: Path) -> None:
     cartella.mkdir(parents=True, exist_ok=True)
     with open(cartella / "coppie.csv", "w", encoding="utf-8", newline="\n") as file_coppie:
         scrittore = csv.writer(file_coppie, lineterminator="\n")
-        scrittore.writerow(["cache", "prima", "seconda", "tipo", "risposta_variabile", "atteso", "ottenuto", "esito"])
-        for scelta, righe in misure.items():
+        scrittore.writerow([colonna, "prima", "seconda", "tipo", "risposta_variabile", "atteso", "ottenuto", "esito"])
+        for nome, righe in misure:
             for r in righe:
                 c = r.coppia
                 variabile = "sì" if c.risposta_variabile else "no"
                 ottenuto = "hit" if r.hit else "miss"
-                scrittore.writerow([scelta, c.prima, c.seconda, c.tipo, variabile, c.atteso, ottenuto, r.esito])
+                scrittore.writerow([nome, c.prima, c.seconda, c.tipo, variabile, c.atteso, ottenuto, r.esito])
+
+
+def scrivi(misure: dict[Cache, list[Riga]], cartella: Path) -> None:
+    scrivi_coppie("cache", misure.items(), cartella)
     riepilogo = {
         scelta.value: riepiloga(righe)
         | {
@@ -156,11 +163,12 @@ def scrivi(misure: dict[Cache, list[Riga]], cartella: Path) -> None:
 
 
 class Proxy:
-    def __init__(self, url: str, chiave: str) -> None:
+    def __init__(self, url: str, chiave: str, modello: str = "finto") -> None:
         self.url = url
         self.chiave = chiave
+        self.modello = modello
 
-    def _invia(self, percorso: str, corpo: dict[str, object]) -> dict[str, str]:
+    def invia(self, percorso: str, corpo: dict[str, object]) -> tuple[dict[str, str], bytes]:
         richiesta = Request(
             f"{self.url}{percorso}",
             data=json.dumps(corpo).encode(),
@@ -168,22 +176,26 @@ class Proxy:
             method="POST",
         )
         with urlopen(richiesta, timeout=TIMEOUT_RICHIESTA) as risposta:
-            risposta.read()
-            return {k.lower(): v for k, v in risposta.headers.items()}
+            return {k.lower(): v for k, v in risposta.headers.items()}, risposta.read()
 
     def chiedi(self, testo: str, spazio: str) -> bool:
         corpo: dict[str, object] = {
-            "model": "finto",
+            "model": self.modello,
             "messages": [{"role": "user", "content": testo}],
             "cache": {"namespace": spazio},
         }
-        return "x-litellm-cache-key" in self._invia("/v1/chat/completions", corpo)
+        intestazioni, _ = self.invia("/v1/chat/completions", corpo)
+        return "x-litellm-cache-key" in intestazioni
 
 
 def avvia_proxy(scelta: Cache, url: str) -> None:
+    avvia(CONFIGURAZIONI[scelta], url)
+
+
+def avvia(configurazione: str, url: str, ambiente: dict[str, str] | None = None) -> None:
     subprocess.run(
         ["docker", "compose", "-f", str(COMPOSE), "--profile", "cache", "up", "-d", "--force-recreate"],
-        env=os.environ | {"POC_CONFIG": CONFIGURAZIONI[scelta]},
+        env=os.environ | (ambiente or {}) | {"POC_CONFIG": configurazione},
         check=True,
     )
     scadenza = time.monotonic() + ATTESA_MASSIMA_PROXY

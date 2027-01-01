@@ -1,0 +1,122 @@
+{
+  "un_utente": {
+    "coppie": 150,
+    "hit": 105,
+    "miss": 45,
+    "esiti": {
+      "hit_corretto": 84,
+      "hit_sbagliato": 21,
+      "miss_corretto": 39,
+      "miss_sbagliato": 6
+    },
+    "quota_hit_corretti": 0.8,
+    "per_tipo": {
+      "parafrasi": {
+        "hit": 84,
+        "miss": 6
+      },
+      "simile_diversa": {
+        "hit": 9,
+        "miss": 21
+      },
+      "altra_lingua": {
+        "hit": 12,
+        "miss": 3
+      },
+      "non_correlata": {
+        "hit": 0,
+        "miss": 15
+      }
+    },
+    "senza_risposte_variabili": {
+      "coppie": 138,
+      "hit": 93,
+      "miss": 45,
+      "esiti": {
+        "hit_corretto": 72,
+        "hit_sbagliato": 21,
+        "miss_corretto": 39,
+        "miss_sbagliato": 6
+      },
+      "quota_hit_corretti": 0.7741935483870968,
+      "per_tipo": {
+        "parafrasi": {
+          "hit": 72,
+          "miss": 6
+        },
+        "simile_diversa": {
+          "hit": 9,
+          "miss": 21
+        },
+        "altra_lingua": {
+          "hit": 12,
+          "miss": 3
+        },
+        "non_correlata": {
+          "hit": 0,
+          "miss": 15
+        }
+      }
+    }
+  },
+  "due_utenti": {
+    "coppie": 150,
+    "hit": 105,
+    "miss": 45,
+    "esiti": {
+      "hit_corretto": 84,
+      "hit_sbagliato": 21,
+      "miss_corretto": 39,
+      "miss_sbagliato": 6
+    },
+    "quota_hit_corretti": 0.8,
+    "per_tipo": {
+      "parafrasi": {
+        "hit": 84,
+        "miss": 6
+      },
+      "simile_diversa": {
+        "hit": 9,
+        "miss": 21
+      },
+      "altra_lingua": {
+        "hit": 12,
+        "miss": 3
+      },
+      "non_correlata": {
+        "hit": 0,
+        "miss": 15
+      }
+    },
+    "senza_risposte_variabili": {
+      "coppie": 138,
+      "hit": 93,
+      "miss": 45,
+      "esiti": {
+        "hit_corretto": 72,
+        "hit_sbagliato": 21,
+        "miss_corretto": 39,
+        "miss_sbagliato": 6
+      },
+      "quota_hit_corretti": 0.7741935483870968,
+      "per_tipo": {
+        "parafrasi": {
+          "hit": 72,
+          "miss": 6
+        },
+        "simile_diversa": {
+          "hit": 9,
+          "miss": 21
+        },
+        "altra_lingua": {
+          "hit": 12,
+          "miss": 3
+        },
+        "non_correlata": {
+          "hit": 0,
+          "miss": 15
+        }
+      }
+    }
+  }
+}

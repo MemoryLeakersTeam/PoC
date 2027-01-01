@@ -126,6 +126,12 @@ Se è attiva davvero, `docker compose -f memoryleakers/docker-compose.yml logs l
 
 Il confronto tra le due cache sul dataset di conversazioni si ripete con un comando: vedi [`memoryleakers/misure/README.md`](memoryleakers/misure/README.md).
 
+La cache del gruppo è condivisa da tutta l'organizzazione: una voce si trova qualunque siano l'utente, il team, la chiave API e il modello, con o senza streaming. L'organizzazione fa parte della chiave: la stessa domanda da un'altra organizzazione è un miss. Le chiavi API senza organizzazione condividono la cache tra loro, separata da quelle delle organizzazioni.
+
+Nella chiave della cache restano l'organizzazione e i parametri che cambiano la risposta, per esempio `temperature`, `max_tokens`, `tools`, `response_format` e `stop`: se sono diversi, è un miss. Ne escono solo quelli elencati in `memoryleakers/cache/perimetro.py`: `model`, `stream`, `stream_options`, `user`, `safety_identifier` e `prompt_cache_key`. I parametri specifici di un provider, come `top_k`, restano nella chiave solo con `enable_caching_on_provider_specific_optional_params: true`, già impostato in `config-cache-memoryleakers.yaml`: una configurazione nuova deve averlo.
+
+**Per ora si usano solo i dati simulati del dataset.** Non c'è ancora il classificatore che riconosce le domande da non condividere (issue [MemoryLeakersTeam/Documenti#267](https://github.com/MemoryLeakersTeam/Documenti/issues/267)): la risposta a una domanda personale arriverebbe anche ai colleghi.
+
 ### Problemi noti
 
 **La build dell'immagine si ferma con `failed to parse platform : "" is an invalid OS component`.** Manca il plugin `buildx`: senza, Docker usa il builder vecchio, che non conosce `$BUILDPLATFORM` né `RUN --mount`. Si risolve installando `docker-buildx`.

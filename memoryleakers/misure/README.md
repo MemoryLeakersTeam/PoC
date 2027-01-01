@@ -72,6 +72,29 @@ Per ogni cache: numero di coppie, hit, miss, conteggio dei quattro esiti, quota 
 4. **Se cambia una configurazione o il dataset, si rilancia la misura** e si aggiornano i risultati nella stessa pull request.
 5. **Due esecuzioni sullo stesso PC danno file identici.** Se non è così, il risultato non vale: vedi «Problemi noti».
 
+## Cache condivisa
+
+La cache del gruppo (`memoryleakers/cache/`) è condivisa da tutta l'organizzazione (issue [MemoryLeakersTeam/Documenti#264](https://github.com/MemoryLeakersTeam/Documenti/issues/264)). Questa misura controlla che chi fa la seconda domanda non cambi l'esito. Usa le stesse 150 coppie, due volte:
+
+| Misura | Prima domanda | Seconda domanda |
+|---|---|---|
+| `un_utente` | primo utente, modello `finto` | lo stesso utente e lo stesso modello |
+| `due_utenti` | primo utente, modello `finto` | un altro utente, di un altro team, con il modello `finto-2` |
+
+```bash
+set -a; . memoryleakers/.env; set +a
+.venv/bin/python -m memoryleakers.misure.condivisa
+```
+
+Il comando costruisce l'immagine del proxy dal repository e riavvia il proxy prima di ogni misura, con `config-cache-memoryleakers.yaml` e `MEMORYLEAKERS_CACHE_ENABLED=true`. Con la *master key* crea due team con una chiave API ciascuno e alla fine elimina i team, e con loro le chiavi, anche se la misura fallisce. Le chiavi non si scrivono mai su file o a schermo e scadono comunque dopo un'ora. Non hanno un'organizzazione: la separazione tra organizzazioni la controllano i test in `tests/memoryleakers/test_cache_perimetro.py`.
+
+| Esito del comando | Significato |
+|---|---|
+| esce con 0 | ogni coppia ha lo stesso esito (hit o miss) nelle due misure: la cache è condivisa |
+| esce con 1 | almeno una coppia ha un esito diverso. Lo script elenca le coppie: qualcosa che dipende da utente, team o modello è rimasto nella chiave, oppure la pausa è troppo breve (vedi «Problemi noti») |
+
+Uscire con 0 non vuol dire che gli hit siano corretti, ma solo che sono gli stessi: la qualità si legge nel riepilogo. I risultati sono in `risultati/condivisa/`: `coppie.csv` ha le stesse colonne di quello della cache di base, con `misura` al posto di `cache`; `riepilogo.json` ha una voce per misura, con gli stessi conteggi.
+
 ## Problemi noti
 
 **La misura riavvia il proxy sulla porta 4000.** Se c'è un altro proxy acceso con lo stesso compose, viene sostituito. Alla fine resta acceso quello con la configurazione dell'ultima cache misurata.

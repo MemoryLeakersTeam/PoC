@@ -200,8 +200,15 @@ class Cache:
                 )
         elif type == LiteLLMCacheType.REDIS_SEMANTIC:
             from memoryleakers.cache import memoryleakers_cache_class
+            from memoryleakers.cache.perimetro import PARAMETRI_ESCLUSI, ambito_organizzazione
 
-            self.cache = (memoryleakers_cache_class() or RedisSemanticCache)(
+            memoryleakers_class = memoryleakers_cache_class()
+            if memoryleakers_class is not None:
+                self._SEMANTIC_CACHE_SCOPE_EXCLUDED_PARAMS = (
+                    self._SEMANTIC_CACHE_SCOPE_EXCLUDED_PARAMS | PARAMETRI_ESCLUSI
+                )
+                self._get_semantic_cache_tenant_scope = ambito_organizzazione
+            self.cache = (memoryleakers_class or RedisSemanticCache)(
                 host=host,
                 port=port,
                 password=password,
