@@ -181,9 +181,13 @@ class Proxy:
 
 
 def avvia_proxy(scelta: Cache, url: str) -> None:
+    avvia(CONFIGURAZIONI[scelta], url)
+
+
+def avvia(configurazione: str, url: str, ambiente: dict[str, str] | None = None) -> None:
     subprocess.run(
         ["docker", "compose", "-f", str(COMPOSE), "--profile", "cache", "up", "-d", "--force-recreate"],
-        env=os.environ | {"POC_CONFIG": CONFIGURAZIONI[scelta]},
+        env=os.environ | (ambiente or {}) | {"POC_CONFIG": configurazione},
         check=True,
     )
     scadenza = time.monotonic() + ATTESA_MASSIMA_PROXY

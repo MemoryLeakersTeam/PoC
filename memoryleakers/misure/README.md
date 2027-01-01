@@ -64,6 +64,27 @@ semantica,c001,c004,simile_diversa,no,miss,miss,miss_corretto
 
 Per ogni cache: numero di coppie, hit, miss, conteggio dei quattro esiti, quota di hit corretti sul totale degli hit (obiettivo dell'80%, D94; `null` se non ci sono hit), hit e miss per tipo di coppia, configurazione usata. Sotto `senza_risposte_variabili` c'è lo stesso riepilogo senza le 12 coppie `parafrasi` con `risposta_variabile`: il loro esito atteso è hit per significato, ma nel prodotto la risposta cambia con la data o con chi chiede. Le coppie che devono essere un miss restano.
 
+## Controllo della lingua e soglia
+
+La cache del gruppo (`memoryleakers/cache/`) aggiunge a quella semantica il controllo della lingua (issue [MemoryLeakersTeam/Documenti#265](https://github.com/MemoryLeakersTeam/Documenti/issues/265)). Si misura sulle stesse 150 coppie, con lo stesso metodo, a più soglie:
+
+```bash
+set -a; . memoryleakers/.env; set +a
+.venv/bin/python -m memoryleakers.misure.lingua
+```
+
+Il comando costruisce l'immagine del proxy dal repository, poi misura sei varianti: soglia 0,85 senza controllo (il «prima», uguale alla cache di LiteLLM) e soglie 0,80, 0,85, 0,86, 0,87 e 0,90 con il controllo. Per ogni variante scrive `config-misura-lingua.yaml` (una copia di `config-cache-memoryleakers.yaml` con soglia e controllo cambiati, cancellata alla fine) e riavvia il proxy con `MEMORYLEAKERS_CACHE_ENABLED=true`. Richiede circa dieci minuti, più la costruzione dell'immagine la prima volta.
+
+I risultati sono in `risultati/lingua/`: `coppie.csv` ha le stesse colonne di quello della cache di base, con `soglia` e `controllo_lingua` al posto di `cache`; `riepilogo.json` ha una voce per variante (`soglia-0.87-con-controllo`), con gli stessi conteggi.
+
+Il tempo aggiunto dal controllo si misura a parte, senza proxy:
+
+```bash
+.venv/bin/python -m memoryleakers.misure.lingua --tempi
+```
+
+Stampa p50 e p90 in millisecondi dei due riconoscimenti che il controllo fa a ogni ricerca con una voce trovata (la domanda e la voce), sui 150 testi delle coppie ripetuti 20 volte, e il numero di core. Non scrive file: i tempi cambiano da un'esecuzione all'altra. Il caricamento del modello (circa 0,2 s) avviene una volta, alla prima ricerca, e non è compreso.
+
 ## Regola d'uso
 
 1. **I numeri che vanno in una issue o in un documento escono da questo comando**, con i file di `risultati/` nel commit che li cita. I file non si modificano a mano.
