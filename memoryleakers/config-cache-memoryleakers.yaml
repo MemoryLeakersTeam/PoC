@@ -1,5 +1,10 @@
 # Configurazione di avvio con la cache semantica di Memory Leakers attivata
-# tramite MEMORYLEAKERS_CACHE_ENABLED=true (comportamento base come #195).
+# tramite MEMORYLEAKERS_CACHE_ENABLED=true: la cache semantica di LiteLLM più il
+# controllo della lingua (Documenti#265). Una voce in un'altra lingua rispetto
+# alla domanda è un miss; se la lingua è sconosciuta vale solo la soglia.
+# Soglia 0.87 scelta nella Documenti#265 con snowflake-arctic-embed2 su Ollama:
+# rispetto a 0.85 toglie 5 hit sbagliati su 9 e perde 3 parafrasi su 84
+# (misure/risultati/lingua/). Vale solo per questo modello: con Bedrock si rimisura.
 
 model_list:
   - model_name: finto
@@ -17,11 +22,16 @@ litellm_settings:
   cache_params:
     type: redis-semantic
     redis_url: redis://redis:6379
-    similarity_threshold: 0.85
+    similarity_threshold: 0.87
     redis_semantic_cache_embedding_model: embedding-locale
     redis_semantic_cache_index_name: poc-cache-semantica
     ttl: 604800
     supported_call_types: ["completion", "acompletion"]
+    controllo_lingua:
+      attivo: true
+      lingue: ["it", "en"]
+      parole_minime: 3
+      confidenza_minima: 0.3
 
 general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY

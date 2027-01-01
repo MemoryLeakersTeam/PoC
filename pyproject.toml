@@ -89,6 +89,7 @@ extra_proxy = [
     # Not in PyPI proxy extra.
     "resend>=2.23.0,<3.0",
     "redisvl>=0.4.1,<1.0; python_version < '3.14'",
+    "fast-langdetect==1.2.0",
     "a2a-sdk>=0.3.24,<1.0",
 ]
 utils = [

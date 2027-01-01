@@ -1,0 +1,374 @@
+{
+  "soglia-0.85-senza-controllo": {
+    "soglia": 0.85,
+    "controllo_lingua": false,
+    "coppie": 150,
+    "hit": 105,
+    "miss": 45,
+    "esiti": {
+      "hit_corretto": 84,
+      "hit_sbagliato": 21,
+      "miss_corretto": 39,
+      "miss_sbagliato": 6
+    },
+    "quota_hit_corretti": 0.8,
+    "per_tipo": {
+      "parafrasi": {
+        "hit": 84,
+        "miss": 6
+      },
+      "simile_diversa": {
+        "hit": 9,
+        "miss": 21
+      },
+      "altra_lingua": {
+        "hit": 12,
+        "miss": 3
+      },
+      "non_correlata": {
+        "hit": 0,
+        "miss": 15
+      }
+    },
+    "senza_risposte_variabili": {
+      "coppie": 138,
+      "hit": 93,
+      "miss": 45,
+      "esiti": {
+        "hit_corretto": 72,
+        "hit_sbagliato": 21,
+        "miss_corretto": 39,
+        "miss_sbagliato": 6
+      },
+      "quota_hit_corretti": 0.7741935483870968,
+      "per_tipo": {
+        "parafrasi": {
+          "hit": 72,
+          "miss": 6
+        },
+        "simile_diversa": {
+          "hit": 9,
+          "miss": 21
+        },
+        "altra_lingua": {
+          "hit": 12,
+          "miss": 3
+        },
+        "non_correlata": {
+          "hit": 0,
+          "miss": 15
+        }
+      }
+    }
+  },
+  "soglia-0.80-con-controllo": {
+    "soglia": 0.8,
+    "controllo_lingua": true,
+    "coppie": 150,
+    "hit": 102,
+    "miss": 48,
+    "esiti": {
+      "hit_corretto": 88,
+      "hit_sbagliato": 14,
+      "miss_corretto": 46,
+      "miss_sbagliato": 2
+    },
+    "quota_hit_corretti": 0.8627450980392157,
+    "per_tipo": {
+      "parafrasi": {
+        "hit": 88,
+        "miss": 2
+      },
+      "simile_diversa": {
+        "hit": 14,
+        "miss": 16
+      },
+      "altra_lingua": {
+        "hit": 0,
+        "miss": 15
+      },
+      "non_correlata": {
+        "hit": 0,
+        "miss": 15
+      }
+    },
+    "senza_risposte_variabili": {
+      "coppie": 138,
+      "hit": 90,
+      "miss": 48,
+      "esiti": {
+        "hit_corretto": 76,
+        "hit_sbagliato": 14,
+        "miss_corretto": 46,
+        "miss_sbagliato": 2
+      },
+      "quota_hit_corretti": 0.8444444444444444,
+      "per_tipo": {
+        "parafrasi": {
+          "hit": 76,
+          "miss": 2
+        },
+        "simile_diversa": {
+          "hit": 14,
+          "miss": 16
+        },
+        "altra_lingua": {
+          "hit": 0,
+          "miss": 15
+        },
+        "non_correlata": {
+          "hit": 0,
+          "miss": 15
+        }
+      }
+    }
+  },
+  "soglia-0.85-con-controllo": {
+    "soglia": 0.85,
+    "controllo_lingua": true,
+    "coppie": 150,
+    "hit": 93,
+    "miss": 57,
+    "esiti": {
+      "hit_corretto": 84,
+      "hit_sbagliato": 9,
+      "miss_corretto": 51,
+      "miss_sbagliato": 6
+    },
+    "quota_hit_corretti": 0.9032258064516129,
+    "per_tipo": {
+      "parafrasi": {
+        "hit": 84,
+        "miss": 6
+      },
+      "simile_diversa": {
+        "hit": 9,
+        "miss": 21
+      },
+      "altra_lingua": {
+        "hit": 0,
+        "miss": 15
+      },
+      "non_correlata": {
+        "hit": 0,
+        "miss": 15
+      }
+    },
+    "senza_risposte_variabili": {
+      "coppie": 138,
+      "hit": 81,
+      "miss": 57,
+      "esiti": {
+        "hit_corretto": 72,
+        "hit_sbagliato": 9,
+        "miss_corretto": 51,
+        "miss_sbagliato": 6
+      },
+      "quota_hit_corretti": 0.8888888888888888,
+      "per_tipo": {
+        "parafrasi": {
+          "hit": 72,
+          "miss": 6
+        },
+        "simile_diversa": {
+          "hit": 9,
+          "miss": 21
+        },
+        "altra_lingua": {
+          "hit": 0,
+          "miss": 15
+        },
+        "non_correlata": {
+          "hit": 0,
+          "miss": 15
+        }
+      }
+    }
+  },
+  "soglia-0.86-con-controllo": {
+    "soglia": 0.86,
+    "controllo_lingua": true,
+    "coppie": 150,
+    "hit": 90,
+    "miss": 60,
+    "esiti": {
+      "hit_corretto": 83,
+      "hit_sbagliato": 7,
+      "miss_corretto": 53,
+      "miss_sbagliato": 7
+    },
+    "quota_hit_corretti": 0.9222222222222223,
+    "per_tipo": {
+      "parafrasi": {
+        "hit": 83,
+        "miss": 7
+      },
+      "simile_diversa": {
+        "hit": 7,
+        "miss": 23
+      },
+      "altra_lingua": {
+        "hit": 0,
+        "miss": 15
+      },
+      "non_correlata": {
+        "hit": 0,
+        "miss": 15
+      }
+    },
+    "senza_risposte_variabili": {
+      "coppie": 138,
+      "hit": 78,
+      "miss": 60,
+      "esiti": {
+        "hit_corretto": 71,
+        "hit_sbagliato": 7,
+        "miss_corretto": 53,
+        "miss_sbagliato": 7
+      },
+      "quota_hit_corretti": 0.9102564102564102,
+      "per_tipo": {
+        "parafrasi": {
+          "hit": 71,
+          "miss": 7
+        },
+        "simile_diversa": {
+          "hit": 7,
+          "miss": 23
+        },
+        "altra_lingua": {
+          "hit": 0,
+          "miss": 15
+        },
+        "non_correlata": {
+          "hit": 0,
+          "miss": 15
+        }
+      }
+    }
+  },
+  "soglia-0.87-con-controllo": {
+    "soglia": 0.87,
+    "controllo_lingua": true,
+    "coppie": 150,
+    "hit": 85,
+    "miss": 65,
+    "esiti": {
+      "hit_corretto": 81,
+      "hit_sbagliato": 4,
+      "miss_corretto": 56,
+      "miss_sbagliato": 9
+    },
+    "quota_hit_corretti": 0.9529411764705882,
+    "per_tipo": {
+      "parafrasi": {
+        "hit": 81,
+        "miss": 9
+      },
+      "simile_diversa": {
+        "hit": 4,
+        "miss": 26
+      },
+      "altra_lingua": {
+        "hit": 0,
+        "miss": 15
+      },
+      "non_correlata": {
+        "hit": 0,
+        "miss": 15
+      }
+    },
+    "senza_risposte_variabili": {
+      "coppie": 138,
+      "hit": 73,
+      "miss": 65,
+      "esiti": {
+        "hit_corretto": 69,
+        "hit_sbagliato": 4,
+        "miss_corretto": 56,
+        "miss_sbagliato": 9
+      },
+      "quota_hit_corretti": 0.9452054794520548,
+      "per_tipo": {
+        "parafrasi": {
+          "hit": 69,
+          "miss": 9
+        },
+        "simile_diversa": {
+          "hit": 4,
+          "miss": 26
+        },
+        "altra_lingua": {
+          "hit": 0,
+          "miss": 15
+        },
+        "non_correlata": {
+          "hit": 0,
+          "miss": 15
+        }
+      }
+    }
+  },
+  "soglia-0.90-con-controllo": {
+    "soglia": 0.9,
+    "controllo_lingua": true,
+    "coppie": 150,
+    "hit": 65,
+    "miss": 85,
+    "esiti": {
+      "hit_corretto": 62,
+      "hit_sbagliato": 3,
+      "miss_corretto": 57,
+      "miss_sbagliato": 28
+    },
+    "quota_hit_corretti": 0.9538461538461539,
+    "per_tipo": {
+      "parafrasi": {
+        "hit": 62,
+        "miss": 28
+      },
+      "simile_diversa": {
+        "hit": 3,
+        "miss": 27
+      },
+      "altra_lingua": {
+        "hit": 0,
+        "miss": 15
+      },
+      "non_correlata": {
+        "hit": 0,
+        "miss": 15
+      }
+    },
+    "senza_risposte_variabili": {
+      "coppie": 138,
+      "hit": 54,
+      "miss": 84,
+      "esiti": {
+        "hit_corretto": 51,
+        "hit_sbagliato": 3,
+        "miss_corretto": 57,
+        "miss_sbagliato": 27
+      },
+      "quota_hit_corretti": 0.9444444444444444,
+      "per_tipo": {
+        "parafrasi": {
+          "hit": 51,
+          "miss": 27
+        },
+        "simile_diversa": {
+          "hit": 3,
+          "miss": 27
+        },
+        "altra_lingua": {
+          "hit": 0,
+          "miss": 15
+        },
+        "non_correlata": {
+          "hit": 0,
+          "miss": 15
+        }
+      }
+    }
+  }
+}
