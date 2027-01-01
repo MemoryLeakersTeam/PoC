@@ -124,6 +124,8 @@ MEMORYLEAKERS_CACHE_ENABLED=true POC_CONFIG=config-cache-memoryleakers.yaml dock
 
 Se è attiva davvero, `docker compose -f memoryleakers/docker-compose.yml logs litellm` contiene la riga `cache semantica di Memory Leakers attiva`.
 
+Rispetto a quella di LiteLLM, la cache del gruppo controlla la lingua: se la voce trovata è in un'altra lingua rispetto alla domanda, è un miss anche sopra la soglia. Soglia e controllo si impostano in `cache_params` di `config-cache-memoryleakers.yaml` (`similarity_threshold` e `controllo_lingua`). Il testo tra virgolette non conta per la lingua; con meno di `parole_minime` parole, o se nessuna delle `lingue` raggiunge `confidenza_minima`, la lingua è sconosciuta e vale solo la soglia. Con `attivo: false` la cache si comporta come quella di LiteLLM.
+
 Il confronto tra le due cache sul dataset di conversazioni si ripete con un comando: vedi [`memoryleakers/misure/README.md`](memoryleakers/misure/README.md).
 
 ### Problemi noti
@@ -173,3 +175,5 @@ Le regole sono in [CONTRIBUTING.md](CONTRIBUTING.md); quelle per gli agenti in [
 
 ## Licenza
 LiteLLM è distribuito da Berri AI con licenza MIT: vedi [LICENSE](LICENSE).
+
+Il controllo della lingua usa [fast-langdetect](https://github.com/LlmKira/fast-langdetect) (MIT) con il modello di identificazione della lingua `lid.176.ftz` di [fastText](https://fasttext.cc/docs/en/language-identification.html), di Meta, distribuito con licenza [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) e incluso nel pacchetto senza modifiche.
