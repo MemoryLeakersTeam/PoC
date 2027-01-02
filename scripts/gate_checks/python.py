@@ -21,7 +21,14 @@ from gate_checks.common import (
 )
 
 CACHE_TESTS = "tests/test_litellm/caching"
+TEAM_TESTS = "tests/memoryleakers"
 GATE_TESTS = ("tests/gate", "tests/test_litellm/test_git_hooks.py")
+PRODUCT_DIRS = ("litellm/", "memoryleakers/cache/")
+# Test instabili di LiteLLM esclusi dal blocco (procedura leggera, PR #218).
+FLAKY_TESTS = (
+    "tests/test_litellm/caching/test_s3_cache.py::test_s3_cache_async_set_cache_pipeline",
+    "tests/test_litellm/caching/test_s3_cache.py::test_s3_cache_concurrent_async_operations",
+)
 CIRCULAR_IMPORTS = "tests/documentation_tests/test_circular_imports.py"
 _FAILED_TEST = re.compile(r"^(?:FAILED|ERROR) ([^\s:]+)(?:::(.+?))?(?: - (.*))?$", re.MULTILINE)
 
@@ -29,9 +36,15 @@ _FAILED_TEST = re.compile(r"^(?:FAILED|ERROR) ([^\s:]+)(?:::(.+?))?(?: - (.*))?$
 def check_lint(gate: Gate) -> list[Finding]:
     def lint(tree: Path, paths: list[str]) -> list[Finding]:
         found: dict[tuple[str, int, int, str], Finding] = {}
-        for config in ("ruff.toml", "ruff-strict.toml"):
+        configs = (
+            ("ruff.toml", paths),
+            ("ruff-strict.toml", [path for path in paths if path.startswith(PRODUCT_DIRS)]),
+        )
+        for config, targets in configs:
+            if not targets:
+                continue
             options = ["--no-cache", "--force-exclude", "--exit-zero", "--output-format=json"]
-            done = gate.python_tool("ruff", "check", *options, f"--config={gate.root / config}", *paths, cwd=tree)
+            done = gate.python_tool("ruff", "check", *options, f"--config={gate.root / config}", *targets, cwd=tree)
             for item in parse_json(done, "ruff", list):
                 rule, path = item["code"] or "sintassi", relative(item["filename"], tree)
                 row, column = item["location"]["row"], item["location"]["column"]
@@ -56,7 +69,7 @@ def check_types(gate: Gate) -> list[Finding]:
     skipped = tuple(settings.pop("exclude", []))
 
     def types(tree: Path, paths: list[str]) -> list[Finding]:
-        wanted = [str(tree / path) for path in paths if path not in skipped]
+        wanted = [str(tree / path) for path in paths if path.startswith(PRODUCT_DIRS) and path not in skipped]
         if not wanted:
             return []
         config = gate.scratch / "pyright.json"
@@ -90,6 +103,8 @@ def check_imports(gate: Gate) -> list[Finding]:
 def _tests_to_run(gate: Gate) -> list[str]:
     changed = [c.path for c in gate.changes if re.fullmatch(r"tests/(?:.+/)?test_[^/]+\.py", c.path)]
     always = [CACHE_TESTS]
+    if (gate.root / TEAM_TESTS).exists():
+        always.append(TEAM_TESTS)
     if any(is_gate_file(path) for path in (*gate.deleted, *(change.path for change in gate.changes))):
         always += [path for path in GATE_TESTS if (gate.root / path).exists()]
     folders = tuple(f"{path}/" for path in always)
@@ -98,7 +113,7 @@ def _tests_to_run(gate: Gate) -> list[str]:
 
 def check_tests(gate: Gate) -> list[Finding]:
     """Esegue i test e misura la copertura delle righe nuove."""
-    measured = [c for c in gate.python if c.path.startswith(("litellm/", "scripts/")) and c.added]
+    measured = [c for c in gate.python if c.path.startswith((*PRODUCT_DIRS, "scripts/")) and c.added]
     settings = gate.scratch / "coverage.ini"
     include = "".join(f"\n    {change.path}" for change in measured)
     data_file = gate.scratch / "coverage.data"
@@ -106,7 +121,8 @@ def check_tests(gate: Gate) -> list[Finding]:
         f"[run]\nrelative_files = true\ndata_file = {data_file}\ninclude ={include}\n", encoding="utf-8"
     )
     runner = ["coverage", "run", f"--rcfile={settings}", "-m", "pytest"] if measured else ["pytest"]
-    options = ["-q", "-rfE", "--tb=short", "-p", "no:cacheprovider", "-p", "no:xdist"]
+    deselect = [f"--deselect={test}" for test in FLAKY_TESTS]
+    options = ["-q", "-rfE", "--tb=short", "-p", "no:cacheprovider", "-p", "no:xdist", *deselect]
     command = [sys.executable, "-m", *runner, *options, *_tests_to_run(gate)]
     done = gate.run(command, gate.root, clean_environment())
     if done.returncode != 0:

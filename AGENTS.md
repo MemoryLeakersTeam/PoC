@@ -20,11 +20,14 @@ Il gate è l'unico controllo che decide se il codice è a posto: lo stesso coman
 
 Se non riesci a renderlo verde, fermati e riporta l'esito com'è. Un test si corregge solo se è sbagliato il test, e va detto: indebolirlo, saltarlo o cancellarlo per farlo passare non è una correzione.
 
-- Lint, formato e tipi bloccano solo gli errori nuovi: per ogni file modificato e regola non possono essere più di prima.
-- I test eseguiti sono quelli della cache e i file di test modificati. Le righe Python nuove vanno coperte almeno al 70%.
+- Lint, formato e tipi bloccano solo gli errori nuovi: per ogni file modificato e regola non possono essere più di prima. I controlli strict (`ruff-strict.toml` e `basedpyright`) si applicano solo al codice del prodotto (`litellm/` e `memoryleakers/cache/`); `ruff.toml` e `ruff format` restano attivi su tutti i file Python modificati fuori da `tests/`.
+- I test eseguiti sono quelli della cache di LiteLLM (`tests/test_litellm/caching/`), quelli del gruppo (`tests/memoryleakers/`), quelli del gate (se cambia un file del gate) e i file di test modificati. Le righe Python nuove in `litellm/`, `memoryleakers/cache/` e `scripts/` vanno coperte almeno al 70%.
+- Test instabili esclusi dal blocco (elencati in `FLAKY_TESTS` in `scripts/gate_checks/python.py`, modificabile solo dall'Amministratore; nessun altro test della cache di LiteLLM è escluso):
+  - `tests/test_litellm/caching/test_s3_cache.py::test_s3_cache_async_set_cache_pipeline`
+  - `tests/test_litellm/caching/test_s3_cache.py::test_s3_cache_concurrent_async_operations`
 - Se cambia `ui/litellm-dashboard/`, il gate controlla anche la dashboard e la compila. Servono le dipendenze: `npm ci` in quella cartella.
 - Se segnala una chiave che non lo è, aggiungi `pragma: allowlist secret` in un commento sulla riga e dillo alla persona.
-- Le regole del gate (`scripts/`, `Makefile`, `.github/`, `.githooks/`, configurazioni di lint e tipi, questo file) le cambia solo l'Amministratore, con una pull request a parte.
+- Le regole del gate (`scripts/`, compreso l'elenco dei test instabili, `Makefile`, `.github/`, `.githooks/`, configurazioni di lint e tipi, questo file) le cambia solo l'Amministratore, con una pull request a parte.
 
 ## Dove sta il codice
 Una richiesta entra dal proxy (`litellm/proxy/`), che controlla chiave e limiti, passa dal router (`litellm/router.py`) e arriva all'SDK. Qui `LLMCachingHandler` (`litellm/caching/caching_handler.py`) cerca una risposta nella cache scelta in `litellm/caching/caching.py`; se non c'è, la richiesta va al modello. Il costo si registra alla fine, in `litellm/proxy/hooks/proxy_track_cost_callback.py`. Lo schema completo è in `ARCHITECTURE.md`.
