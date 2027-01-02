@@ -206,3 +206,89 @@ def test_link_to_a_folder_does_not_stop_the_gate(project, run_gate):
     (project.root / "dati").symlink_to(project.root / "litellm", target_is_directory=True)
 
     assert run_gate().code == 0
+
+
+def test_team_tests_are_always_run(project, run_gate):
+    project.write("tests/memoryleakers/test_team.py", "def test_team():\n    assert False\n")
+    project.publish_as_develop()
+
+    outcome = run_gate()
+
+    assert outcome.code == 1
+    assert "tests/memoryleakers/test_team.py" in outcome.out
+    assert "test_team" in outcome.out
+
+
+def test_flaky_s3_tests_are_excluded_from_blocking(project, run_gate):
+    project.write(
+        "tests/test_litellm/caching/test_s3_cache.py",
+        "def test_s3_cache_async_set_cache_pipeline():\n    assert False\n\n\n"
+        "def test_s3_cache_concurrent_async_operations():\n    assert False\n\n\n"
+        "def test_s3_cache_other():\n    assert True\n",
+    )
+    project.publish_as_develop()
+
+    outcome = run_gate()
+
+    assert outcome.code == 0, outcome.out
+
+
+def test_other_s3_cache_tests_still_block(project, run_gate):
+    project.write(
+        "tests/test_litellm/caching/test_s3_cache.py",
+        "def test_s3_cache_async_set_cache_pipeline():\n    assert False\n\n\n"
+        "def test_s3_cache_other():\n    assert False\n",
+    )
+    project.publish_as_develop()
+
+    outcome = run_gate()
+
+    assert outcome.code == 1
+    assert "test_s3_cache_other" in outcome.out
+    assert "test_s3_cache_async_set_cache_pipeline" not in outcome.out
+
+
+def test_strict_checks_do_not_run_outside_product_code(project, run_gate):
+    project.write(
+        "memoryleakers/dataset/helper.py",
+        "def double(value):\n    return value * 2\n\n\ndef wrong(value: int) -> int:\n    return str(value)\n",
+    )
+
+    outcome = run_gate()
+
+    assert outcome.code == 0, outcome.out
+
+
+def test_base_lint_still_runs_outside_product_code(project, run_gate):
+    project.write("memoryleakers/dataset/helper.py", 'print("ciao")\n')
+
+    outcome = run_gate()
+
+    assert outcome.code == 1
+    assert "memoryleakers/dataset/helper.py:1 [T201]" in outcome.out
+
+
+def test_strict_checks_run_on_memoryleakers_cache(project, run_gate):
+    project.write(
+        "memoryleakers/cache/custom.py",
+        "def double(value: int):\n    return value * 2\n\n\ndef wrong(value: int) -> int:\n    return str(value)\n",
+    )
+
+    outcome = run_gate()
+
+    assert outcome.code == 1
+    assert "memoryleakers/cache/custom.py:1 [ANN201]" in outcome.out
+    assert "memoryleakers/cache/custom.py:6 [reportReturnType]" in outcome.out
+
+
+def test_new_code_in_memoryleakers_cache_without_tests_blocks(project, run_gate):
+    project.write(
+        "memoryleakers/cache/score.py",
+        "def score(value: int) -> int:\n    total = value + 1\n    total += 2\n    return total\n",
+    )
+
+    outcome = run_gate()
+
+    assert outcome.code == 1
+    assert "copertura" in outcome.out
+    assert "memoryleakers/cache/score.py" in outcome.out
